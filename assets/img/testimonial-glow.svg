@@ -1,0 +1,33 @@
+<svg width="708" height="404" viewBox="0 0 708 404" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Home01_AI Agnecy">
+<g id="Testimonials">
+<g id="01">
+<g id="Mask group">
+<mask id="mask0_0_1" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="708" height="404">
+<rect id="Rectangle 49" width="708" height="404" rx="16" fill="#0C0D0E"/>
+</mask>
+<g mask="url(#mask0_0_1)">
+<g id="Ellipse 1" filter="url(#filter0_f_0_1)">
+<ellipse cx="200.79" cy="145.26" rx="99.0742" ry="65.9279" fill="#6C3CFF"/>
+</g>
+<g id="Ellipse 2" filter="url(#filter1_f_0_1)">
+<ellipse cx="509.022" cy="277.116" rx="99.0742" ry="65.9279" fill="#38D9D9"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_1" x="-102.284" y="-124.668" width="606.148" height="539.856" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="102" result="effect1_foregroundBlur_0_1"/>
+</filter>
+<filter id="filter1_f_0_1" x="205.947" y="7.18774" width="606.148" height="539.856" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="102" result="effect1_foregroundBlur_0_1"/>
+</filter>
+</defs>
+</svg>

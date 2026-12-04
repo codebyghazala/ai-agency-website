@@ -1,0 +1,29 @@
+<svg width="642" height="693" viewBox="0 0 642 693" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Home01_AI Agnecy">
+<g id="Blog">
+<g id="color">
+<g id="Ellipse 2" filter="url(#filter0_f_0_1)">
+<ellipse cx="282.893" cy="280.845" rx="79.8808" ry="75.7912" transform="rotate(150 282.893 280.845)" fill="#38D9D9"/>
+<path d="M320.539 346.049C282.55 367.982 234.926 356.526 214.147 320.536C193.368 284.546 207.259 237.575 245.248 215.642C283.237 193.709 330.86 205.165 351.639 241.155C372.418 277.145 358.528 324.116 320.539 346.049Z" stroke="#5B4FEE"/>
+</g>
+<g id="Ellipse 3" filter="url(#filter1_f_0_1)">
+<ellipse cx="358.684" cy="412.12" rx="79.8808" ry="75.7912" transform="rotate(150 358.684 412.12)" fill="#6C3CFF"/>
+<path d="M396.33 477.324C358.341 499.257 310.718 487.8 289.939 451.81C269.16 415.82 283.05 368.849 321.039 346.916C359.028 324.983 406.651 336.439 427.43 372.429C448.209 408.42 434.319 455.391 396.33 477.324Z" stroke="#5B4FEE"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_1" x="0" y="0" width="565.786" height="561.69" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="102" result="effect1_foregroundBlur_0_1"/>
+</filter>
+<filter id="filter1_f_0_1" x="75.7913" y="131.274" width="565.786" height="561.69" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="102" result="effect1_foregroundBlur_0_1"/>
+</filter>
+
+</defs>
+</svg>

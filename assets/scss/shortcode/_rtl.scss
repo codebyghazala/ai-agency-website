@@ -1,0 +1,106 @@
+@use "../common" as *;
+
+// RTL
+
+[dir="rtl"] {
+  [class*="ri-arrow-right"],
+  [class*="ri-arrow-left"],
+  img[src*="arrow-right"] {
+    scale: -1 1;
+  }
+
+  .cs_svc2_card_arrow::before,
+  .cs_svc2_card_arrow::after {
+    scale: -1 1;
+  }
+
+  .cs_svc2_card_arrow:hover img {
+    translate: -3px 0;
+  }
+
+  .cs_side_menu_panel {
+    transform: translateX(-100%);
+  }
+
+  .cs_side_menu.cs_is_open .cs_side_menu_panel {
+    transform: none;
+  }
+
+  .cs_gallery_caption {
+    transform: translateX(rem(24));
+  }
+
+  .cs_gallery_item:hover .cs_gallery_caption,
+  .cs_gallery_item:focus-visible .cs_gallery_caption {
+    transform: none;
+  }
+
+  @media (hover: none) {
+    .cs_gallery_caption {
+      transform: none;
+    }
+  }
+
+ 
+  .cs_counter_digits,
+  a[href^="tel:"],
+  a[href^="mailto:"] {
+    direction: ltr;
+    unicode-bidi: isolate;
+    width: fit-content;
+  }
+
+  input[type="email"],
+  input[type="tel"] {
+    direction: ltr;
+    text-align: right;
+  }
+
+  .cs_num {
+    direction: rtl;
+  }
+
+  li strong:first-child {
+    unicode-bidi: isolate;
+  }
+
+  .cs_hero_3_robot,
+  .cs_svc2_card_robot,
+  .cs_services_wave,
+  .cs_svc_card_wave,
+  .cs_cta_bg,
+  .cs_skill_bar span {
+    scale: -1 1;
+  }
+
+  .cs_steps3_media video {
+    transform: none;
+  }
+
+  .cs_case_card[data-pos="1"] {
+    transform: translate(-12.51%, 0) rotate(-5deg) scale(0.8333);
+  }
+
+  .cs_case_card[data-pos="2"] {
+    transform: translate(-24.64%, 1.92%) rotate(-10deg) scale(0.6667);
+  }
+
+  .cs_case_card[data-pos="hidden"] {
+    transform: translate(-30%, 3%) rotate(-14deg) scale(0.55);
+  }
+
+  // Pricing billing
+  .cs_pricing_switch[aria-checked="true"] span {
+    transform: translateX(rem(-18.28));
+  }
+
+  // Preloader bar fills from the right
+  .cs_preloader_bar::before {
+    transform-origin: right center;
+  }
+}
+
+// Icon fonts
+:where([dir="rtl"]) :where([class*="ri-arrow-right"], [class*="ri-arrow-left"]) {
+  display: inline-block;
+}

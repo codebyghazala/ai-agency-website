@@ -1,0 +1,68 @@
+@use "../common" as *;
+
+// Inner page banner
+
+// ==========================================================================
+// page-banner
+// ==========================================================================
+
+// Inner-page banner - 504px mirrored crystal image behind the overlay header,
+// centred title (top 270) and breadcrumb.
+.cs_page_banner {
+  position: relative;
+  overflow: hidden;
+  color: $white;
+  background-color: #4b3fd6;
+
+  &_bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+
+  &_inner {
+    position: relative;
+    padding-top: rem(190);
+    padding-bottom: rem(70);
+    text-align: center;
+
+    @include mq(lg) {
+      padding-top: rem(270);
+      padding-bottom: rem(120);
+    }
+  }
+
+  &_title {
+    font-size: clamp(rem(40), 4.2vw, rem(64));
+    font-weight: 700;
+    line-height: 1.094;
+    color: $white;
+  }
+
+  .cs_breadcrumb {
+    margin-top: rem(16);
+  }
+}
+
+// Home / Current page - 18px, "/" with ~22px either side
+.cs_breadcrumb {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: rem(18);
+  line-height: rem(28);
+
+  li + li::before {
+    content: "/";
+    padding-inline: rem(22);
+  }
+
+  a:hover {
+    color: $secondary-text;
+  }
+}

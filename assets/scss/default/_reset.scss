@@ -1,0 +1,139 @@
+@use "../common" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+// Accordions (main.js initAccordion): the open item's header can't be clicked closed
+[data-accordion-item].cs_is_open [data-accordion-toggle] {
+  pointer-events: none;
+}
+
+// Accordion panels open / close smoothly: the height eases, then the answer fades and slides in
+[data-accordion-item] [role="region"] {
+  transition: grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-accordion-item] [role="region"] > * {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-accordion-item].cs_is_open [role="region"] > * {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.15s;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+// Hide scrollbars (scrolling still works)
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  font-family: $font-body;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: $text-body;
+  background-color: $body-bg;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: $transition;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+// Undo Bootstrap Reboot (bootstrap.min.css loads first): element margins, heading/label/small defaults
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+ul,
+ol,
+dl,
+dd,
+blockquote,
+figure,
+address,
+pre {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-heading;
+  color: $text-heading;
+}
+
+label {
+  display: inline;
+}
+
+dt {
+  font-weight: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+// Respect reduced-motion preferences
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

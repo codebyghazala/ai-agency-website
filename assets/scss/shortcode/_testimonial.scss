@@ -1,0 +1,531 @@
+@use "../common" as *;
+
+// Testimonial sections + Testimonials page
+
+// ==========================================================================
+// testimonials-page
+// ==========================================================================
+
+// Testimonials page - 2 featured Home 01 testimonial cards, dark rating bar,
+// then a 3 x 3 grid of review cards 120px below.
+.cs_ts {
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_head {
+    text-align: center;
+
+    .cs_section_title {
+      margin-top: rem(8);
+    }
+  }
+
+  &_featured {
+    display: grid;
+    gap: rem(16);
+    margin-top: rem(40);
+
+    @include mq(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      gap: rem(24);
+    }
+  }
+
+  // 1440 x 150 dark bar - score on the left, review sources on the right
+  &_rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(24) rem(40);
+    min-height: rem(150);
+    margin-top: rem(24);
+    padding-block: rem(24) rem(24);
+    padding-inline: rem(15);
+    color: $white;
+    background-color: #0d0e0f;
+    border-radius: $radius-lg;
+
+    @include mq(lg) {
+      padding-inline: rem(51) rem(48);
+    }
+  }
+
+  &_score {
+    display: flex;
+    align-items: center;
+    gap: rem(16);
+
+    strong {
+      font-family: $font-heading;
+      font-size: rem(64);
+      font-weight: 700;
+      line-height: rem(70);
+    }
+
+    p {
+      font-size: rem(16);
+      line-height: rem(24);
+      color: $border-color;
+    }
+  }
+
+  &_stars {
+    display: flex;
+    font-size: rem(16);
+    line-height: 1;
+    color: #f59e0b;
+  }
+
+  // dividers sit in the column gap; the one before the first item of each row falls outside and is clipped
+  &_sources {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: rem(12) rem(64);
+    overflow: hidden;
+
+    li {
+      position: relative;
+      font-size: rem(18);
+      line-height: rem(28);
+      white-space: nowrap;
+
+      @include mq(lg) {
+        &::before {
+          content: "";
+          position: absolute;
+          inset-block: 0;
+          inset-inline-start: rem(-32);
+          border-inline-start: 1px solid rgba($white, 0.2);
+        }
+      }
+    }
+
+    span {
+      color: $secondary-text;
+    }
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(16);
+    margin-top: rem(80);
+
+    @include mq(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: rem(120);
+    }
+
+    @include mq(xl) {
+      gap: rem(24);
+    }
+
+    // 2-column range: a lone last visible card fills the row
+    > :last-child:nth-child(odd),
+    > :nth-child(odd):not([hidden]):has(+ [hidden]) {
+      @include mq(sm) {
+        @include mq-down(lg) {
+          grid-column: span 2;
+        }
+      }
+    }
+
+    // Cards revealed by the load more button
+    > .cs_is_loaded {
+      animation: cs_review_in 0.6s ease both;
+    }
+  }
+
+  &_more {
+    display: flex;
+    justify-content: center;
+    margin-top: rem(40);
+
+    @include mq(lg) {
+      margin-top: rem(60);
+    }
+  }
+}
+
+@keyframes cs_review_in {
+  from {
+    opacity: 0;
+    transform: translateY(rem(30));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Review card - 464 x 392 off-white
+.cs_review_card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  position: relative;
+  padding: rem(24);
+  background-color: $surface-alt;
+  border-radius: $radius-lg;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+  @include mq-down(xl) {
+    padding-inline: rem(15);
+  }
+
+  // Hover: lift, a brand-gradient border wipes in from the top corner,
+  // the quote mark tilts, the stars pop in a wave and the chip fills
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    background: $gradient-brand;
+    border-radius: inherit;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    clip-path: inset(0 100% 100% 0);
+    transition: clip-path 0.6s ease;
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(rem(-6));
+    box-shadow: 0 rem(20) rem(40) rgba($primary, 0.12);
+
+    &::before {
+      clip-path: inset(0);
+    }
+  }
+
+  &_top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+
+    img {
+      width: rem(50);
+      height: rem(50);
+      transition: transform 0.4s ease;
+    }
+  }
+
+  &:hover &_top img {
+    transform: rotate(-10deg) scale(1.1);
+  }
+
+  &_stars {
+    display: flex;
+    font-size: rem(16);
+    line-height: 1;
+    color: #f59e0b;
+
+    i {
+      display: inline-block;
+    }
+  }
+
+  &:hover &_stars i {
+    animation: star-pop 0.5s ease both;
+
+    @for $i from 2 through 5 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{($i - 1) * 0.07}s;
+      }
+    }
+  }
+
+  &_quote {
+    margin: rem(24) 0 0;
+    font-size: rem(18);
+    line-height: rem(28);
+  }
+
+  &_chip {
+    margin-top: rem(16);
+    padding: rem(5) rem(15);
+    font-size: rem(13);
+    line-height: rem(20);
+    color: $text-heading;
+    background-color: rgba($primary, 0.1);
+    border: 1px solid rgba($primary, 0.15);
+    border-radius: $radius-pill;
+    transition: color 0.4s ease, background-color 0.4s ease, border-color 0.4s ease;
+  }
+
+  &:hover &_chip {
+    color: $white;
+    background-color: $primary;
+    border-color: $primary;
+  }
+
+  &_author {
+    display: flex;
+    align-items: center;
+    gap: rem(12);
+    margin-top: auto;
+    padding-top: rem(36);
+
+    @include mq(lg) {
+      gap: rem(16);
+    }
+
+    img {
+      flex-shrink: 0;
+      width: rem(60);
+      height: rem(60);
+      border-radius: 50%;
+
+      @include mq(md) {
+        width: rem(75);
+        height: rem(75);
+      }
+    }
+
+    strong {
+      display: block;
+      font-family: $font-heading;
+      font-size: rem(18);
+      font-weight: 600;
+      line-height: rem(28);
+      color: $text-heading;
+
+      @include mq(md) {
+        font-size: rem(20);
+        line-height: rem(30);
+      }
+    }
+
+    small {
+      display: block;
+      margin-top: rem(4);
+      font-size: rem(13);
+      line-height: rem(20);
+    }
+  }
+}
+
+// ==========================================================================
+// testimonials
+// ==========================================================================
+
+// Testimonials - heading + arrows, 2-up card slider (1-up below 1536px)
+.cs_testimonials {
+  padding-bottom: 0; // white section followed by the white Blog section - Blog's top padding is the gap
+
+  &_head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(24);
+    margin-top: rem(8);
+  }
+
+  &_title {
+    max-width: rem(952);
+  }
+
+  &_nav {
+    display: flex;
+    gap: rem(10);
+  }
+
+  &_slider {
+    margin-top: rem(40);
+  }
+}
+
+// Testimonial card - 708 x 404 dark card, portrait on the left, quote from x 244
+.cs_testimonial_card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: $dark;
+  border-radius: $radius-lg;
+
+  @include mq(md) {
+    min-height: rem(404);
+  }
+
+  @include mq(xl) {
+    height: rem(404);
+  }
+
+  &_glow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  &_photo {
+    position: absolute;
+    bottom: 0;
+    display: none;
+    height: rem(362);
+
+    @include mq(xl) {
+      display: block;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom;
+    }
+
+    &_susan {
+      inset-inline-start: rem(12.6);
+      width: rem(213);
+    }
+
+    &_daniel {
+      inset-inline-start: rem(28.7);
+      width: rem(181);
+    }
+  }
+
+  &_body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    height: 100%;
+    padding: rem(32) rem(15);
+
+    @include mq(md) {
+      padding-block: rem(40);
+    }
+
+    @include mq(lg) {
+      padding-inline: rem(24);
+    }
+
+    @include mq(xl) {
+      padding-inline-start: rem(244);
+    }
+  }
+
+  &_stars {
+    display: flex;
+    font-size: rem(16);
+    line-height: 1;
+    color: #f59e0b;
+  }
+
+  &_quote {
+    max-width: 100%;
+    margin-top: rem(16);
+    font-family: $font-heading;
+    font-size: clamp(rem(18), 1.25vw, rem(24));
+    font-weight: 600;
+    line-height: 1.334;
+    color: $border-color;
+
+    @include mq(lg) {
+      max-width: rem(440);
+    }
+  }
+
+  &_author {
+    display: flex;
+    align-items: center;
+    gap: rem(16);
+    margin-top: auto;
+    padding-top: rem(24);
+  }
+
+  // Round crop of the cut-out photo, shown while the full photo is hidden
+  &_avatar {
+    position: relative;
+    flex-shrink: 0;
+    width: rem(56);
+    height: rem(56);
+
+    @include mq(md) {
+      width: rem(75);
+      height: rem(75);
+    }
+    overflow: hidden;
+    background-color: rgba($off-white, 0.1);
+    border-radius: 50%;
+
+    @include mq(xl) {
+      display: none;
+    }
+
+    img {
+      position: absolute;
+      left: 50%;
+      height: 321%;
+      width: auto;
+      max-width: none;
+      transform: translateX(-50%);
+    }
+
+    &_susan img {
+      top: -7%;
+    }
+
+    &_daniel img {
+      top: 2%;
+    }
+  }
+
+  &_name {
+    font-family: $font-heading;
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: rem(28);
+    color: $off-white;
+
+    @include mq(md) {
+      font-size: rem(24);
+      line-height: rem(32);
+    }
+  }
+
+  &_role {
+    margin-top: rem(4);
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $border-color;
+  }
+}
+
+// Review card hover: each star pops up and settles
+@keyframes star-pop {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  40% {
+    transform: translateY(-4px) scale(1.35) rotate(-12deg);
+  }
+}

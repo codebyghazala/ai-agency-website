@@ -1,0 +1,1435 @@
+@use "../common" as *;
+
+// Case studies + Projects pages
+
+// ==========================================================================
+// case-study
+// ==========================================================================
+
+// Case study listing - 2 columns of 708 x 852 cards: photo with an industry tag,
+// title, challenge / solution, metric box + capability tags, full-width button.
+.cs_cs {
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_head {
+    text-align: center;
+
+    .cs_section_title {
+      margin-top: rem(8);
+    }
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(24);
+    margin-top: rem(40);
+
+    @include mq-down(xl) {
+      column-gap: rem(16);
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: rem(48);
+    }
+  }
+}
+
+.cs_cs_card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: $surface-alt;
+  border-radius: $radius-lg;
+
+  &_media {
+    position: relative;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 708 / 350;
+      object-fit: cover;
+    }
+
+    // dark veil, fades in on hover (above the image, below the tag)
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-color: #000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    // Hover (GLightbox demo style): the image sits 50px wider and 40px off to
+    // the start, then slides into place
+    @include mq(lg) {
+      aspect-ratio: 708 / 350;
+
+      picture {
+        display: block;
+        height: 100%;
+      }
+
+      img {
+        width: calc(100% + 50px);
+        max-width: none;
+        height: 100%;
+        aspect-ratio: auto;
+        transform: translate3d(-40px, 0, 0);
+        transition: transform 0.35s ease;
+      }
+
+      [dir="rtl"] & img {
+        transform: translate3d(40px, 0, 0);
+      }
+    }
+  }
+
+  @include mq(lg) {
+    &:hover &_media img {
+      transform: none;
+    }
+
+    &:hover &_media::after {
+      opacity: 0.3;
+    }
+  }
+
+  &_tag {
+    position: absolute;
+    top: rem(24);
+    inset-inline-start: rem(24);
+    padding: rem(5) rem(15);
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $white;
+    background-color: rgba($heading-color, 0.5);
+    border: 1px solid $secondary;
+    border-radius: $radius-pill;
+    z-index: 2;
+  }
+
+  &_body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: rem(16) rem(24) rem(24);
+
+    @include mq-down(xl) {
+      padding-inline: rem(15);
+    }
+  }
+
+  &_title {
+    font-size: clamp(rem(26), 2.4vw, rem(36));
+    font-weight: 700;
+    line-height: 1.25;
+
+    a:hover {
+      color: $primary-text;
+    }
+  }
+
+  &_label {
+    margin-top: rem(16);
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: rem(30);
+    color: $primary-text;
+
+    &_solution {
+      color: $secondary-text;
+    }
+  }
+
+  &_text {
+    margin-top: rem(4);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_result {
+    display: grid;
+    align-items: center;
+    gap: rem(16);
+    margin-top: rem(16);
+    margin-bottom: rem(24);
+
+    @include mq(sm) {
+      grid-template-columns: minmax(0, 342fr) minmax(0, 302fr);
+    }
+  }
+
+  // 342 x 90 tinted box with a gradient value
+  &_metric {
+    min-height: rem(90);
+    padding: rem(15);
+    background: $gradient-glow;
+    border: 1px solid rgba($primary, 0.2);
+    border-radius: $radius-lg;
+
+    strong {
+      display: block;
+      width: fit-content;
+      font-family: $font-heading;
+      font-size: rem(20);
+      font-weight: 600;
+      line-height: rem(30);
+      background: $gradient-brand;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    span {
+      display: block;
+      margin-top: rem(4);
+      font-size: rem(16);
+      line-height: rem(24);
+    }
+  }
+
+  &_tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(8);
+
+    li {
+      padding: rem(5) rem(15);
+      font-size: rem(16);
+      line-height: rem(24);
+      color: $primary-text;
+      background-color: rgba($primary, 0.1);
+      border-radius: $radius-pill;
+    }
+  }
+
+  &_btn {
+    width: 100%;
+    margin-top: auto;
+  }
+}
+
+// ==========================================================================
+// case-study-details
+// ==========================================================================
+
+// Case study details - service-details layout: story column + project sidebar
+
+// Two-line banner title (908 wide) - title from 233px
+.cs_page_banner_long {
+  .cs_page_banner_title {
+    max-width: rem(908);
+    margin-inline: auto;
+  }
+
+  .cs_page_banner_inner {
+    @include mq(lg) {
+      padding-top: rem(233);
+      padding-bottom: rem(83);
+    }
+  }
+
+  .cs_breadcrumb {
+    margin-top: rem(20);
+  }
+}
+
+// Case study details - wider sidebar on small desktops, tighter widget padding below xxl
+.cs_csd_page {
+  .cs_sd_grid {
+    @include mq(lg) {
+      @include mq-down(xl) {
+        grid-template-columns: minmax(0, 1fr) rem(300);
+      }
+    }
+  }
+
+  .cs_sd_aside .cs_widget {
+    @include mq-down(xxl) {
+      padding-inline: rem(15);
+    }
+  }
+
+  // sm to lg: widgets in two columns, related case studies full width
+  .cs_sd_aside {
+    @include mq-down(lg) {
+      gap: rem(16);
+    }
+
+    @include mq(sm) {
+      @include mq-down(lg) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        > :nth-child(3) {
+          grid-column: 1 / -1;
+        }
+      }
+    }
+  }
+}
+
+.cs_csd {
+  &_media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 952 / 500;
+    object-fit: cover;
+    border-radius: $radius-lg;
+  }
+
+  &_label {
+    display: block;
+    margin-top: rem(24);
+  }
+
+  // Challenge / Solution - 464 x 184 tinted boxes
+  &_boxes {
+    display: grid;
+    gap: rem(16);
+    margin-top: rem(24);
+
+    @include mq(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      gap: rem(24);
+    }
+  }
+
+  &_box {
+    padding: rem(23);
+    background: $gradient-glow;
+    border: 1px solid $stroke;
+    border-radius: $radius-lg;
+
+    @include mq-down(lg) {
+      padding-inline: rem(14); // 15 incl. the 1px border
+    }
+
+    h3 {
+      font-size: rem(24);
+      font-weight: 600;
+      line-height: rem(32);
+    }
+
+    p {
+      margin-top: rem(8);
+      font-size: rem(16);
+      line-height: rem(24);
+    }
+  }
+
+  // Technology stack - chips in columns sized to the block (container query):
+  // 4 per row when they fit on one line each, else 3, else 2 equal columns
+  &_stack {
+    container-type: inline-size;
+  }
+
+  &_chips.cs_tech_chips {
+    display: grid;
+    margin-top: rem(24);
+
+    @include mq(xsm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    li {
+      padding-inline: rem(12);
+      text-align: center;
+    }
+
+    @container (min-width: 570px) {
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+
+      li {
+        white-space: nowrap;
+      }
+    }
+
+    @container (min-width: 712px) {
+      grid-template-columns: repeat(4, auto);
+    }
+  }
+
+  &_outcome {
+    margin-top: rem(-16); // 24px after the results table
+  }
+}
+
+// Approach - intro then the numbered steps, quote 24px below
+.cs_sd_block > .cs_sd_text + .cs_sd_process {
+  margin-top: rem(24);
+}
+
+.cs_sd_process + .cs_td_quote {
+  margin-top: rem(24);
+
+  figcaption span {
+    display: block;
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $text-body;
+  }
+}
+
+// What we built - 2-column check list, 44px rows
+.cs_check_list {
+  display: grid;
+  margin-top: rem(16);
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: rem(24);
+  }
+
+  li {
+    display: flex;
+    gap: rem(10);
+    padding: rem(10);
+    font-size: rem(16);
+    line-height: rem(24);
+
+    @include mq-down(lg) {
+      padding-block: rem(5);
+    }
+  }
+
+  i {
+    font-size: rem(16);
+    color: $success-text;
+  }
+}
+
+// Results table - grey header row (75), off-white body with 60px rows
+.cs_results_table {
+  position: relative; // keeps visually-hidden cell text inside the scroll box
+  margin-top: rem(24);
+  padding-bottom: rem(24);
+  overflow-x: auto;
+  background-color: $surface-alt;
+  border-radius: $radius-lg;
+
+  table {
+    width: 100%;
+    min-width: rem(640);
+    border-collapse: collapse;
+    background-color: $surface-alt;
+  }
+
+  th,
+  td {
+    padding-block: rem(16);
+    padding-inline: 0 rem(16);
+    font-size: rem(16);
+    line-height: rem(24);
+    text-align: start;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  // body values line up with the first line of a wrapped metric name
+  tbody th,
+  tbody td {
+    vertical-align: baseline;
+  }
+
+  // metric names may wrap; the value columns stay on one line
+  th:first-child,
+  td:first-child {
+    white-space: normal;
+  }
+
+  th:last-child,
+  td:last-child {
+    padding-inline-end: rem(24);
+  }
+
+  thead th {
+    height: rem(75);
+    font-family: $font-heading;
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: rem(30);
+    color: $text-heading;
+    background-color: $stroke;
+  }
+
+  th:first-child,
+  td:first-child {
+    width: 51.3%;
+    padding-inline-start: rem(24);
+  }
+
+  thead th:nth-child(2),
+  tbody td:nth-child(2) {
+    width: 17.8%;
+  }
+
+  thead th:nth-child(3),
+  tbody td:nth-child(3) {
+    width: 19.9%;
+  }
+
+  tbody th {
+    font-weight: 400;
+    font-size: rem(18);
+    line-height: rem(28);
+    color: $text-heading;
+  }
+
+  // 60px rows incl. a 1px rule under each, then 24px of off-white
+  tbody tr {
+    border-bottom: 1px solid $stroke;
+  }
+
+  tbody th,
+  tbody td {
+    padding-block: rem(16) rem(15);
+  }
+
+  .cs_is_change {
+    color: $success-text;
+  }
+}
+
+// Sidebar - key/value rows split by lines
+.cs_info_list {
+  margin: rem(16) 0 0;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: rem(16);
+    padding-block: rem(15) rem(16);
+    font-size: rem(16);
+    line-height: rem(24);
+    border-bottom: 1px solid $stroke;
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+  }
+
+  dt {
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+    text-align: end;
+    color: $text-heading;
+  }
+
+  .cs_is_live {
+    color: $primary-text;
+  }
+}
+
+// Sidebar - big values with a caption, split by lines
+.cs_stat_list {
+  margin-top: rem(16);
+
+  li {
+    padding-block: rem(16);
+    border-bottom: 1px solid $stroke;
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+  }
+
+  strong {
+    display: block;
+    font-family: $font-heading;
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+    color: $text-heading;
+  }
+
+  span {
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+}
+
+// Sidebar - 75px thumbnail + tag + title
+.cs_post_list {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16);
+  margin-top: rem(16);
+
+  a {
+    display: flex;
+    gap: rem(16);
+    font-size: rem(16);
+    line-height: rem(24);
+
+    &:hover {
+      color: $primary-text;
+    }
+  }
+
+  // the picture is the flex item - keep it from shrinking so the thumb stays square
+  picture {
+    flex-shrink: 0;
+  }
+
+  img {
+    flex-shrink: 0;
+    width: rem(75);
+    max-width: none;
+    height: rem(75);
+    object-fit: cover;
+    border-radius: $radius-xs;
+  }
+
+  small {
+    display: block;
+    font-size: rem(13);
+    line-height: rem(20);
+    color: $primary-text;
+  }
+}
+
+// ==========================================================================
+// projects
+// ==========================================================================
+
+// Projects page - 3 x 2 project cards (464 x 498)
+.cs_projects {
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_head {
+    text-align: center;
+
+    .cs_section_title {
+      margin-top: rem(8);
+    }
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(24) rem(16);
+    margin-top: rem(40);
+
+    @include mq(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @include mq(xl) {
+      column-gap: rem(24);
+    }
+  }
+}
+
+.cs_project_card {
+  display: flex;
+  flex-direction: column;
+  padding: rem(15) rem(15) rem(20);
+  background-color: $surface-alt;
+  border-radius: $radius-lg;
+
+  @include mq(xl) {
+    padding-top: rem(24);
+    padding-inline: rem(24);
+  }
+
+  &_media {
+    position: relative;
+    overflow: hidden;
+    border-radius: $radius-xs;
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 416 / 200;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+  }
+
+  &:hover &_media img {
+    transform: scale(1.04);
+  }
+
+  &_tag {
+    position: absolute;
+    top: rem(16);
+    inset-inline-start: rem(16);
+    padding: rem(5) rem(15);
+    font-size: rem(13);
+    line-height: rem(20);
+    color: $white;
+    background-color: rgba($dark, 0.5);
+    border: 1px solid rgba($white, 0.5);
+    border-radius: $radius-pill;
+  }
+
+  &_title {
+    margin-top: rem(16);
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+
+    a:hover {
+      color: $primary-text;
+    }
+  }
+
+  &_text {
+    display: -webkit-box;
+    margin-top: rem(8);
+    overflow: hidden;
+    font-size: rem(18);
+    line-height: rem(28);
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+
+  &_foot {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    gap: rem(16);
+    margin-top: auto;
+    padding-top: rem(32);
+
+    @include mq(xl) {
+      column-gap: rem(24);
+    }
+  }
+
+  &_metric {
+    strong {
+      display: block;
+      font-family: $font-heading;
+      font-size: rem(20);
+      font-weight: 600;
+      line-height: rem(30);
+      color: $text-heading;
+    }
+
+    span {
+      display: block;
+      font-size: rem(13);
+      line-height: rem(20);
+    }
+  }
+}
+
+// ==========================================================================
+// project-details
+// ==========================================================================
+
+// Project details - info bar, hero image, intro + challenge/solution, dark facts band,
+// four phases next to a sticky image, system architecture (bleeding image), results grid
+
+.cs_pd {
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  // 4 columns, 360 each, split by thin lines
+  &_info {
+    display: grid;
+    margin: 0;
+    background-color: $surface-alt;
+    border-radius: $radius-lg;
+
+    @include mq(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    > div {
+      min-height: rem(150);
+      padding: rem(31) rem(15);
+
+      @include mq(xl) {
+        padding-inline: rem(24);
+      }
+
+      & + div {
+        border-top: 1px solid $stroke;
+
+        @include mq(lg) {
+          border-top: 0;
+          border-inline-start: 1px solid $stroke;
+        }
+      }
+
+      // 2-column range: divider between the columns, none above the top row
+      @include mq(sm) {
+        &:nth-child(2) {
+          border-top: 0;
+        }
+
+        &:nth-child(even) {
+          border-inline-start: 1px solid $stroke;
+        }
+      }
+    }
+
+    dt {
+      font-size: rem(16);
+      font-weight: 400;
+      line-height: rem(24);
+    }
+
+    dd {
+      margin: 0;
+    }
+
+    strong {
+      display: block;
+      font-family: $font-heading;
+      font-size: rem(24);
+      font-weight: 600;
+      line-height: rem(32);
+      color: $text-heading;
+    }
+
+    span {
+      display: block;
+      margin-top: rem(4);
+      font-size: rem(18);
+      line-height: rem(28);
+    }
+  }
+
+  &_hero img {
+    width: 100%;
+    height: auto;
+    margin-top: rem(22);
+    aspect-ratio: 1442 / 693;
+    object-fit: cover;
+    border-radius: $radius-lg;
+  }
+
+  &_intro {
+    display: grid;
+    align-items: center;
+    gap: rem(24);
+    margin-top: rem(24);
+
+    @include mq(lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cs_section_title {
+      margin-top: rem(8);
+    }
+  }
+
+  &_lead {
+    font-size: rem(18);
+    line-height: rem(28);
+  }
+
+  &_boxes.cs_csd_boxes {
+    margin-top: rem(50);
+
+    .cs_csd_box p {
+      margin-top: rem(16);
+    }
+  }
+}
+
+// Full-width dark band - purple / teal glow artwork, title + note, 4 stat cards
+.cs_pd_facts {
+  position: relative;
+  isolation: isolate;
+  padding-block: rem(50);
+  color: $border-color;
+  background-color: $dark;
+  overflow: hidden;
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  &_head {
+    display: grid;
+    align-items: end;
+    gap: rem(16) rem(24);
+
+    @include mq(lg) {
+      grid-template-columns: minmax(0, rem(708)) minmax(0, rem(342));
+      justify-content: space-between;
+    }
+
+    p {
+      font-size: rem(18);
+      line-height: rem(28);
+    }
+  }
+
+  &_title {
+    font-size: clamp(rem(28), 2.4vw, rem(36));
+    font-weight: 700;
+    line-height: 1.25;
+    color: $white;
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(16);
+    margin-top: rem(40);
+
+    @include mq(xsm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @include mq(xl) {
+      gap: rem(24);
+    }
+  }
+}
+
+.cs_pd_fact {
+  min-height: rem(166);
+  padding: rem(24) rem(15);
+  background-color: $heading-color;
+  border: 1px solid rgba($white, 0.2);
+  border-radius: $radius-lg;
+
+  @include mq(lg) {
+    padding-inline: rem(24);
+  }
+
+  strong {
+    display: flex;
+    align-items: center;
+    gap: rem(12);
+    font-family: $font-heading;
+    font-size: clamp(rem(44), 3.3vw, rem(64));
+    font-weight: 700;
+    line-height: rem(70);
+    color: $white;
+
+    i {
+      font-size: rem(32);
+      color: $secondary-text;
+    }
+
+    // second value of a pair ("14d 4h") - 40px apart at 64px (12 gap + 28)
+    b.cs_pd_fact_to {
+      margin-inline-start: 0.4375em;
+      font-weight: inherit;
+    }
+  }
+
+  span {
+    display: block;
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+}
+
+// Approach - sticky heading + image (586) | 4 phases (708)
+.cs_pd_approach {
+  position: relative;
+  padding-block: rem(50);
+  overflow-x: clip; // not hidden - that would make the section the scroll box and break the sticky aside
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_mark {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+    width: rem(464);
+    opacity: 0.9;
+    pointer-events: none;
+
+    @include mq-down(lg) {
+      display: none;
+    }
+  }
+
+  &_grid {
+    position: relative;
+    display: grid;
+    gap: rem(48);
+
+    @include mq(lg) {
+      grid-template-columns: minmax(0, 708fr) minmax(0, 708fr);
+      align-items: start;
+      column-gap: rem(24);
+    }
+  }
+
+  &_aside {
+    @include mq(lg) {
+      position: sticky;
+      top: rem(150);
+    }
+
+    .cs_section_title {
+      margin-top: rem(8);
+    }
+
+    img {
+      width: 100%;
+      max-width: rem(586);
+      height: auto;
+      margin-top: rem(48);
+      aspect-ratio: 586 / 500;
+      object-fit: cover;
+      border-radius: $radius-lg;
+    }
+  }
+}
+
+.cs_phase_list {
+  display: flex;
+  flex-direction: column;
+  gap: rem(30);
+
+  @include mq(lg) {
+    gap: rem(83);
+    padding-top: rem(263);
+  }
+}
+
+.cs_phase {
+  &_head {
+    display: flex;
+    align-items: center;
+    gap: rem(10);
+  }
+
+  &_num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(50);
+    height: rem(50);
+    font-family: $font-heading;
+    font-size: rem(24);
+    font-weight: 600;
+    color: $white;
+    background: $gradient-brand;
+    border-radius: 50%;
+  }
+
+  &_tag {
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $primary-text;
+  }
+
+  &_title {
+    margin-top: rem(8);
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+  }
+
+  &_text {
+    margin-top: rem(16);
+    font-size: rem(16);
+    line-height: rem(24);
+
+    & + & {
+      margin-top: rem(8);
+    }
+  }
+
+  .cs_check_list {
+    @include mq(lg) {
+      margin-top: rem(24);
+    }
+  }
+}
+
+// Single-column variant of the check list
+.cs_check_list_stack {
+  @include mq(md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// System architecture - photo bleeds to the left edge at full section height
+.cs_journey_bleed {
+  position: relative;
+
+  .cs_journey_media {
+    @include mq(lg) {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      inset-inline-start: 0;
+      width: 43.02%;
+
+      img {
+        height: 100%;
+        aspect-ratio: auto;
+        border-radius: 0;
+      }
+    }
+  }
+
+  .cs_journey_list {
+    margin-top: rem(24);
+  }
+
+  .cs_journey_grid {
+    @include mq(lg) {
+      grid-template-columns: minmax(0, 586fr) minmax(0, 708fr);
+
+      .cs_journey_content {
+        grid-column: 2;
+      }
+    }
+  }
+}
+
+// Results on white - cards turn off-white
+.cs_addons_plain {
+  background-color: transparent;
+
+  .cs_addon_card {
+    background-color: $surface-alt;
+  }
+}
+
+// ==========================================================================
+// cases
+// ==========================================================================
+
+// Case studies - dark section, stacked card deck
+.cs_cases {
+  position: relative;
+  overflow-x: clip; // back cards stick out on the right
+  background-color: $dark;
+
+  &_bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &_inner {
+    position: relative;
+  }
+
+  &_label {
+    color: $secondary-text;
+  }
+
+  &_head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(24);
+    margin-top: rem(8);
+  }
+
+  &_title {
+    max-width: rem(830);
+    color: $white;
+  }
+
+  &_title_gradient {
+    background: linear-gradient(90deg, $primary 0%, $secondary 41.346%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  &_nav {
+    display: flex;
+    gap: rem(10);
+  }
+
+
+  // All cards share one grid cell; data-pos (set by main.js) places them in the deck
+  &_stack {
+    display: grid;
+    max-width: rem(1196);
+    margin: rem(40) auto 0;
+
+    @include mq(lg) {
+      margin-top: rem(53);
+    }
+  }
+}
+
+// Case card - 1196 x 600 image with a dark info panel bottom-right (lg+)
+.cs_case_card {
+  position: relative;
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: $radius-lg;
+  transform-origin: center;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.5s ease;
+
+  @include mq(lg) {
+    aspect-ratio: 1196 / 600;
+    background-color: $dark;
+  }
+
+  // Deck positions - measured from the design (card 2: 5deg / 83.3%, card 3: 10deg / 66.7%)
+  &[data-pos="0"] {
+    z-index: 3;
+  }
+
+  &[data-pos="1"] {
+    z-index: 2;
+    transform: translate(12.51%, 0) rotate(5deg) scale(0.8333);
+  }
+
+  &[data-pos="2"] {
+    z-index: 1;
+    transform: translate(24.64%, 1.92%) rotate(10deg) scale(0.6667);
+  }
+
+  &[data-pos="hidden"] {
+    z-index: 0;
+    opacity: 0;
+    transform: translate(30%, 3%) rotate(14deg) scale(0.55);
+  }
+
+  // Back cards show the image only
+  &:not([data-pos="0"]) {
+    pointer-events: none;
+
+    .cs_case_card_tag,
+    .cs_case_card_panel {
+      visibility: hidden;
+      opacity: 0;
+    }
+  }
+
+  &_media {
+    display: block;
+    aspect-ratio: 1196 / 600;
+    min-height: rem(300);
+    overflow: hidden;
+    border-radius: $radius-lg;
+
+    @include mq(lg) {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+    }
+  }
+
+  &_img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &_tag {
+    position: absolute;
+    top: rem(38);
+    inset-inline-start: rem(31);
+    padding: rem(5) rem(12);
+    font-family: $font-heading;
+    font-size: rem(11);
+    font-weight: 600;
+    line-height: rem(16.5);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $white;
+    background-color: rgba($dark, 0.1);
+    border: 1px solid rgba($white, 0.3);
+    border-radius: $radius-xs;
+    backdrop-filter: blur(8px);
+    transition: opacity 0.3s ease;
+
+    @include mq-down(md) {
+      top: rem(16);
+      inset-inline-start: rem(16);
+    }
+  }
+
+  &_panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - #{rem(24)});
+    max-width: rem(540);
+    margin-top: rem(-150);
+    margin-inline: auto;
+    padding: rem(20) rem(15);
+    background-color: rgba($dark, 0.8);
+    border-radius: $radius-lg;
+    transition: opacity 0.3s ease;
+
+    @include mq(md) {
+      margin-top: rem(-220);
+      margin-inline: auto rem(24);
+    }
+
+    @include mq(lg) {
+      position: absolute;
+      inset-inline-end: rem(20);
+      bottom: rem(20);
+      width: rem(417);
+      margin: 0;
+      padding-inline: rem(20);
+    }
+  }
+
+  &_title {
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+    color: $off-white;
+  }
+
+  // "96% detection | -62% false positives | $4.2M saved"
+  &_stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: rem(36.5);
+    align-self: flex-start;
+    margin-top: rem(16);
+    padding: rem(6) rem(14);
+    font-size: rem(13);
+    line-height: rem(20);
+    color: #22d3ee;
+    background-color: rgba(#22d3ee, 0.08);
+    border: 1px solid rgba(#22d3ee, 0.19);
+    border-radius: $radius-xs;
+
+    gap: rem(2) rem(12);
+
+    // "|" separators on wider screens (the line wraps on phones)
+    @include mq(md) {
+      gap: 0;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+
+      span + span::before {
+        content: "|";
+        margin-inline: rem(10);
+        color: $white;
+      }
+    }
+  }
+
+  &_block {
+    margin-top: rem(16);
+  }
+
+  &_label {
+    font-size: rem(18);
+    line-height: rem(28);
+    color: #5b4fee;
+
+    &_solution {
+      color: #22d3ee;
+    }
+  }
+
+  &_text {
+    padding-top: rem(6);
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $off-white;
+    opacity: 0.8;
+  }
+
+  &_link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: rem(8);
+    margin-top: rem(32);
+    font-weight: 500;
+    line-height: normal;
+    color: $off-white;
+
+    i {
+      font-size: rem(16);
+    }
+
+    &:hover {
+      color: $secondary-text;
+    }
+  }
+}

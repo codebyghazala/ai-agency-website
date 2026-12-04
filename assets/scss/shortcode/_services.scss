@@ -1,0 +1,1317 @@
+@use "../common" as *;
+
+// Services sections + Services / Service details pages
+
+// ==========================================================================
+// services-page
+// ==========================================================================
+
+// Services page - 6 photo cards (464 x 558) with tags and a white panel, then the
+// "Work process" band (Our journey layout on off-white) that runs on behind the CTA.
+.cs_svc {
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_head {
+    max-width: rem(830);
+    margin-inline: auto;
+    text-align: center;
+
+    .cs_section_title {
+      margin-top: rem(8);
+    }
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(24) rem(16);
+    margin-top: rem(40);
+
+    @include mq(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @include mq(xl) {
+      column-gap: rem(24);
+    }
+  }
+}
+
+.cs_svc_card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: rem(40);
+  min-height: rem(558);
+  padding: rem(24) rem(12) 0;
+  overflow: hidden;
+  background-color: $dark;
+  border-radius: $radius-lg;
+
+  @include mq(lg) {
+    padding-inline: rem(24);
+  }
+
+  > picture {
+    position: absolute;
+    inset: 0;
+  }
+
+  &_bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  &:hover &_bg {
+    transform: scale(1.04);
+  }
+
+  // Dark fade from the top so the tags read
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba($dark, 0.9) 0%, rgba($dark, 0) 50%);
+    pointer-events: none;
+  }
+
+  &_tags {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(8);
+
+    li {
+      padding: rem(4) rem(10);
+      font-size: rem(12);
+      font-weight: 700;
+      line-height: rem(18);
+      letter-spacing: 0.02em;
+      color: $white;
+      background-color: rgba($white, 0.1);
+      border: 1px solid rgba($white, 0.1);
+      border-radius: $radius-pill;
+    }
+  }
+
+  // 416 x 300 white panel on the bottom edge
+  &_panel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: rem(300);
+    margin-top: auto;
+    padding: rem(24) rem(15) rem(22);
+    overflow: hidden;
+    background-color: $surface;
+    border-radius: $radius-lg $radius-lg 0 0;
+
+    @include mq(xl) {
+      padding-inline: rem(24);
+    }
+  }
+
+  &_wave {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &_title,
+  &_text,
+  &_btn {
+    position: relative;
+  }
+
+  &_title {
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+
+    a:hover {
+      color: $primary-text;
+    }
+  }
+
+  &_text {
+    margin-top: rem(8);
+    margin-bottom: rem(24);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_btn.cs_btn {
+    margin-top: auto;
+    background-color: color-mix(in srgb, #{$surface} 60%, transparent);
+
+    &:hover {
+      background-color: $primary;
+    }
+  }
+}
+
+// Work process - Our journey layout on an off-white band; number boxes turn white
+.cs_journey_band {
+  background-color: $surface-alt;
+
+  .cs_journey_media img {
+    aspect-ratio: 586 / 668;
+  }
+
+  .cs_milestone_num {
+    --num-fill: #{$surface};
+  }
+}
+
+// The band continues behind the top of the CTA (the part above the footer overlap)
+.cs_cta_band {
+  background: linear-gradient(180deg, $surface-alt calc(100% - #{rem(120)}), transparent 0);
+
+  @include mq(md) {
+    background: linear-gradient(180deg, $surface-alt calc(100% - #{rem(160)}), transparent 0);
+  }
+
+  @include mq(lg) {
+    background: linear-gradient(180deg, $surface-alt calc(100% - #{rem(202)}), transparent 0);
+  }
+}
+
+// ==========================================================================
+// service-details
+// ==========================================================================
+
+// Service details - 952px content column + 342px sticky sidebar, blocks 40px apart
+.cs_sd {
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: rem(48);
+
+    @include mq(lg) {
+      grid-template-columns: minmax(0, 952fr) minmax(0, 342fr);
+      align-items: start;
+      column-gap: rem(40);
+    }
+
+    @include mq(xxl) {
+      column-gap: rem(146);
+    }
+  }
+
+  &_main {
+    display: flex;
+    flex-direction: column;
+    gap: rem(40);
+    min-width: 0;
+  }
+
+  &_block {
+    scroll-margin-top: rem(24);
+
+    > .cs_section_label + * {
+      margin-top: rem(8);
+    }
+  }
+
+  // 36px block titles (the overview uses the 64px section title)
+  &_title {
+    font-size: clamp(rem(28), 2.4vw, rem(36));
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  &_sub {
+    margin-top: rem(4);
+    font-size: rem(16);
+    line-height: rem(24);
+
+    &_lg {
+      margin-top: rem(8);
+      font-size: rem(18);
+      line-height: rem(28);
+    }
+
+    &_gap {
+      margin-top: rem(8);
+    }
+  }
+
+  &_lead {
+    margin-top: rem(8);
+    font-size: rem(18);
+    line-height: rem(28);
+  }
+
+  &_text {
+    margin-top: rem(8);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  // 952 x 500 photo with a translucent caption on the bottom-left
+  &_media {
+    position: relative;
+    margin: rem(24) 0 0;
+    overflow: hidden;
+    border-radius: $radius-lg;
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 952 / 500;
+      object-fit: cover;
+    }
+  }
+
+  // Below md the caption sits under the photo
+  &_caption {
+    display: flex;
+    flex-direction: column;
+    gap: rem(8);
+    padding: rem(16) rem(24);
+    color: $off-white;
+    background-color: $ink;
+
+    @include mq(md) {
+      position: absolute;
+      bottom: rem(24);
+      inset-inline-start: 0;
+      width: min(#{rem(708)}, calc(100% - #{rem(24)}));
+      background-color: rgba($heading-color, 0.7);
+      border-start-start-radius: 0;
+      border-start-end-radius: $radius-lg;
+      border-end-end-radius: $radius-lg;
+      border-end-start-radius: 0;
+    }
+
+    strong {
+      font-family: $font-heading;
+      font-size: rem(20);
+      font-weight: 600;
+      line-height: rem(30);
+    }
+
+    span {
+      font-size: rem(16);
+      line-height: rem(24);
+    }
+  }
+
+  &_points {
+    display: flex;
+    flex-direction: column;
+    gap: rem(16);
+    margin-top: rem(24);
+    font-size: rem(16);
+    line-height: rem(24);
+
+    strong {
+      font-size: rem(18);
+      font-weight: 400;
+      line-height: rem(28);
+      color: $text-heading;
+    }
+  }
+
+  &_cards {
+    display: grid;
+    gap: rem(16);
+    margin-top: rem(24);
+
+    @include mq(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: rem(24);
+    }
+  }
+
+  &_process {
+    margin-top: rem(24);
+  }
+
+  &_results,
+  &_plans {
+    display: grid;
+    gap: rem(16);
+    margin-top: rem(24);
+
+    @include mq(md) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  // 2 up on small screens, the odd last card fills the row
+  &_results {
+    @include mq(xsm) {
+      @include mq-down(md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        > :last-child:nth-child(odd) {
+          grid-column: span 2;
+        }
+      }
+    }
+  }
+
+  &_group {
+    margin-top: rem(16);
+    font-family: $font-body;
+    font-size: rem(18);
+    font-weight: 400;
+    line-height: rem(28);
+    color: $text-heading;
+
+    & ~ & {
+      margin-top: rem(24);
+    }
+  }
+
+  &_faq {
+    margin-top: rem(16);
+  }
+
+  &_aside {
+    display: flex;
+    flex-direction: column;
+    gap: rem(24);
+
+    @include mq(lg) {
+      position: sticky;
+      top: rem(150);
+    }
+  }
+}
+
+// What we build - 464 x 162 cards
+.cs_deliver_card {
+  padding: rem(24) rem(15);
+  background-color: $surface-alt;
+  border-radius: $radius-lg;
+
+  @include mq(md) {
+    padding-inline: rem(24);
+  }
+
+  &_head {
+    display: flex;
+    align-items: center;
+    gap: rem(16);
+
+    h3 {
+      font-size: rem(24);
+      font-weight: 600;
+      line-height: rem(32);
+    }
+  }
+
+  &_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: rem(50);
+    height: rem(50);
+    font-size: rem(24);
+    color: $primary-text;
+    background-color: rgba($primary, 0.1);
+    border-radius: $radius-xs;
+  }
+
+  p {
+    margin-top: rem(16);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+}
+
+// Phase duration under each process step
+.cs_milestone_tag {
+  display: block;
+  width: fit-content;
+  margin-top: rem(4);
+  padding-inline: rem(10);
+  font-size: rem(16);
+  line-height: rem(24);
+  color: $primary-text;
+  background-color: rgba($primary, 0.1);
+  border-radius: $radius-pill;
+}
+
+// Results - dark 306 x 141 cards
+.cs_result_card {
+  padding: rem(24) rem(15);
+  background-color: $ink;
+  border-radius: $radius-lg;
+
+  @include mq(md) {
+    padding-inline: rem(24);
+  }
+
+  strong {
+    display: block;
+    font-family: $font-heading;
+    font-size: rem(36);
+    font-weight: 700;
+    line-height: rem(45);
+    color: $white;
+  }
+
+  p {
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $border-color;
+  }
+}
+
+// Technology - outlined pills
+.cs_tech_chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(8);
+  margin-top: rem(16);
+
+  li {
+    padding: rem(5) rem(15);
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $text-heading;
+    background-color: $surface;
+    border: 1px solid $primary;
+    border-radius: $radius-pill;
+  }
+}
+
+// Engagement models - 306 x 412 cards, the middle one dark
+.cs_engage_card {
+  display: flex;
+  flex-direction: column;
+  padding: rem(24) rem(15);
+  background-color: $surface-alt;
+  border-radius: $radius-lg;
+
+  @include mq(xxl) {
+    padding-inline: rem(24);
+  }
+
+  &_tag {
+    font-size: rem(18);
+    line-height: rem(28);
+    color: $primary-text;
+  }
+
+  &_title {
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: rem(30);
+  }
+
+  &_text {
+    margin-top: rem(4);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_list {
+    margin-top: rem(16);
+    margin-bottom: rem(24);
+    padding-inline-start: rem(24);
+    font-size: rem(16);
+    line-height: rem(36);
+    list-style: disc;
+  }
+
+  &_btn {
+    width: 100%;
+    margin-top: auto;
+  }
+
+  &_dark {
+    background-color: $ink;
+
+    .cs_engage_card_tag {
+      color: $secondary-text;
+    }
+
+    .cs_engage_card_title {
+      color: $white;
+    }
+
+    .cs_engage_card_text,
+    .cs_engage_card_list {
+      color: $border-color;
+    }
+  }
+}
+
+// Sidebar widgets - off-white boxes with a purple bar before the title
+.cs_widget {
+  padding: rem(24) rem(15);
+  background-color: $surface-alt;
+  border-radius: $radius-lg;
+
+  @include mq(md) {
+    padding-inline: rem(24);
+  }
+
+  &_title {
+    position: relative;
+    padding-inline-start: rem(10);
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: rem(30);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: rem(7);
+      inset-inline-start: 0;
+      width: 2px;
+      height: rem(17);
+      background-color: $primary;
+    }
+  }
+
+  // Services list - 40px rows, active row tinted with a chevron
+  &_links {
+    margin: rem(8) rem(-8) rem(-8);
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: rem(8);
+      font-size: rem(16);
+      line-height: rem(24);
+      border-radius: $radius-sm;
+
+      i {
+        font-size: rem(16);
+        opacity: 0;
+      }
+
+      &:hover,
+      &.cs_is_active {
+        color: $primary-text;
+      }
+
+      &.cs_is_active {
+        background-color: rgba($primary, 0.1);
+
+        i {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  // On this page - 40px rows on a thin line, the current one purple
+  &_toc {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin-top: rem(16);
+
+    a {
+      display: block;
+      padding: rem(8) rem(8);
+      font-size: rem(16);
+      line-height: rem(24);
+      border-inline-start: 1px solid rgba($body-color, 0.3);
+
+      &:hover,
+      &.cs_is_active {
+        color: $primary-text;
+      }
+
+      &.cs_is_active {
+        border-inline-start-color: $primary;
+      }
+    }
+  }
+
+  &_dark {
+    background-color: $dark;
+
+    .cs_widget_title {
+      padding-inline-start: 0;
+      color: $white;
+
+      &::before {
+        content: none;
+      }
+    }
+
+    p {
+      margin-top: rem(8);
+      font-size: rem(16);
+      line-height: rem(24);
+      color: $border-color;
+    }
+
+    small {
+      display: block;
+      margin-top: rem(8);
+      font-size: rem(13);
+      line-height: rem(20);
+      text-align: center;
+      color: $border-color;
+
+      a:hover {
+        color: $secondary-text;
+      }
+    }
+  }
+
+  &_btn {
+    width: 100%;
+    margin-top: rem(24);
+  }
+}
+
+// ==========================================================================
+// services
+// ==========================================================================
+
+// Services - tab list on the right switches the image card on the left
+.cs_services {
+  &_head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(16) rem(24);
+    margin-top: rem(8);
+  }
+
+  &_title {
+    max-width: rem(830);
+  }
+
+  // Ghost button: its 24px padding lines up with the right edge; pull it back when it wraps
+  &_more {
+    margin-inline-start: rem(-24);
+
+    @include mq(xl) {
+      margin-inline-start: 0;
+    }
+  }
+
+  // Card 464 | gap 146 | list 830
+  &_body {
+    display: grid;
+    gap: rem(40);
+    margin-top: rem(40);
+
+    @include mq(lg) {
+      grid-template-columns: minmax(0, 464fr) minmax(0, 830fr);
+      gap: rem(48);
+    }
+
+    @include mq(xl) {
+      gap: rem(146);
+    }
+  }
+
+  // All cards share one grid cell and cross-fade
+  &_cards {
+    display: grid;
+  }
+
+  &_card {
+    position: relative;
+    grid-area: 1 / 1;
+    height: rem(520);
+    overflow: hidden;
+    visibility: hidden;
+    opacity: 0;
+    border-radius: $radius-lg;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+
+    // Same height as the 6-row list
+    @include mq(lg) {
+      height: rem(558);
+    }
+
+    &.cs_is_active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    // Dark fade behind the tags
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba($dark, 0.9) 0%, rgba($dark, 0) 50%);
+      pointer-events: none;
+    }
+  }
+
+  &_card_img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &_tags {
+    position: absolute;
+    top: rem(24);
+    inset-inline: rem(24);
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(8);
+  }
+
+  // White panel - 416 x 300 at the bottom, 24px in from the sides
+  &_panel {
+    position: absolute;
+    bottom: 0;
+    inset-inline: rem(24);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: rem(24);
+    min-height: rem(300);
+    padding: rem(24);
+    overflow: hidden;
+    background-color: $surface;
+    border-radius: $radius-lg $radius-lg 0 0;
+  }
+
+  &_wave {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right bottom;
+    pointer-events: none;
+  }
+
+  &_text {
+    position: relative;
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_btn {
+    position: relative;
+    align-self: flex-start;
+    margin-top: auto;
+  }
+
+  // Tab rows - 92px + 1px line
+  &_list {
+    border-top: 1px solid $stroke;
+  }
+
+  &_tab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(16);
+    width: 100%;
+    min-height: rem(72);
+    padding-block: rem(16) rem(16);
+    padding-inline: 0 rem(2);
+    text-align: start;
+    border-bottom: 1px solid $stroke;
+    transition: $transition;
+
+    @include mq(lg) {
+      height: rem(93); // 92 + 1px line
+      padding-block: 0;
+    }
+
+    &.cs_is_active {
+      padding-inline: rem(24) rem(26);
+      background-color: $surface-alt;
+    }
+  }
+
+  &_name {
+    font-family: $font-heading;
+    font-size: clamp(rem(22), 1.875vw, rem(36));
+    font-weight: 700;
+    line-height: 1.25;
+    color: $text-heading;
+
+    .cs_services_tab.cs_is_active & {
+      background: $gradient-brand;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  &_num {
+    flex-shrink: 0;
+    font-family: $font-heading;
+    font-size: clamp(rem(18), 1.25vw, rem(24));
+    font-weight: 600;
+    line-height: rem(32);
+    color: $border-color;
+    transition: $transition;
+
+    .cs_services_tab.cs_is_active & {
+      color: $secondary-text;
+    }
+  }
+}
+
+// ==========================================================================
+// services-2
+// ==========================================================================
+
+// Home 02 Services - heading + 6-card bento.
+// 1920: columns 464 | 220 | 220 | 464, rows 251 | 251, 24px gaps; AI Assistant spans both rows.
+.cs_svc2 {
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: rem(24);
+  }
+
+  &_intro {
+    max-width: rem(464);
+    font-size: rem(18);
+    line-height: rem(28);
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(16);
+    margin-top: rem(40);
+
+    @include mq(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      gap: rem(24);
+    }
+
+    @include mq(xl) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @include mq(xxl) {
+      grid-template-columns: minmax(0, 464fr) minmax(0, 220fr) minmax(0, 220fr) minmax(0, 464fr);
+    }
+  }
+}
+
+// Card with a notch cut out of the bottom-right corner that holds the arrow link
+.cs_svc2_card {
+  --card-bg: #{$surface-alt};
+  --notch-bg: #{$surface};
+  --notch-w: #{rem(50)};
+  --notch-h: #{rem(50)};
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: rem(251);
+  padding: rem(24) rem(15);
+  overflow-x: clip;
+  background-color: var(--card-bg);
+  border-radius: $radius-lg;
+
+  @include mq(lg) {
+    padding-inline: rem(24);
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  &_num {
+    font-size: rem(12);
+    font-weight: 500;
+    line-height: rem(18);
+    color: $primary-text;
+  }
+
+  &_title {
+    margin-top: rem(8);
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+  }
+
+  // Bottom margin keeps a gap above the bottom graphic when the card is tight
+  &_text {
+    margin-top: rem(16);
+    margin-bottom: rem(24);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  .cs_svc2_chat + &_title {
+    margin-top: rem(24);
+  }
+
+  // Bottom graphic / icon
+  &_icon,
+  &_flow,
+  .cs_svc2_apps,
+  .cs_svc2_bars {
+    margin-top: auto;
+  }
+
+  &_icon {
+    align-self: flex-start;
+    width: rem(50);
+    height: rem(50);
+  }
+
+  &_flow {
+    width: rem(300);
+    max-width: calc(100% - var(--notch-w));
+    height: auto;
+    box-sizing: content-box;
+  }
+
+  // Notch (page colour) with inverted corners above and to its left
+  &_arrow {
+    position: absolute;
+    inset-inline-end: 0;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--notch-w);
+    height: var(--notch-h);
+    font-size: rem(16);
+    color: $text-heading;
+    background-color: var(--notch-bg);
+    border-start-start-radius: $radius-lg;
+    transition: $transition;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      width: $radius-lg;
+      height: $radius-lg;
+      background: radial-gradient(circle at top left, transparent calc(#{$radius-lg} - 0.75px), var(--notch-bg) $radius-lg);
+      pointer-events: none;
+    }
+
+    &::before {
+      inset-inline-end: 0;
+      bottom: 100%;
+    }
+
+    &::after {
+      inset-inline-end: 100%;
+      bottom: 0;
+    }
+
+    img {
+      width: 1em;
+      height: 1em;
+      transition: translate 0.3s ease;
+    }
+
+    &:hover {
+      color: $primary-text;
+
+      img {
+        translate: 3px 0; // [dir="rtl"] nudges the other way (_rtl.scss)
+      }
+    }
+  }
+
+  // Small cards (220 wide) use 16px side padding
+  &_integrations,
+  &_analytics {
+    @include mq(lg) {
+      padding-inline: rem(16);
+    }
+  }
+
+  // 01 - big card with the chat mock-up and a 100 x 75 notch
+  &_assistant {
+    --notch-w: #{rem(100)};
+    --notch-h: #{rem(75)};
+
+    @include mq(sm) {
+      grid-row: span 2;
+    }
+
+    .cs_svc2_card_arrow {
+      font-size: rem(24);
+    }
+  }
+
+  // 02 - purple
+  &_integrations {
+    --card-bg: #{$primary};
+    color: $off-white;
+
+    .cs_svc2_card_num {
+      color: $white;
+    }
+
+    .cs_svc2_card_title {
+      color: $off-white;
+    }
+  }
+
+  // 04 - spans two columns in the 3-column grid
+  &_workflow {
+    @include mq(xl) {
+      grid-column: span 2;
+    }
+
+    @include mq(xxl) {
+      grid-column: auto;
+    }
+  }
+
+  // 05 - robot on the right, spans the two small columns
+  &_agents {
+    @include mq(xl) {
+      grid-column: span 2;
+    }
+
+    .cs_svc2_card_text {
+      max-width: rem(276);
+    }
+  }
+
+  &_robot {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 29.92%;
+    z-index: 0;
+    width: 86.15%;
+    height: 100%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left center;
+    }
+  }
+
+  // 06 - dark with ring decoration
+  &_knowledge {
+    --card-bg: #{$heading-color};
+    color: $off-white;
+
+    // Last card fills the row in the 2-column grid
+    @include mq(sm) {
+      grid-column: span 2;
+    }
+
+    @include mq(xl) {
+      grid-column: auto;
+    }
+
+    .cs_svc2_card_num {
+      color: $secondary-text;
+    }
+
+    .cs_svc2_card_title {
+      color: $off-white;
+    }
+  }
+
+  &_decor {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left bottom;
+  }
+}
+
+// Chat mock-up inside the AI Assistant card - 416 x 206
+.cs_svc2_chat {
+  display: flex;
+  flex-direction: column;
+  margin-top: rem(16);
+  padding: rem(15); // 16 incl. the 1px border
+  background-color: $surface;
+  border: 1px solid $stroke;
+  border-radius: $radius-xs;
+
+  &_dots {
+    display: flex;
+    gap: rem(5);
+
+    span {
+      width: rem(8);
+      height: rem(8);
+      background-color: #ec2d01;
+      border-radius: 50%;
+
+      &:nth-child(2) {
+        background-color: #f59e0b;
+      }
+
+      &:nth-child(3) {
+        background-color: $success;
+      }
+    }
+  }
+
+  &_head {
+    display: flex;
+    align-items: center;
+    gap: rem(16);
+    margin-top: rem(16);
+
+    p {
+      font-family: $font-heading;
+      font-size: rem(20);
+      font-weight: 600;
+      line-height: rem(32);
+      color: $text-heading;
+    }
+  }
+
+  &_logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(35);
+    height: rem(35);
+    flex-shrink: 0;
+    background-color: $ink;
+    border-radius: $radius-xs;
+  }
+
+  &_user {
+    align-self: flex-end;
+    margin-top: rem(6);
+    padding: rem(5) rem(10);
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $off-white;
+    background-color: $primary;
+    border-radius: $radius-xs;
+  }
+
+  &_reply {
+    display: flex;
+    align-items: flex-start;
+    gap: rem(16);
+    margin-top: rem(16);
+
+    p {
+      margin-top: rem(1);
+      padding: rem(5) rem(10);
+      font-size: rem(16);
+      line-height: rem(24);
+      background-color: $surface-alt;
+      border-radius: $radius-xs;
+    }
+  }
+
+  &_avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(35);
+    height: rem(35);
+    flex-shrink: 0;
+    font-size: rem(18);
+    line-height: rem(28);
+    color: $text-heading;
+    background-color: $secondary;
+    border-radius: 50%;
+  }
+}
+
+// App squares in AI Integrations - 35px, 5px apart
+.cs_svc2_apps {
+  display: flex;
+  gap: rem(5);
+
+  span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(35);
+    height: rem(35);
+    font-size: rem(22);
+    color: $white;
+    background-color: $primary;
+    border: 1px solid $stroke;
+    border-radius: rem(3);
+  }
+}
+
+// Bar chart in AI Analytics - 6 bars, 10.66px wide, 4px apart, bottom-aligned
+.cs_svc2_bars {
+  display: flex;
+  align-items: flex-end;
+  gap: rem(4);
+  height: rem(44);
+
+  span {
+    width: rem(10.66);
+    height: rem(16);
+    background-color: #e2e8f0;
+    border-radius: 1px;
+
+    &:nth-child(2) { height: rem(26.7); background-color: #c7d2fe; }
+    &:nth-child(3) { height: rem(37.3); background-color: #818cf8; }
+    &:nth-child(4) { height: rem(28); background-color: #6366f1; }
+    &:nth-child(5) { height: rem(44); background-color: #4f46e5; }
+    &:nth-child(6) { height: rem(34.7); background-color: #9193f5; }
+  }
+}

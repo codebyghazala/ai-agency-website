@@ -1,0 +1,527 @@
+@use "../common" as *;
+
+// Footer
+
+// ==========================================================================
+// footer
+// ==========================================================================
+
+// Footer - newsletter row, 4 columns, bottom bar.
+// The CTA above overlaps the top 120 / 160 / 202px, so the content starts that much further down.
+.cs_footer {
+  position: relative;
+  overflow: hidden;
+  color: $white;
+  background-color: $dark;
+
+  // Giant "A" watermark, bottom-left
+  &_mark {
+    position: absolute;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: rem(800);
+    max-width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+
+  &_inner {
+    position: relative;
+    padding-top: rem(170);
+
+    @include mq(md) {
+      padding-top: rem(240);
+    }
+
+    @include mq(lg) {
+      padding-top: rem(322);
+    }
+  }
+
+  // Newsletter row - 500px text | email 428 + button, 60px above the line
+  &_newsletter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(30) rem(24);
+    padding-bottom: rem(40);
+    border-bottom: 1px solid rgba($white, 0.2);
+
+    @include mq(md) {
+      gap: rem(24);
+      padding-bottom: rem(60);
+    }
+
+    p {
+      margin-top: rem(6);
+      font-size: rem(16);
+      line-height: rem(24);
+      color: $border-color;
+    }
+  }
+
+  &_newsletter_text {
+    max-width: rem(500);
+  }
+
+  &_newsletter_title {
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+    color: $secondary-text;
+  }
+
+  &_form {
+    display: flex;
+    flex-direction: column;
+    gap: rem(10);
+    width: 100%;
+
+    @include mq(xsm) {
+      flex-direction: row;
+    }
+
+    @include mq(md) {
+      width: auto;
+    }
+  }
+
+  &_input {
+    flex: none;
+    min-width: 0;
+    height: rem(46);
+    padding-inline: rem(16);
+    font-size: rem(16);
+    color: $off-white;
+    background-color: $ink;
+    border: 1px solid color-mix(in srgb, #{$text-body} 60%, transparent);
+    border-radius: $radius-sm;
+    outline: none;
+    transition: $transition;
+
+    @include mq(xsm) {
+      flex: 1;
+    }
+
+    @include mq(md) {
+      flex: none;
+      width: rem(428);
+    }
+
+    &::placeholder {
+      color: rgba($off-white, 0.7);
+    }
+
+    &:focus {
+      border-color: $primary;
+    }
+  }
+
+  // Columns: 464 (+122 space) | 220 | 220 | 342, 24px gaps
+  &_main {
+    display: grid;
+    gap: rem(40) rem(24);
+    padding-block: rem(40);
+
+    @include mq(sm) {
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
+    }
+
+    @include mq(md) {
+      padding-block: rem(60);
+    }
+
+    @include mq(lg) {
+      justify-content: normal;
+      grid-template-columns: minmax(0, 586fr) minmax(0, 220fr) minmax(max-content, 220fr) minmax(0, 342fr);
+    }
+  }
+
+  &_brand {
+    @include mq(sm) {
+      grid-column: span 3;
+    }
+
+    @include mq(lg) {
+      grid-column: auto;
+      max-width: rem(464);
+    }
+  }
+
+  &_logo {
+    display: block;
+    width: fit-content;
+
+    img {
+      width: rem(136);
+      height: auto;
+    }
+  }
+
+  &_about {
+    margin-top: rem(17);
+    font-size: rem(16);
+    line-height: rem(24);
+    color: rgba($off-white, 0.7);
+  }
+
+  &_social {
+    display: flex;
+    flex-direction: column;
+    gap: rem(4);
+    line-height: rem(24);
+    margin-top: rem(41);
+
+    // Below lg the names collapse to 45px round icons (names stay for screen readers)
+    @include mq-down(lg) {
+      flex-direction: row;
+      gap: rem(10);
+      margin-top: rem(30);
+
+      a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: rem(45);
+        height: rem(45);
+        font-size: rem(20);
+        border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+        border-radius: 50%;
+        transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+      }
+
+      span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+      }
+    }
+
+    @include mq(lg) {
+      i {
+        display: none;
+      }
+    }
+  }
+
+  &_heading {
+    font-family: $font-body;
+    font-size: rem(18);
+    font-weight: 400;
+    line-height: rem(28);
+    color: $secondary-text;
+
+    &_address {
+      margin-top: rem(23);
+    }
+  }
+
+  &_links,
+  &_contact {
+    display: flex;
+    flex-direction: column;
+    gap: rem(10);
+    line-height: rem(24);
+    margin-top: rem(24);
+  }
+
+  &_social a,
+  &_links a,
+  &_address,
+  &_legal a,
+  &_bottom p {
+    font-size: rem(16);
+    line-height: rem(24);
+    color: rgba($off-white, 0.7);
+  }
+
+  &_contact a {
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $white;
+  }
+
+  &_social a,
+  &_links a,
+  &_contact a,
+  &_legal a {
+    &:hover {
+      color: $secondary-text;
+    }
+  }
+
+  // Round social icons fill with the brand colour on hover (after the link hover above)
+  @include mq-down(lg) {
+    &_social a:hover {
+      color: $white;
+      background-color: $primary;
+      border-color: $primary;
+    }
+  }
+
+  &_address {
+    margin-top: rem(8);
+    font-style: normal;
+  }
+
+  // Full-width line, 40px padding around the copyright row
+  &_bottom {
+    position: relative;
+    border-top: 1px solid rgba($white, 0.2);
+  }
+
+  &_bottom_inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(16) rem(24);
+    padding-block: rem(24);
+
+    @include mq(lg) {
+      padding-block: rem(40);
+    }
+  }
+
+  &_bottom p {
+    color: rgba(#e2e8f0, 0.7);
+  }
+
+  &_legal {
+    display: flex;
+    gap: rem(24);
+    line-height: rem(24);
+  }
+}
+
+// Home 02 footer - CTA centred on a looping video, columns, newsletter box, bottom bar (no overlap with a CTA section)
+.cs_footer_cta_variant {
+  // Glow is brightest at the top of the clip, pinned to the footer top
+  .cs_footer_bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  // Video fades to the footer colour from 38% to 73.5% (over the video, under the content)
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(180deg, rgba($dark, 0) 38.152%, $dark 73.519%);
+  }
+
+  .cs_footer_inner {
+    z-index: 1;
+    padding-top: rem(50);
+
+    @include mq(md) {
+      padding-top: rem(80);
+    }
+
+    @include mq(lg) {
+      padding-top: rem(120);
+    }
+  }
+
+  .cs_footer_bottom {
+    z-index: 1;
+  }
+}
+
+.cs_footer_cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: rem(50);
+  text-align: center;
+  border-bottom: 1px solid rgba($white, 0.2);
+
+  @include mq(md) {
+    padding-bottom: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-bottom: rem(120);
+  }
+
+  .cs_section_title {
+    color: $white;
+  }
+
+  p {
+    margin-top: rem(16);
+    font-size: rem(18);
+    line-height: rem(28);
+    color: $white;
+  }
+
+  .cs_btn {
+    margin-top: rem(32);
+  }
+}
+
+.cs_footer_cta_variant .cs_footer_main {
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+}
+
+// Newsletter as a dark box - 1440 x 110
+.cs_footer_newsletter_box {
+  padding: rem(24) rem(15);
+  background-color: $ink;
+  border-bottom: 0;
+  border-radius: $radius-lg;
+
+  @include mq(md) {
+    padding-inline: rem(24);
+  }
+
+  // One row from lg: the text keeps its width, the input shrinks to fit
+  @include mq(lg) {
+    flex-wrap: nowrap;
+
+    .cs_footer_newsletter_text {
+      flex: none;
+    }
+
+    .cs_footer_form {
+      flex: 0 1 rem(588);
+    }
+
+    .cs_footer_input {
+      flex: 1;
+      width: auto;
+    }
+
+    .cs_btn {
+      flex-shrink: 0;
+    }
+  }
+}
+
+.cs_footer_bottom_plain {
+  border-top: 0;
+}
+
+// Home 03 footer - CTA on a brand glow (which starts 96px above the footer), then the columns, newsletter box
+// and bottom bar in a white 1620px card, 50px above the page end
+.cs_footer_light {
+  overflow: visible;
+  padding-bottom: rem(24);
+  color: $text-body;
+  background-color: transparent;
+
+  @include mq(lg) {
+    padding-bottom: rem(50);
+  }
+
+  > picture {
+    position: absolute;
+    inset: rem(-96) 0 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .cs_footer_bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .cs_footer_cta {
+    position: relative;
+    padding-bottom: 0;
+    border-bottom: 0;
+
+    .cs_section_title {
+      color: $text-heading;
+    }
+
+    p {
+      color: $text-body;
+    }
+  }
+
+  .cs_footer_cta_btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: rem(16);
+    margin-top: rem(34);
+
+    .cs_btn {
+      margin-top: 0;
+    }
+  }
+
+  .cs_footer_card {
+    position: relative;
+    margin-top: rem(80);
+    background-color: $surface;
+    border-radius: $radius-lg;
+
+    @include mq(lg) {
+      margin-top: rem(118);
+    }
+  }
+
+  .cs_footer_inner {
+    padding-top: rem(60);
+
+    @include mq(lg) {
+      padding-top: rem(120);
+    }
+  }
+
+  .cs_footer_main {
+    padding-top: 0;
+
+    @include mq(lg) {
+      padding-bottom: rem(120);
+    }
+  }
+
+  .cs_footer_heading {
+    color: $primary-text;
+  }
+
+  .cs_footer_about,
+  .cs_footer_social a,
+  .cs_footer_links a,
+  .cs_footer_address,
+  .cs_footer_legal a,
+  .cs_footer_bottom p {
+    color: color-mix(in srgb, #{$text-body} 70%, transparent);
+  }
+
+  .cs_footer_contact a {
+    color: $text-body;
+  }
+
+  .cs_footer_social a,
+  .cs_footer_links a,
+  .cs_footer_contact a,
+  .cs_footer_legal a {
+    &:hover {
+      color: $primary-text;
+    }
+  }
+
+  @include mq-down(lg) {
+    .cs_footer_social a:hover {
+      color: $white;
+    }
+  }
+}

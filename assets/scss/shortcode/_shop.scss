@@ -1,0 +1,1108 @@
+@use "../common" as *;
+
+// Shop, Product details, Cart, Checkout
+
+// ==========================================================================
+// shop
+// ==========================================================================
+
+// Shop - results count + sort, 3 x 3 product cards (464 x 554), pager
+.cs_shop {
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(16);
+  }
+
+  &_count {
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_sort {
+    display: flex;
+    align-items: center;
+    gap: rem(14);
+    font-size: rem(16);
+    line-height: rem(24);
+
+    .cs_form_select {
+      width: rem(245);
+    }
+
+    .cs_form_control {
+      height: rem(40);
+      padding-block: rem(7);
+      color: $text-body;
+      background-color: $surface;
+      border-color: $stroke;
+      border-radius: $radius-sm;
+    }
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(16);
+    margin-top: rem(24);
+
+    @include mq(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @include mq(xl) {
+      gap: rem(24);
+    }
+  }
+}
+
+.cs_product_card {
+  display: flex;
+  flex-direction: column;
+  background-color: $surface;
+  border: 1px solid $stroke;
+  border-radius: $radius-lg;
+
+  &_media {
+    position: relative;
+    display: block;
+    margin: rem(14) rem(14) 0;
+    overflow: hidden;
+    border-radius: $radius-lg;
+
+    @include mq(xl) {
+      margin: rem(19) rem(19) 0;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 424 / 330;
+      object-fit: cover;
+    }
+
+    // dark veil, fades in on hover (same as the case study card)
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: #000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    // Hover (case study card style): the image sits 50px wider and 40px off to
+    // the start, then slides into place
+    @include mq(lg) {
+      aspect-ratio: 424 / 330;
+
+      picture {
+        display: block;
+        height: 100%;
+      }
+
+      img {
+        width: calc(100% + 50px);
+        max-width: none;
+        height: 100%;
+        aspect-ratio: auto;
+        transform: translate3d(-40px, 0, 0);
+        transition: transform 0.35s ease;
+      }
+
+      [dir="rtl"] & img {
+        transform: translate3d(40px, 0, 0);
+      }
+    }
+  }
+
+  @include mq(lg) {
+    &:hover &_media img {
+      transform: none;
+    }
+
+    &:hover &_media::after {
+      opacity: 0.3;
+    }
+  }
+
+  &_body {
+    padding: rem(24) rem(14); // 15 incl. the card's 1px border
+
+    @include mq(xl) {
+      padding-inline: rem(23);
+    }
+  }
+
+  &_title {
+    margin-top: rem(8);
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+
+    @include mq-down(sm) {
+      font-size: rem(20);
+      line-height: rem(28);
+    }
+
+    a:hover {
+      color: $primary-text;
+    }
+  }
+
+  &_foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(16);
+    margin-top: auto;
+    padding: rem(23) rem(14);
+    border-top: 1px solid $stroke;
+
+    @include mq(xl) {
+      padding-inline: rem(23);
+    }
+
+    @include mq-down(lg) {
+      padding-top: 0;
+      border-top: 0;
+    }
+  }
+}
+
+// 5 amber stars + score
+.cs_rating {
+  display: flex;
+  align-items: center;
+  gap: rem(8);
+  font-size: rem(13);
+  line-height: rem(20);
+
+  &_stars {
+    display: flex;
+    font-size: rem(16);
+    line-height: 1;
+    color: #f59e0b;
+  }
+}
+
+// Sale price + struck-through original
+.cs_price {
+  font-family: $font-heading;
+  font-size: rem(20);
+  font-weight: 600;
+  line-height: rem(30);
+  color: $text-heading;
+
+  del {
+    font-family: $font-body;
+    font-size: rem(13);
+    font-weight: 400;
+    line-height: rem(20);
+    color: $text-body;
+  }
+}
+
+// Outline "Add To Cart" button
+.cs_cart_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: rem(8);
+  height: rem(48);
+  padding-inline: rem(16);
+  font-size: rem(16);
+  font-weight: 500;
+  color: $text-heading;
+  background-color: transparent;
+  border: 1px solid $primary;
+  border-radius: $radius-sm;
+  transition: color 0.2s ease, background-color 0.2s ease;
+
+  @include mq(xl) {
+    padding-inline: rem(24);
+  }
+
+  i {
+    font-size: rem(16);
+  }
+
+  &:hover {
+    color: $white;
+    background-color: $primary;
+  }
+}
+
+// ==========================================================================
+// product-details
+// ==========================================================================
+
+// Product details - image | info + model options + quantity, tabs with side image, related
+
+.cs_pdp {
+  padding-top: rem(50);
+
+  @include mq(md) {
+    padding-top: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-top: rem(120);
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(24);
+
+    @include mq(lg) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: rem(48);
+    }
+
+    @include mq(xxl) {
+      grid-template-columns: minmax(0, 586fr) minmax(0, 708fr);
+      column-gap: rem(146);
+    }
+  }
+
+  &_media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 586 / 550;
+    object-fit: cover;
+    border-radius: $radius-lg;
+  }
+
+  &_meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: rem(8) rem(16);
+    font-size: rem(13);
+    line-height: rem(20);
+
+    span:first-child {
+      color: $primary-text;
+    }
+  }
+
+  &_rating {
+    margin-top: rem(4);
+  }
+
+  &_lead {
+    margin-top: rem(16);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_features.cs_check_list {
+    margin-top: rem(16);
+
+    @include mq(md) {
+      grid-template-columns: minmax(0, 366fr) minmax(0, 342fr);
+      column-gap: 0;
+    }
+  }
+
+  &_models {
+    margin: rem(16) 0 0;
+    padding: 0;
+    border: 0;
+
+    legend {
+      width: 100%;
+      padding: 0;
+      font-family: $font-heading;
+      font-size: rem(20);
+      font-weight: 600;
+      line-height: rem(30);
+      color: $text-heading;
+    }
+  }
+
+  &_options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(16);
+    margin-top: rem(8);
+  }
+
+  &_buy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: rem(8);
+    margin-top: rem(24);
+  }
+}
+
+// Model option - radio card, selected one tinted purple
+.cs_model_opt {
+  position: relative;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  span {
+    display: block;
+    padding: rem(9) rem(20);
+    font-size: rem(16);
+    line-height: rem(24);
+    background-color: $surface-alt;
+    border: 1px solid $stroke;
+    border-radius: $radius-lg;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  strong {
+    display: block;
+    font-family: $font-heading;
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: rem(30);
+    color: $text-heading;
+  }
+
+  input:checked + span {
+    background-color: rgba($primary, 0.1);
+    border-color: rgba($primary, 0.2);
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+// Quantity stepper - outlined box with - value +
+.cs_qty {
+  display: inline-flex;
+  align-items: center;
+  height: rem(48);
+  border: 1px solid $primary;
+  border-radius: $radius-sm;
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(40);
+    height: 100%;
+    font-size: rem(16);
+    color: $text-heading;
+
+    &:hover {
+      color: $primary-text;
+    }
+  }
+
+  input {
+    width: rem(28);
+    padding: 0;
+    font: inherit;
+    font-size: rem(16);
+    font-weight: 500;
+    color: $text-heading;
+    text-align: center;
+    background: none;
+    border: 0;
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  // The ring goes on the whole stepper (not the +/- buttons, which have their own)
+  &:has(input:focus) {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+// Tabs - 18px labels over a thin line, panel (708) beside a 586px image
+.cs_pdp_tabs {
+  padding-top: rem(50);
+
+  @include mq(md) {
+    padding-top: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-top: rem(120);
+  }
+
+  &_nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(8) rem(48);
+    border-bottom: 1px solid $stroke;
+  }
+
+  &_tab {
+    margin-bottom: -1px;
+    padding-bottom: rem(7);
+    font-size: rem(18);
+    line-height: rem(28);
+    color: $text-body;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+
+    &:hover,
+    &.cs_is_active {
+      color: $text-heading;
+    }
+
+    &.cs_is_active {
+      border-color: $primary;
+    }
+  }
+
+  &_body {
+    display: grid;
+    gap: rem(40);
+    margin-top: rem(24);
+
+    @include mq(lg) {
+      grid-template-columns: minmax(0, 708fr) minmax(0, 586fr);
+      justify-content: space-between;
+      column-gap: rem(48);
+    }
+
+    @include mq(xl) {
+      column-gap: rem(146);
+    }
+  }
+
+  &_panel {
+    display: none;
+
+    &.cs_is_active {
+      display: block;
+    }
+
+    h3 {
+      font-size: rem(24);
+      font-weight: 600;
+      line-height: rem(32);
+
+      &:not(:first-child) {
+        margin-top: rem(24);
+      }
+    }
+
+    > p {
+      margin-top: rem(8);
+      font-size: rem(16);
+      line-height: rem(24);
+    }
+
+    .cs_check_list {
+      margin-top: rem(8);
+    }
+  }
+
+  &_media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 586 / 733;
+    object-fit: cover;
+    border-radius: $radius-lg;
+  }
+}
+
+.cs_spec_list {
+  margin: rem(16) 0 0;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: rem(16);
+    padding-block: rem(12);
+    font-size: rem(16);
+    line-height: rem(24);
+    border-bottom: 1px solid $stroke;
+  }
+
+  dt {
+    color: $text-heading;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.cs_pdp_reviews {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16);
+  margin-top: rem(16);
+
+  li {
+    padding: rem(24);
+    background-color: $surface-alt;
+    border-radius: $radius-lg;
+
+    @include mq-down(md) {
+      padding-inline: rem(15);
+    }
+  }
+
+  p:not(.cs_rating) {
+    margin-top: rem(8);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  strong {
+    display: block;
+    margin-top: rem(8);
+    font-weight: 500;
+    color: $text-heading;
+  }
+}
+
+// Related products - centred title, 3 product cards
+.cs_related {
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_title {
+    text-align: center;
+  }
+
+  &_grid.cs_shop_grid {
+    margin-top: rem(40);
+  }
+}
+
+// ==========================================================================
+// cart
+// ==========================================================================
+
+// Cart - item rows (220 x 165 image, rating, title, qty + remove, price) | order summary widget
+
+.cs_cart {
+  &_head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(8) rem(16);
+    padding-bottom: rem(7);
+    border-bottom: 1px solid $stroke;
+
+    .cs_sd_title {
+      display: flex;
+      align-items: center;
+      gap: rem(10);
+    }
+  }
+
+  &_count {
+    padding-inline: rem(5);
+    font-family: $font-body;
+    font-size: rem(13);
+    font-weight: 400;
+    line-height: rem(20);
+    color: $text-body;
+    background-color: rgba($primary, 0.1);
+    border: 1px solid rgba($primary, 0.2);
+    border-radius: rem(4);
+  }
+
+  // Text button with a bin icon ("Clear All Cart", "Remove")
+  &_link {
+    display: inline-flex;
+    align-items: center;
+    gap: rem(8);
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $text-body;
+
+    &:hover {
+      color: $primary-text;
+    }
+
+    // icon-only under xsm; the label stays for screen readers
+    &_text {
+      @include mq-down(xsm) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    }
+  }
+}
+
+.cs_cart_item {
+  display: grid;
+  grid-template-columns: minmax(0, rem(220)) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: rem(24);
+  padding-block: rem(24);
+  border-bottom: 1px solid $stroke;
+
+  @include mq-down(md) {
+    grid-template-columns: rem(110) minmax(0, 1fr);
+    gap: rem(16);
+    align-items: start;
+
+    .cs_cart_item_price {
+      grid-column: 2;
+    }
+  }
+
+  &_media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: $radius-lg;
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 220 / 165;
+      object-fit: cover;
+    }
+
+    // dark veil, fades in on hover (same as the case study card)
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: #000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    // Hover (case study card style): the image sits 50px wider and 40px off to
+    // the start, then slides into place
+    @include mq(lg) {
+      aspect-ratio: 220 / 165;
+
+      picture {
+        display: block;
+        height: 100%;
+      }
+
+      img {
+        width: calc(100% + 50px);
+        max-width: none;
+        height: 100%;
+        aspect-ratio: auto;
+        transform: translate3d(-40px, 0, 0);
+        transition: transform 0.35s ease;
+      }
+
+      [dir="rtl"] & img {
+        transform: translate3d(40px, 0, 0);
+      }
+    }
+  }
+
+  @include mq(lg) {
+    &:hover &_media img {
+      transform: none;
+    }
+
+    &:hover &_media::after {
+      opacity: 0.3;
+    }
+  }
+
+  &_info {
+    align-self: start;
+    padding-top: rem(16);
+
+    @include mq-down(md) {
+      padding-top: 0;
+    }
+  }
+
+  &_title {
+    margin-top: rem(8);
+    font-size: rem(22);
+    font-weight: 600;
+    line-height: rem(30);
+
+    @include mq-down(sm) {
+      font-size: rem(20);
+      line-height: rem(28);
+    }
+
+    @include mq(md) {
+      font-size: rem(24);
+      line-height: rem(32);
+    }
+
+    a:hover {
+      color: $primary-text;
+    }
+  }
+
+  &_actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: rem(16);
+    margin-top: rem(16);
+
+    // icon-only Remove sits at the far end under xsm
+    .cs_cart_link {
+      @include mq-down(xsm) {
+        margin-inline-start: auto;
+      }
+    }
+  }
+
+  &_price {
+    font-family: $font-heading;
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: rem(30);
+    color: $text-heading;
+  }
+}
+
+.cs_qty_sm {
+  height: rem(35);
+
+  button {
+    width: rem(32);
+  }
+}
+
+// Order summary - discount field, totals, checkout button
+.cs_summary {
+  &_code {
+    margin-top: rem(16);
+
+    label {
+      display: block;
+      font-size: rem(16);
+      line-height: rem(24);
+      color: $text-heading;
+    }
+  }
+
+  &_field {
+    display: flex;
+    align-items: center;
+    gap: rem(8);
+    height: rem(50);
+    margin-top: rem(4);
+    padding-block: rem(2) rem(2);
+    padding-inline: rem(16) rem(2);
+    background-color: $surface;
+    border-radius: $radius-xs;
+
+    input {
+      flex: 1;
+      min-width: 0;
+      font: inherit;
+      font-size: rem(16);
+      color: $text-heading;
+      background: none;
+      border: 0;
+
+      &::placeholder {
+        color: color-mix(in srgb, #{$text-body} 50%, transparent);
+      }
+
+      &:focus {
+        outline: none;
+      }
+    }
+
+    // Focus ring on the whole field, around the input and its button
+    &:has(input:focus) {
+      outline: 2px solid $primary;
+      outline-offset: 2px;
+    }
+
+    button {
+      height: rem(46);
+      padding-inline: rem(24);
+      font-size: rem(16);
+      font-weight: 500;
+      color: $white;
+      background-color: $ink;
+      border-radius: $radius-sm;
+
+      &:hover {
+        background-color: $primary;
+      }
+    }
+  }
+
+  &_rows {
+    margin: rem(24) 0 0;
+
+    div {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: rem(16);
+
+      & + div {
+        margin-top: rem(6);
+      }
+    }
+
+    dt {
+      font-size: rem(16);
+      line-height: rem(24);
+    }
+
+    small {
+      display: block;
+      font-size: rem(13);
+      line-height: rem(20);
+    }
+
+    dd {
+      margin: 0;
+      font-size: rem(18);
+      line-height: rem(28);
+      color: $text-heading;
+    }
+  }
+
+  & &_rows &_total {
+    margin-top: rem(8);
+    padding-top: rem(8);
+    border-top: 1px solid $stroke;
+
+    dd {
+      font-family: $font-heading;
+      font-size: rem(20);
+      font-weight: 600;
+      line-height: rem(30);
+    }
+  }
+
+  &_btn {
+    width: 100%;
+    margin-top: rem(17);
+  }
+}
+
+// ==========================================================================
+// checkout
+// ==========================================================================
+
+// Checkout - billing fields, payment method cards, card fields | order summary with items
+
+.cs_checkout {
+  // wider order summary on small desktops
+  .cs_sd_grid {
+    @include mq(lg) {
+      @include mq-down(xl) {
+        grid-template-columns: minmax(0, 1fr) rem(360);
+      }
+    }
+  }
+
+  &_sub {
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_grid {
+    margin-top: rem(18);
+  }
+
+  &_title {
+    margin-top: rem(40);
+  }
+
+  &_card {
+    margin-top: rem(24);
+  }
+
+  .cs_form_control {
+    border-color: $stroke;
+    border-radius: $radius-sm;
+
+    &:focus {
+      border-color: $primary;
+    }
+  }
+
+  .cs_form_label span {
+    color: $text-body;
+  }
+
+  .cs_form_check input {
+    accent-color: $primary;
+  }
+}
+
+// Payment method - three radio cards, selected one tinted purple
+.cs_pay_methods {
+  display: grid;
+  gap: rem(16);
+  margin: rem(24) 0 0;
+  padding: 0;
+  border: 0;
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+// the card (span) fills the stretched grid cell, so all options in a row share one height
+.cs_pay_opt {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  span {
+    display: block;
+    flex: 1;
+    min-height: rem(162);
+    padding: rem(23);
+    font-size: rem(16);
+    line-height: rem(24);
+    background-color: $surface;
+    border: 1px solid rgba($primary, 0.2);
+    border-radius: $radius-lg;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    @include mq-down(xl) {
+      padding-inline: rem(14); // 15 incl. the 1px border
+    }
+  }
+
+  i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(50);
+    height: rem(50);
+    font-size: rem(24);
+    color: $primary-text;
+    background-color: $surface-alt;
+    border-radius: $radius-xs;
+  }
+
+  strong {
+    display: block;
+    margin-top: rem(8);
+    font-family: $font-heading;
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+    color: $text-heading;
+  }
+
+  input:checked + span {
+    background-color: rgba($primary, 0.1);
+    border-color: $primary;
+
+    i {
+      background-color: $surface;
+    }
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+// Summary extras - title row with item count, item list, line above the discount field
+.cs_summary {
+  &_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(16);
+  }
+
+  &_badge {
+    color: $primary-text;
+  }
+
+  &_items {
+    display: flex;
+    flex-direction: column;
+    gap: rem(8);
+    margin-top: rem(16);
+
+    li {
+      display: grid;
+      grid-template-columns: rem(75) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: rem(8);
+      font-size: rem(16);
+      line-height: rem(24);
+    }
+
+    // the photos carry a light grey backdrop - a 5% lift turns it white
+    img {
+      width: rem(75);
+      height: rem(55);
+      object-fit: cover;
+      background-color: $white;
+      border-radius: $radius-xs;
+      filter: brightness(1.05);
+    }
+
+    strong {
+      font-weight: 400;
+      color: $text-heading;
+    }
+  }
+
+  &_code_line {
+    margin-top: rem(24);
+    padding-top: rem(16);
+    border-top: 1px solid $stroke;
+  }
+}

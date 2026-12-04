@@ -1,0 +1,123 @@
+@use "sass:map";
+@use "../common" as *;
+
+// Theme tokens - light by default; the dark values live in shortcode/_dark.scss.
+:root {
+  --body-bg: #{$white};
+  --surface: #{$white};
+  --surface-alt: #{$off-white};
+  --bg-light: #{$light};
+  --stroke: #{$border-color};
+  --ink: #{$heading-color};
+  --text-heading: #{$heading-color};
+  --text-body: #{$body-color};
+  // Brand colours as text - darker where needed for 4.5:1 contrast
+  --primary-text: #{$primary};
+  --secondary-text: #0a7a7b;
+  --success-text: #007a39;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --gradient-glow: linear-gradient(90deg, #f2f2f9 0%, #ece9f8 40%, #eff6f8 80%, #{$white} 100%);
+  color-scheme: light;
+}
+
+// Sections and cards that stay dark in light mode keep the bright text colours
+.cs_footer:not(.cs_footer_light),
+.cs_cases,
+.cs_hiw,
+.cs_team2,
+.cs_builder3,
+.cs_agent_panel,
+.cs_ab_config,
+.cs_hiw_card,
+.cs_svc2_card_knowledge,
+.cs_engage_card_dark,
+.cs_fact_card_dark,
+.cs_ts_rating {
+  --primary-text: #9a7aff;
+  --secondary-text: #{$secondary};
+  --success-text: #{$success};
+}
+
+// Radii above 10px drop to 10px below 992px
+@include mq-down(lg) {
+  :root {
+    --radius-md: 10px;
+    --radius-lg: 10px;
+  }
+}
+
+// ---- Theme / direction switcher (fixed, top-end - clears the header) -------------------
+.cs_theme_switcher {
+  position: fixed;
+  inset-inline-end: rem(16);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: map.get($z-index, "floating");
+  display: flex;
+  flex-direction: column;
+  gap: rem(8);
+
+  button {
+    @include flex-center;
+    width: rem(44);
+    height: rem(44);
+    font-family: $font-heading;
+    font-size: rem(13);
+    font-weight: 700;
+    color: $text-heading;
+    background-color: $surface;
+    border: 1px solid $stroke;
+    border-radius: 50%;
+    box-shadow: 0 10px 30px rgba($dark, 0.12);
+    transition: $transition;
+
+    &:hover,
+    &:focus-visible {
+      color: $white;
+      background-color: $primary;
+      border-color: $primary;
+    }
+
+    i {
+      font-size: rem(20);
+    }
+  }
+}
+
+// ---- Scroll-to-top button (fixed, bottom-end) - JS adds .cs_is_visible once scrolled ------
+.cs_scroll_top {
+  @include flex-center;
+  position: fixed;
+  inset-inline-end: rem(16);
+  bottom: rem(24);
+  z-index: map.get($z-index, "floating");
+  width: rem(44);
+  height: rem(44);
+  color: $white;
+  background-color: $primary;
+  border: 1px solid $primary;
+  border-radius: 50%;
+  box-shadow: 0 10px 30px rgba($primary, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(rem(16));
+  transition: $transition;
+
+  &.cs_is_visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: $primary-text;
+    background-color: $surface;
+  }
+
+  i {
+    font-size: rem(18);
+    line-height: 1;
+  }
+}

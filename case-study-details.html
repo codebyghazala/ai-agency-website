@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="See how Aipot delivered real-time route optimization across 40+ vehicles - the challenge, our approach, the system we built and the results.">
+  <meta name="keywords" content="ai agency, ai startup, saas, tech startup, artificial intelligence, machine learning, chatbot, software, technology, business, html5 template, bootstrap, tailwind">
+  <meta name="author" content="Laralink">
+  <title>Real-time route optimization across 40+ vehicles | Aipot - AI Agency, SaaS & Tech Startup HTML5 Template</title>
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="icon" href="assets/img/apple-touch-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <!-- Vendor -->
+  <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/vendor/remixicon.css">
+  <link rel="stylesheet" href="assets/css/vendor/lenis.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Applies the saved theme -->
+  <script src="assets/js/theme-init.js"></script>
+</head>
+<body>
+  <!-- Start Preloader -->
+  <div class="cs_preloader" data-preloader aria-hidden="true">
+    <div class="cs_preloader_inner">
+      <div class="cs_preloader_core">
+        <span class="cs_preloader_orbit"><span></span><span></span></span>
+        <span class="cs_preloader_orbit"><span></span></span>
+        <span class="cs_preloader_mark"></span>
+      </div>
+      <div class="cs_preloader_meta">
+        <span class="cs_preloader_count"><span data-preloader-count>0</span>%</span>
+        <span class="cs_preloader_status" data-preloader-status="Initializing neural core|Loading models|Training agents|Deploying intelligence">Initializing neural core</span>
+        <span class="cs_preloader_bar"></span>
+      </div>
+    </div>
+  </div>
+  <!-- End Preloader -->
+  <!-- Start Header Section -->
+  <header class="cs_header cs_header_overlay cs_section_wide" data-header>
+    <div class="cs_header_topbar cs_section_wide">
+      <div class="container cs_header_topbar_inner cs_header_topbar_inner_split">
+        <p class="cs_header_topbar_info">
+          <a href="contact.html">Email: Contact via enquiry page</a>
+          <span class="cs_header_sep" aria-hidden="true"></span>
+          <a href="contact.html">Call: +1 (545) 357 8989</a>
+        </p>
+        <div class="cs_header_topbar_social">
+          <a href="#">Facebook</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">Twitter</a>
+          <span class="cs_header_sep" aria-hidden="true"></span>
+          <div class="cs_header_lang">
+          <button type="button">Lang: EN <i class="ri-arrow-down-s-line" aria-hidden="true"></i></button>
+          <ul>
+            <li><a href="#">English</a></li>
+            <li><a href="#">Deutsch</a></li>
+            <li><a href="#">Français</a></li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="cs_header_bar">
+        <a href="index.html" class="cs_header_logo">
+          <img class="cs_logo_light" src="assets/img/logo.svg" alt="Aipot" width="136" height="35"><img class="cs_logo_dark" src="assets/img/logo-white.svg" alt="Aipot" width="136" height="35">
+        </a>
+        <nav class="cs_header_nav" id="cs_main_menu" data-menu aria-label="Main menu">
+          <ul class="cs_header_menu">
+            <li class="cs_header_item">
+              <a href="index.html" class="cs_header_link">Home</a>
+            </li>
+            <li class="cs_header_item"><a href="about.html" class="cs_header_link">About</a></li>
+            <li class="cs_header_item">
+              <a href="services.html" class="cs_header_link">Services</a>
+              <button type="button" class="cs_header_caret" data-submenu-toggle aria-label="Toggle Services menu" aria-expanded="false"><i class="ri-arrow-down-s-line" aria-hidden="true"></i></button>
+              <ul class="cs_header_dropdown">
+                <li><a href="services.html">Services</a></li>
+                <li><a href="service-details.html">Service Details</a></li>
+              </ul>
+            </li>
+            <li class="cs_header_item">
+              <a href="#" class="cs_header_link cs_is_active">Pages</a>
+              <button type="button" class="cs_header_caret" data-submenu-toggle aria-label="Toggle Pages menu" aria-expanded="false"><i class="ri-arrow-down-s-line" aria-hidden="true"></i></button>
+              <ul class="cs_header_dropdown cs_header_dropdown_cols">
+                <li><a href="team.html">Team</a></li>
+                <li><a href="team-details.html">Team Details</a></li>
+                <li><a href="case-study.html">Case Study</a></li>
+                <li><a href="case-study-details.html" aria-current="page">Case Study Details</a></li>
+                <li><a href="pricing.html">Pricing Plan</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="testimonials.html">Testimonials</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="project-details.html">Project Details</a></li>
+                <li><a href="career.html">Career</a></li>
+                <li><a href="career-details.html">Career Details</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                <li><a href="404.html">404 Error</a></li>
+              </ul>
+            </li>
+            <li class="cs_header_item">
+              <a href="shop.html" class="cs_header_link">Shop</a>
+              <button type="button" class="cs_header_caret" data-submenu-toggle aria-label="Toggle Shop menu" aria-expanded="false"><i class="ri-arrow-down-s-line" aria-hidden="true"></i></button>
+              <ul class="cs_header_dropdown">
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="product-details.html">Product Details</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="checkout.html">Checkout</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+              </ul>
+            </li>
+            <li class="cs_header_item">
+              <a href="blog-grid.html" class="cs_header_link">Blog</a>
+              <button type="button" class="cs_header_caret" data-submenu-toggle aria-label="Toggle Blog menu" aria-expanded="false"><i class="ri-arrow-down-s-line" aria-hidden="true"></i></button>
+              <ul class="cs_header_dropdown">
+                <li><a href="blog-grid.html">Blog Grid</a></li>
+                <li><a href="blog-classic.html">Blog Classic</a></li>
+                <li><a href="blog-details.html">Blog Details</a></li>
+              </ul>
+            </li>
+            <li class="cs_header_item"><a href="contact.html" class="cs_header_link">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="cs_header_actions">
+          <button type="button" class="cs_header_search" aria-label="Search" aria-haspopup="dialog" data-search-open><i class="ri-search-line" aria-hidden="true"></i></button>
+          <a href="contact.html" class="cs_btn cs_btn_primary cs_header_cta">Let's Talk <i class="ri-arrow-right-s-line" aria-hidden="true"></i></a>
+          <button type="button" class="cs_header_grid" aria-label="Open side panel" data-side-menu-open><i class="ri-layout-grid-line" aria-hidden="true"></i></button>
+          <button class="cs_header_toggle" type="button" data-menu-toggle aria-controls="cs_main_menu" aria-label="Toggle menu" aria-expanded="false">
+            <i class="ri-menu-line" aria-hidden="true"></i>
+            <i class="ri-close-line" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- End Header Section -->
+  <!-- Start Search Overlay Section -->
+  <div class="cs_search_popup" data-search role="dialog" aria-modal="true" aria-label="Search" aria-hidden="true">
+    <button class="cs_search_popup_close" type="button" aria-label="Close search" data-search-close><i class="ri-close-line" aria-hidden="true"></i></button>
+    <form class="cs_search_popup_form" action="blog-grid.html" role="search">
+      <input class="cs_search_popup_input" type="search" name="s" placeholder="Search here..." aria-label="Search keyword" autocomplete="off" required>
+      <button class="cs_search_popup_submit" type="submit" aria-label="Submit search"><i class="ri-search-line" aria-hidden="true"></i></button>
+    </form>
+  </div>
+  <!-- End Search Overlay Section -->
+  <!-- Start Side Menu Section -->
+  <div class="cs_side_menu" data-offcanvas aria-hidden="true">
+    <div class="cs_side_menu_overlay" data-offcanvas-close></div>
+    <div class="cs_side_menu_panel" role="dialog" aria-modal="true" aria-label="Side menu">
+      <button class="cs_side_menu_close" type="button" aria-label="Close side menu" data-offcanvas-close><i class="ri-close-line" aria-hidden="true"></i></button>
+      <a href="index.html" class="cs_side_menu_logo"><img class="cs_logo_light" src="assets/img/logo.svg" alt="Aipot" width="136" height="35"><img class="cs_logo_dark" src="assets/img/logo-white.svg" alt="Aipot" width="136" height="35"></a>
+      <p class="cs_side_menu_about">We craft digital experiences that drive growth. Passionate about design, technology, and delivering measurable results for our clients.</p>
+      <nav class="cs_side_menu_nav" aria-label="Side menu links">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Service</a></li>
+          <li><a href="blog-grid.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="cs_side_menu_contact">
+        <p class="cs_side_menu_label">Contact</p>
+        <ul>
+          <li><a href="contact.html">Enquiries via contact page</a></li>
+          <li><a href="contact.html">Contact via enquiry page</a></li>
+        </ul>
+        <p class="cs_side_menu_label">Address</p>
+        <address>3535 Williams Avenue Los Angeles, CA 80017</address>
+      </div>
+      <ul class="cs_side_menu_social">
+        <li><a href="#" aria-disabled="true" onclick="return false" target="_blank" rel="noopener" aria-label="Facebook"><i class="ri-facebook-fill" aria-hidden="true"></i></a></li>
+        <li><a href="#" aria-disabled="true" onclick="return false" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ri-linkedin-fill" aria-hidden="true"></i></a></li>
+        <li><a href="#" aria-disabled="true" onclick="return false" target="_blank" rel="noopener" aria-label="X"><i class="ri-twitter-x-line" aria-hidden="true"></i></a></li>
+      </ul>
+      <p class="cs_side_menu_copy">&copy; 2026 Aipot. All rights reserved by Laralink</p>
+    </div>
+  </div>
+  <!-- End Side Menu Section -->
+  <main>
+    <!-- Start Page Banner Section -->
+    <section class="cs_page_banner cs_page_banner_long">
+      <picture>
+        <img class="cs_page_banner_bg" src="assets/img/page-banner.jpg" alt="Abstract AI network background" width="1920" height="504">
+      </picture>
+      <div class="container cs_page_banner_inner">
+        <h1 class="cs_page_banner_title">Real-time route optimization across 40+ vehicles</h1>
+        <nav aria-label="Breadcrumb">
+          <ol class="cs_breadcrumb">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="case-study.html">Case Study</a></li>
+            <li aria-current="page">Real-time route optimization across 40+ vehicles</li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+    <!-- End Page Banner Section -->
+    <!-- Start Case Study Details Section -->
+    <section class="cs_sd cs_csd_page">
+      <div class="container cs_sd_grid">
+        <div class="cs_sd_main">
+          <div class="cs_sd_block">
+            <picture class="cs_csd_media">
+              <img src="assets/img/case-detail.jpg" alt="Connected vehicles with live routing overlays on a city road" width="952" height="500">
+            </picture>
+            <span class="cs_section_label cs_csd_label">Overview</span>
+            <h2 class="cs_section_title">The problem with static routing in a dynamic fleet.</h2>
+            <p class="cs_sd_lead">Veltrix Logistics was running 40+ vehicles across 12 depots with a routing system designed for a smaller operation. Dispatchers were manually assigning routes each morning, then re-planning by phone throughout the day as traffic, weather, and order volumes shifted.</p>
+            <p class="cs_sd_text">The result was predictable: routes went stale within hours, drivers were idle between stops, fuel costs climbed, and customers received delivery windows the operation couldn't reliably hit. On-time delivery sat at 81% — unacceptable for a company competing on service level agreements.</p>
+            <p class="cs_sd_text">Veltrix needed a system that could re-optimize continuously, not once a day. They came to Aipot with a clear goal: replace manual dispatch with an intelligent system that could plan, adapt, and learn.</p>
+            <div class="cs_csd_boxes">
+              <div class="cs_csd_box"><h3>The Challenge</h3><p>Manual dispatch across 40+ vehicles created stale routes, idle time between stops, and rising fuel costs. Dispatchers spent 6+ hours daily re-planning by phone, and on-time delivery had dropped to 81%.</p></div>
+              <div class="cs_csd_box"><h3>The Solution</h3><p>A custom ML routing engine combined with an AI dispatch agent that continuously re-optimizes routes in real time, integrated directly into Veltrix's existing fleet management software.</p></div>
+            </div>
+          </div>
+          <div class="cs_sd_block">
+            <span class="cs_section_label">Our Approach</span>
+            <h2 class="cs_sd_title">Four phases, twelve weeks.</h2>
+            <p class="cs_sd_text">We ran a structured engagement — discovery through deployment — with weekly checkpoints and a working system in production by week ten.</p>
+            <ol class="cs_journey_list cs_sd_process">
+              <li class="cs_milestone">
+                <span class="cs_milestone_num">01</span>
+                <div>
+                  <h3 class="cs_milestone_title">Operational discovery & data audit</h3>
+                  <p class="cs_milestone_text">We spent two weeks embedded with dispatch teams, mapping every decision point, constraint, and exception. We audited three years of route history, GPS traces, traffic data, and delivery outcomes to establish a clean baseline.</p>
+                </div>
+              </li>
+              <li class="cs_milestone">
+                <span class="cs_milestone_num">02</span>
+                <div>
+                  <h3 class="cs_milestone_title">Routing engine design & model training</h3>
+                  <p class="cs_milestone_text">We built a custom optimization model combining vehicle routing with time windows (VRPTW), real-time traffic feeds, and learned delivery-time estimates per stop. The model was trained on historical data and validated against live routes.</p>
+                </div>
+              </li>
+              <li class="cs_milestone">
+                <span class="cs_milestone_num">03</span>
+                <div>
+                  <h3 class="cs_milestone_title">AI dispatch agent & integration</h3>
+                  <p class="cs_milestone_text">An AI agent was built to monitor live operations, detect disruptions (traffic, delays, new orders), and automatically re-route affected vehicles. It integrated with Veltrix's existing fleet software via API — no rip-and-replace.</p>
+                </div>
+              </li>
+              <li class="cs_milestone">
+                <span class="cs_milestone_num">04</span>
+                <div>
+                  <h3 class="cs_milestone_title">Pilot, rollout & continuous learning</h3>
+                  <p class="cs_milestone_text">We piloted on 8 vehicles for three weeks, tuned the model against real-world edge cases, then rolled out across the full fleet. The system now retrains weekly on new delivery data.</p>
+                </div>
+              </li>
+            </ol>
+            <figure class="cs_td_quote">
+              <blockquote>“We went from dispatchers firefighting every morning to a system that just handles it. Our team now focuses on exceptions and customer relationships — not route spreadsheets.”</blockquote>
+              <figcaption>— Sarah Kim<span>Chief Operating Officer</span></figcaption>
+            </figure>
+          </div>
+          <div class="cs_sd_block">
+            <span class="cs_section_label">What We Built</span>
+            <h2 class="cs_sd_title">A live optimization system, not a static planner.</h2>
+            <p class="cs_sd_text">The system runs continuously, ingesting live signals and re-optimizing routes as conditions change. Dispatch teams see a single dashboard; the AI agent handles the rest.</p>
+            <ul class="cs_check_list">
+              <li><i class="ri-check-line" aria-hidden="true"></i>Real-time traffic and weather ingestion</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i>Learned per-stop delivery time estimates</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i>Automatic re-routing on disruption</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i>Driver mobile app with live route updates</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i>Dynamic time-window optimization</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i>Fuel and distance cost modeling</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i>Exception alerts and human escalation</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i>Weekly model retraining pipeline</li>
+            </ul>
+          </div>
+          <div class="cs_sd_block cs_csd_stack">
+            <h2 class="cs_sd_title">Technology stack</h2>
+            <ul class="cs_tech_chips cs_csd_chips">
+              <li>Custom ML model</li>
+              <li>VRPTW optimization</li>
+              <li>AI dispatch agent</li>
+              <li>Real-time data pipeline</li>
+              <li>Cloud deployment</li>
+              <li>Fleet API integration</li>
+              <li>Driver mobile app</li>
+            </ul>
+          </div>
+          <div class="cs_sd_block">
+            <span class="cs_section_label">Results</span>
+            <h2 class="cs_sd_title">Measured impact after 90 days in production.</h2>
+            <p class="cs_sd_text">All figures are based on a 90-day post-launch measurement window compared to the previous quarter's baseline.</p>
+            <div class="cs_results_table">
+              <table>
+                <thead><tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Operations time per route</th><td>Baseline</td><td>Optimized</td><td class="cs_is_change">63% faster</td></tr>
+                  <tr><th scope="row">On-time delivery rate</th><td>81%</td><td>98.4%</td><td class="cs_is_change">+17.4 pts</td></tr>
+                  <tr><th scope="row">Fuel cost per delivery</th><td>Baseline</td><td>Reduced</td><td class="cs_is_change">-28%</td></tr>
+                  <tr><th scope="row">Dispatcher hours on manual planning</th><td>6.2 hrs/day</td><td>0.8 hrs/day</td><td class="cs_is_change">-87%</td></tr>
+                  <tr><th scope="row">Idle time between stops</th><td>Baseline</td><td>Reduced</td><td class="cs_is_change">-41%</td></tr>
+                  <tr><th scope="row">Customer delivery-window accuracy</th><td>74%</td><td>96%</td><td class="cs_is_change">+22 pts</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="cs_sd_block cs_csd_outcome">
+            <span class="cs_section_label">Outcome</span>
+            <h2 class="cs_sd_title">From manual dispatch to autonomous operations.</h2>
+            <p class="cs_sd_text">Within one quarter, Veltrix moved from a reactive, phone-based dispatch operation to an autonomous system that plans, monitors, and adapts in real time. Dispatchers were redeployed to customer-facing and exception-handling roles — work that actually benefits from human judgment.</p>
+            <p class="cs_sd_text">The routing engine now processes over 1,200 route decisions per day and retrains weekly on new delivery outcomes. Veltrix is expanding the system to two additional depots in Q3.</p>
+          </div>
+        </div>
+        <aside class="cs_sd_aside">
+          <div class="cs_widget">
+            <h2 class="cs_widget_title">Project Overview</h2>
+            <dl class="cs_info_list">
+              <div><dt>Client</dt><dd>Veltrix Logistics</dd></div>
+              <div><dt>Industry</dt><dd>Logistics & Fleet</dd></div>
+              <div><dt>Fleet size</dt><dd>40+ vehicles</dd></div>
+              <div><dt>Timeline</dt><dd>12 weeks</dd></div>
+              <div><dt>Status</dt><dd><span class="cs_is_live">Live</span></dd></div>
+              <div><dt>Region</dt><dd>United Kingdom</dd></div>
+            </dl>
+          </div>
+          <div class="cs_widget">
+            <h2 class="cs_widget_title">Key Results</h2>
+            <ul class="cs_stat_list">
+              <li><strong>63%</strong><span>Faster route operations</span></li>
+              <li><strong>-28%</strong><span>Fuel cost per delivery</span></li>
+              <li><strong>98.4%</strong><span>On-time delivery rate</span></li>
+              <li><strong>-87%</strong><span>Manual planning hours</span></li>
+            </ul>
+          </div>
+          <div class="cs_widget">
+            <h2 class="cs_widget_title">Related Case Studies</h2>
+            <ul class="cs_post_list">
+              <li>
+                <a href="case-study-details.html">
+                  <picture><img src="assets/img/thumb-1.jpg" alt="SaaS AI support agent that resolves 70% of tickets" width="75" height="75" loading="lazy"></picture>
+                  <span><small>SaaS</small>AI support agent that resolves 70% of tickets</span>
+                </a>
+              </li>
+              <li>
+                <a href="case-study-details.html">
+                  <picture><img src="assets/img/thumb-2.jpg" alt="Predictive lead scoring for enterprise sales" width="75" height="75" loading="lazy"></picture>
+                  <span><small>Fintech</small>Predictive lead scoring for enterprise sales</span>
+                </a>
+              </li>
+              <li>
+                <a href="case-study-details.html">
+                  <picture><img src="assets/img/thumb-3.jpg" alt="AI-Powered Fraud Detection" width="75" height="75" loading="lazy"></picture>
+                  <span><small>FinTech</small>AI-Powered Fraud Detection</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="cs_widget">
+            <h2 class="cs_widget_title">Services Used</h2>
+            <ul class="cs_tag_list">
+              <li>AI Strategy</li>
+              <li>Custom AI Development</li>
+              <li>AI Agents</li>
+              <li>Machine Learning</li>
+              <li>AI Integration</li>
+            </ul>
+          </div>
+          <div class="cs_widget cs_widget_dark">
+            <h2 class="cs_widget_title">Have a similar challenge?</h2>
+            <p>Tell us about your operations. We'll assess feasibility and outline a practical path forward.</p>
+            <a href="contact.html" class="cs_btn cs_btn_primary cs_widget_btn">Book a Strategy Call <i class="ri-arrow-right-s-line" aria-hidden="true"></i></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <!-- End Case Study Details Section -->
+    <!-- Start CTA Section -->
+    <section class="cs_cta">
+      <div class="container">
+        <div class="cs_cta_box">
+          <video class="cs_cta_bg" autoplay muted loop playsinline preload="metadata" poster="assets/img/cta-bg.jpg" aria-hidden="true">
+            <source src="assets/video/cta-video.mp4" type="video/mp4">
+          </video>
+          <div class="cs_cta_content cs_cta_content_wide">
+            <h2 class="cs_section_title cs_cta_title">Ready to write your own case study?</h2>
+            <p class="cs_cta_text">Tell us about your biggest operational challenge. We'll show you what an AI system could do — and how fast we can ship it.</p>
+          </div>
+          <a href="contact.html" class="cs_btn cs_btn_primary cs_btn_lg cs_cta_btn">Start an AI Project <i class="ri-arrow-right-s-line" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+    <!-- End CTA Section -->
+  </main>
+  <!-- Start Footer Section -->
+  <footer class="cs_footer">
+    <img class="cs_footer_mark" src="assets/img/footer-mark.svg" alt="Aipot brand mark" width="800" height="764" loading="lazy">
+    <div class="container cs_footer_inner">
+      <div class="cs_footer_newsletter">
+        <div class="cs_footer_newsletter_text">
+          <h2 class="cs_footer_newsletter_title">Join our Newsletter</h2>
+          <p>Get AI insights, case studies, and strategy guides delivered monthly.</p>
+        </div>
+        <form class="cs_footer_form" action="#" data-demo-form>
+          <label class="visually-hidden" for="newsletter-email">Email address</label>
+          <input class="cs_footer_input" id="newsletter-email" type="email" name="email" placeholder="Contact via enquiry page" autocomplete="email" required>
+          <button class="cs_btn cs_btn_primary" type="submit">Subscribe <i class="ri-arrow-right-s-line" aria-hidden="true"></i></button>
+        </form>
+      </div>
+      <div class="cs_footer_main">
+        <div class="cs_footer_brand">
+          <a href="index.html" class="cs_footer_logo"><img src="assets/img/logo-white.svg" alt="Aipot" width="136" height="35"></a>
+          <p class="cs_footer_about">We craft digital experiences that drive growth. Passionate about design, technology, and delivering measurable results for our clients.</p>
+          <ul class="cs_footer_social">
+            <li><a href="#" aria-disabled="true" onclick="return false" target="_blank" rel="noopener"><i class="ri-facebook-fill" aria-hidden="true"></i><span>Facebook</span></a></li>
+            <li><a href="#" aria-disabled="true" onclick="return false" target="_blank" rel="noopener"><i class="ri-linkedin-fill" aria-hidden="true"></i><span>LinkedIn</span></a></li>
+            <li><a href="#" aria-disabled="true" onclick="return false" target="_blank" rel="noopener"><i class="ri-twitter-x-line" aria-hidden="true"></i><span>Twitter</span></a></li>
+          </ul>
+        </div>
+        <div class="cs_footer_col">
+          <h3 class="cs_footer_heading">Company</h3>
+          <ul class="cs_footer_links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="case-study.html">Case Studies</a></li>
+              <li><a href="blog-grid.html">Blog</a></li>
+              <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="cs_footer_col">
+          <h3 class="cs_footer_heading">AI Services</h3>
+          <ul class="cs_footer_links">
+              <li><a href="service-details.html">Strategy & Consulting</a></li>
+              <li><a href="service-details.html">Custom Development</a></li>
+              <li><a href="service-details.html">AI Agent Development</a></li>
+              <li><a href="service-details.html">Workflow Automation</a></li>
+              <li><a href="service-details.html">Conversational AI</a></li>
+              <li><a href="service-details.html">Voice AI</a></li>
+          </ul>
+        </div>
+        <div class="cs_footer_col">
+          <h3 class="cs_footer_heading">Contact</h3>
+          <ul class="cs_footer_contact">
+            <li><a href="contact.html">Enquiries via contact page</a></li>
+            <li><a href="contact.html">Contact via enquiry page</a></li>
+          </ul>
+          <h3 class="cs_footer_heading cs_footer_heading_address">Address</h3>
+          <address class="cs_footer_address">3535 Williams Avenue Los Angeles, CA 80017</address>
+        </div>
+      </div>
+    </div>
+    <div class="cs_footer_bottom">
+      <div class="container cs_footer_bottom_inner">
+        <p>&copy; 2026 Aipot. All rights reserved by Laralink</p>
+        <ul class="cs_footer_legal">
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms-conditions.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <!-- End Footer Section -->
+  <!-- Vendor -->
+  <script src="assets/js/vendor/lenis.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

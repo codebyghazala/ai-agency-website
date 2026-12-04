@@ -1,0 +1,3322 @@
+@use "../common" as *;
+
+// Less-used sections and pages
+
+// ==========================================================================
+// career
+// ==========================================================================
+
+// Careers page - intro (image | text + perks), open roles accordion, hiring process
+
+.cs_career {
+  padding-top: rem(50);
+
+  @include mq(md) {
+    padding-top: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-top: rem(132);
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(40);
+
+    @include mq(lg) {
+      grid-template-columns: minmax(0, 586fr) minmax(0, 708fr);
+      gap: rem(48);
+    }
+
+    @include mq(xl) {
+      column-gap: rem(146);
+    }
+  }
+
+  &_media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 586 / 436;
+    object-fit: cover;
+    border-radius: $radius-lg;
+  }
+
+  .cs_section_title {
+    margin-top: 0;
+  }
+
+  &_lead {
+    margin-top: rem(16);
+    font-size: rem(18);
+    line-height: rem(28);
+
+    &_sm {
+      margin-top: rem(8);
+    }
+  }
+
+  &_perks.cs_check_list {
+    @include mq(lg) {
+      margin-top: rem(24);
+
+      li {
+        padding-block: rem(10);
+      }
+    }
+  }
+}
+
+.cs_roles {
+  padding-top: rem(50);
+
+  @include mq(md) {
+    padding-top: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-top: rem(116);
+  }
+
+  &_head {
+    text-align: center;
+  }
+
+  &_list {
+    display: flex;
+    flex-direction: column;
+    gap: rem(10);
+    margin-top: rem(40);
+  }
+}
+
+// Job row - 112px off-white head; the open body sits below on a white panel with a line on top
+.cs_job {
+  overflow: hidden;
+  background-color: $surface-alt;
+  border-radius: $radius-lg;
+
+  &_heading {
+    margin: 0;
+  }
+
+  // badge + toggle pinned to the top-right corner; padding-end keeps the text clear of them
+  // (under md the badge drops in below the title instead)
+  &_head {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: rem(16) rem(15);
+    padding-inline-end: rem(71);
+    text-align: start;
+
+    @include mq(md) {
+      padding-inline-end: rem(224);
+    }
+
+    @include mq(lg) {
+      min-height: rem(112);
+      padding-block: rem(24);
+      padding-inline-start: rem(24);
+    }
+  }
+
+  &_title {
+    display: block;
+    font-family: $font-heading;
+    font-size: rem(22);
+    font-weight: 600;
+    line-height: rem(30);
+    color: $text-heading;
+
+    @include mq(md) {
+      font-size: rem(24);
+      line-height: rem(32);
+    }
+  }
+
+  &_head:hover &_title {
+    color: $primary-text;
+  }
+
+  &_meta {
+    order: 2;
+    font-weight: 400;
+    margin-top: rem(8);
+    font-size: rem(16);
+    line-height: rem(24);
+
+    @include mq-down(xsm) {
+      font-size: rem(14);
+      line-height: rem(22);
+    }
+
+    span {
+      margin-inline: rem(6);
+    }
+  }
+
+  &_team {
+    order: 1;
+    margin-top: rem(8);
+    padding: rem(5) rem(15);
+    font-size: rem(14);
+    line-height: rem(20);
+    color: $primary-text;
+    background-color: $surface;
+    border: 1px solid rgba($primary, 0.2);
+    border-radius: $radius-pill;
+
+    @include mq(md) {
+      font-size: rem(16);
+      line-height: rem(24);
+      position: absolute;
+      top: rem(18);
+      inset-inline-end: rem(71);
+      margin-top: 0;
+    }
+
+    @include mq(lg) {
+      top: rem(31);
+      inset-inline-end: rem(90);
+    }
+  }
+
+  .cs_faq3_item_icon {
+    position: absolute;
+    top: rem(16);
+    inset-inline-end: rem(15);
+
+    @include mq(lg) {
+      top: rem(24);
+      inset-inline-end: rem(24);
+    }
+  }
+
+  &_body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+
+    > div {
+      overflow: hidden;
+    }
+  }
+
+  &.cs_is_open &_body {
+    grid-template-rows: 1fr;
+  }
+
+  &.cs_is_open .cs_faq3_item_icon img {
+    transform: none;
+  }
+
+  &_content {
+    display: grid;
+    background-color: $surface;
+    border: 1px solid $stroke;
+    border-top: 0;
+    border-radius: 0 0 $radius-lg $radius-lg;
+
+    @include mq(lg) {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    @include mq(xl) {
+      grid-template-columns: minmax(0, 976fr) minmax(0, 464fr);
+    }
+  }
+
+  &_details {
+    padding: rem(24) rem(15);
+
+    @include mq(xl) {
+      padding-inline: rem(24);
+    }
+
+    h4 {
+      margin-top: rem(16);
+      font-size: rem(20);
+      font-weight: 600;
+      line-height: rem(30);
+    }
+
+    .cs_check_list {
+      margin-top: rem(8);
+
+      li {
+        padding-inline-end: 0;
+      }
+    }
+  }
+
+  &_intro {
+    max-width: rem(928);
+    font-size: rem(18);
+    line-height: rem(28);
+  }
+
+  &_apply {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: rem(24) rem(15);
+    border-top: 1px solid $stroke;
+
+    @include mq(lg) {
+      border-top: 0;
+      border-inline-start: 1px solid $stroke;
+    }
+
+    @include mq(xl) {
+      padding-inline: rem(24);
+    }
+  }
+}
+
+.cs_hiring {
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_title {
+    text-align: center;
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(16);
+    margin-top: rem(42);
+
+    @include mq(xsm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @include mq(xl) {
+      gap: rem(24);
+    }
+
+    .cs_focus_card {
+      min-height: rem(150);
+      padding-inline: rem(15);
+
+      @include mq(md) {
+        padding-inline: rem(26);
+      }
+
+      p {
+        margin-top: 0;
+      }
+    }
+  }
+}
+
+// ==========================================================================
+// career-details
+// ==========================================================================
+
+// Career details - role copy + overview widget, stack cards, application form
+
+.cs_cd_page {
+  .cs_sd_grid {
+    @include mq(lg) {
+      @include mq-down(xl) {
+        grid-template-columns: minmax(0, 1fr) rem(300);
+      }
+    }
+  }
+}
+
+.cs_cd {
+  &_lead {
+    margin-top: rem(24);
+    font-size: rem(18);
+    line-height: rem(28);
+  }
+
+  &_text {
+    margin-top: rem(8);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_note {
+    margin-top: rem(16);
+    padding: rem(24);
+    font-size: rem(20);
+    line-height: rem(30);
+    background-color: rgba($primary, 0.1);
+    border-radius: $radius-lg;
+
+    @include mq-down(md) {
+      padding-inline: rem(15);
+    }
+
+    strong {
+      font-weight: 600;
+      color: $text-heading;
+    }
+  }
+}
+
+// Plain role list - bold lead-in + body text, optional purple "+" / step number in front
+.cs_role_list {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16);
+  margin-top: rem(8);
+
+  li {
+    display: flex;
+    gap: rem(6);
+    font-size: rem(16);
+    line-height: rem(28);
+  }
+
+  strong {
+    font-family: $font-heading;
+    font-size: rem(18);
+    font-weight: 500;
+    color: $text-heading;
+  }
+
+  &_mark {
+    flex-shrink: 0;
+    font-family: $font-heading;
+    font-size: rem(18);
+    color: $primary-text;
+  }
+
+  &_steps {
+    margin-top: rem(24);
+  }
+}
+
+// Our stack - 2 columns of off-white cards (464 wide), icon beside the title
+.cs_stack_grid {
+  display: grid;
+  gap: rem(16);
+  margin-top: rem(24);
+
+  @include mq(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mq(xl) {
+    gap: rem(24);
+  }
+}
+
+.cs_stack_card {
+  padding: rem(24);
+  background-color: $surface-alt;
+  border-radius: $radius-lg;
+
+  @include mq-down(md) {
+    padding-inline: rem(15);
+  }
+
+  &_title {
+    display: flex;
+    align-items: center;
+    gap: rem(16);
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+  }
+
+  p {
+    margin-top: rem(16);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+}
+
+// Application - centred head, form 40px below
+.cs_apply {
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_head {
+    max-width: rem(800);
+    margin-inline: auto;
+    text-align: center;
+
+    .cs_section_title {
+      margin-top: rem(8);
+    }
+  }
+
+  &_form {
+    margin-top: rem(40);
+  }
+}
+
+// ==========================================================================
+// gallery
+// ==========================================================================
+
+// Gallery - 4-column mosaic, 350px rows, wide (2 cols) and tall (2 rows) tiles;
+// a dark caption slides in from the left on hover / focus (always shown on touch screens)
+.cs_gallery {
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_grid {
+    display: grid;
+    grid-auto-rows: rem(260);
+    gap: rem(16);
+
+    @include mq(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: rem(220);
+    }
+
+    @include mq(xl) {
+      grid-auto-rows: rem(350);
+      gap: rem(24);
+    }
+  }
+
+  &_item {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: $radius-lg;
+
+    @include mq(sm) {
+      &_wide {
+        grid-column: span 2;
+      }
+
+      &_tall {
+        grid-row: span 2;
+      }
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    &:hover img,
+    &:focus-visible img {
+      transform: scale(1.04);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 2px;
+    }
+  }
+
+  &_caption {
+    position: absolute;
+    bottom: rem(24);
+    inset-inline-start: 0;
+    display: flex;
+    flex-direction: column;
+    gap: rem(4);
+    width: fit-content;
+    max-width: calc(100% - #{rem(15)});
+    padding-block: rem(16) rem(16);
+    padding-inline: rem(15);
+
+    @include mq(xxl) {
+      max-width: calc(100% - #{rem(24)});
+      width: rem(371);
+      padding-inline: rem(24) rem(23);
+    }
+    background-color: rgba($dark, 0.8);
+    border-start-start-radius: 0;
+    border-start-end-radius: $radius-lg;
+    border-end-end-radius: $radius-lg;
+    border-end-start-radius: 0;
+    opacity: 0;
+    transform: translateX(rem(-24));
+    transition: opacity 0.35s ease, transform 0.35s ease;
+
+    span {
+      font-size: rem(16);
+      line-height: rem(24);
+      color: $secondary-text;
+    }
+
+    strong {
+      font-family: $font-heading;
+      font-size: rem(20);
+      font-weight: 600;
+      line-height: rem(30);
+      color: $white;
+    }
+  }
+
+  &_item:hover &_caption,
+  &_item:focus-visible &_caption {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (hover: none) {
+    &_caption {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+// ==========================================================================
+// contact
+// ==========================================================================
+
+// Contact - info column (342) + form (952), 600px map, quick answers FAQ
+.cs_contact {
+  padding-top: rem(50);
+
+  @include mq(md) {
+    padding-top: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-top: rem(120);
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(48);
+
+    @include mq(lg) {
+      grid-template-columns: rem(320) minmax(0, 1fr);
+    }
+
+    @include mq(xl) {
+      grid-template-columns: minmax(0, 342fr) minmax(0, 952fr);
+      column-gap: rem(146);
+    }
+  }
+
+  &_info .cs_sd_title {
+    margin-top: rem(4);
+  }
+
+  &_lead {
+    margin-top: rem(8);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_info .cs_contact_list {
+    margin-top: rem(24);
+  }
+
+  &_note {
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_form .cs_form {
+    margin-top: rem(24);
+  }
+
+  &_map {
+    height: rem(600);
+    margin-top: rem(80);
+    overflow: hidden;
+    background-color: $surface-alt;
+    border-radius: $radius-lg;
+
+    @include mq(lg) {
+      margin-top: rem(120);
+    }
+
+    @include mq-down(md) {
+      height: rem(360);
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(1);
+    }
+  }
+}
+
+// Quick answers - no copy or button under the art
+.cs_faq3_contact .cs_faq3_aside {
+  align-self: center;
+}
+
+.cs_faq3_contact .cs_faq3_head .cs_section_title {
+  margin-top: rem(8);
+}
+
+// ==========================================================================
+// auth
+// ==========================================================================
+
+// Sign in / Sign up - robot panel bleeding from the left (826 wide), 708px form on the right
+.cs_auth {
+  position: relative;
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120) rem(122);
+  }
+
+  &_media {
+    display: none;
+
+    @include mq(lg) {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      inset-inline-start: 0;
+      display: block;
+      width: 43.02%;
+    }
+
+    // teal / purple glow behind, transparent robot cut-out above it
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &_robot {
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  &_grid {
+    position: relative;
+    display: grid;
+
+    @include mq(lg) {
+      grid-template-columns: minmax(0, 586fr) minmax(0, 708fr);
+      column-gap: rem(48);
+    }
+
+    @include mq(xl) {
+      column-gap: rem(146);
+    }
+  }
+
+  &_panel {
+    @include mq(lg) {
+      grid-column: 2;
+    }
+  }
+
+  &_title {
+    margin-top: rem(40);
+  }
+
+  &_sub {
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_social {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(16);
+    margin-top: rem(23);
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: rem(8);
+      height: rem(48);
+      font-size: rem(16);
+      font-weight: 500;
+      color: $text-heading;
+      background-color: $surface;
+      border: 1px solid $text-body;
+      border-radius: $radius-sm;
+      transition: color 0.2s ease, border-color 0.2s ease;
+
+      &:hover {
+        color: $primary-text;
+        border-color: $primary;
+      }
+    }
+  }
+
+  // "or continue with email" between two thin lines
+  &_divider {
+    display: flex;
+    align-items: center;
+    gap: rem(29);
+    margin-top: rem(38);
+    font-size: rem(16);
+    line-height: rem(24);
+    white-space: nowrap;
+
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: $stroke;
+    }
+  }
+
+  &_form {
+    margin-top: rem(34);
+  }
+}
+
+// Sign in / Sign up switch - two pills in an off-white track
+.cs_auth_tabs {
+  display: flex;
+  gap: rem(16);
+  padding: rem(12.5) rem(13);
+  background-color: $surface-alt;
+  border: 1px solid $stroke;
+  border-radius: $radius-pill;
+
+  a {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: rem(8);
+    height: rem(48);
+    font-size: rem(16);
+    font-weight: 500;
+    color: $text-heading;
+    background-color: $surface;
+    border: 1px solid rgba($primary, 0.2);
+    border-radius: $radius-pill;
+    transition: color 0.2s ease, background-color 0.2s ease;
+
+    &:hover {
+      color: $primary-text;
+    }
+
+    &.cs_is_active {
+      color: $white;
+      background-color: $ink;
+    }
+  }
+}
+
+// Single-column variant of the form grid
+.cs_form_grid_single {
+  @include mq(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Label with a link on the right (e.g. "Forgot password?")
+.cs_form_label_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: rem(16);
+
+  a {
+    margin-bottom: rem(8);
+    font-size: rem(13);
+    line-height: rem(20);
+    color: $primary-text;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// ==========================================================================
+// legal
+// ==========================================================================
+
+// Privacy policy / Terms - sticky "On this page" TOC (342) | legal copy (952)
+
+.cs_legal {
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: rem(40);
+
+    @include mq(lg) {
+      grid-template-columns: rem(300) minmax(0, 1fr);
+      align-items: start;
+      column-gap: rem(48);
+    }
+
+    @include mq(xxl) {
+      grid-template-columns: minmax(0, 342fr) minmax(0, 952fr);
+      column-gap: rem(146);
+    }
+  }
+
+  &_aside {
+    @include mq(lg) {
+      position: sticky;
+      top: rem(150);
+    }
+
+    // Under lg the "On this page" list collapses behind its title (a [data-toc-toggle] button)
+    .cs_toc_toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: rem(12);
+      width: 100%;
+      font: inherit;
+      color: inherit;
+      text-align: start;
+
+      i {
+        font-size: rem(20);
+        transition: transform 0.3s ease;
+
+        @include mq(lg) {
+          display: none;
+        }
+      }
+
+      &:disabled {
+        cursor: default;
+      }
+    }
+
+    .cs_is_open .cs_toc_toggle i {
+      transform: rotate(180deg);
+    }
+
+    // height animates via grid rows; the list's top gap sits on its first item so it collapses too; closed, the list slides up
+    .cs_toc_body {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 0.35s ease;
+
+      // side padding offsets the pill links' -8px margin so overflow does not clip them
+      .cs_widget_toc {
+        min-height: 0;
+        margin-top: 0;
+        margin-inline: rem(-8);
+        padding-inline: rem(8);
+        overflow: hidden;
+        transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+
+        > li:first-child {
+          margin-top: rem(16);
+        }
+      }
+    }
+
+    @include mq-down(lg) {
+      .cs_widget:not(.cs_is_open) .cs_toc_body {
+        grid-template-rows: 0fr;
+
+        .cs_widget_toc {
+          visibility: hidden;
+          opacity: 0;
+          transform: translateY(rem(-16));
+        }
+      }
+    }
+  }
+
+  &_updated {
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_section {
+    margin-top: rem(40);
+    scroll-margin-top: rem(24);
+
+    h2 {
+      font-size: clamp(rem(28), 2.4vw, rem(36));
+      font-weight: 700;
+      line-height: 1.25;
+    }
+  }
+
+  &_content {
+    margin-top: rem(16);
+
+    > * + * {
+      margin-top: rem(10);
+    }
+
+    a {
+      color: $primary-text;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.cs_bd_body.cs_bd_body_legal {
+  margin-top: 0;
+
+  // Sub-sections are h3 (under the h2 sections) sized like the article h4
+  h3 {
+    margin-top: rem(16);
+    font-size: rem(20);
+    line-height: rem(30);
+
+    + * {
+      margin-top: rem(10);
+    }
+  }
+}
+
+// TOC variant - no rail, active item on a soft purple pill
+.cs_widget_toc_pill {
+  gap: 0;
+
+  a {
+    margin-inline: rem(-8);
+    padding: rem(8);
+    border-inline-start: 0;
+    border-radius: $radius-sm;
+
+    &.cs_is_active {
+      background-color: rgba($primary, 0.1);
+    }
+  }
+}
+
+// Two-column table - off-white header row, plain body rows
+.cs_legal_table {
+  margin-top: rem(26);
+  overflow-x: auto;
+
+  table {
+    width: 100%;
+    min-width: rem(560);
+    border-collapse: collapse;
+  }
+
+  th {
+    padding: rem(10) rem(24);
+    font-family: $font-heading;
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: rem(30);
+    color: $text-heading;
+    text-align: start;
+    background-color: $surface-alt;
+
+    &:first-child {
+      border-start-start-radius: $radius-sm;
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+      border-end-start-radius: $radius-sm;
+    }
+
+    &:last-child {
+      border-start-start-radius: 0;
+      border-start-end-radius: $radius-sm;
+      border-end-end-radius: $radius-sm;
+      border-end-start-radius: 0;
+    }
+  }
+
+  td {
+    padding: rem(4) rem(24);
+    font-size: rem(16);
+    line-height: rem(24);
+    vertical-align: top;
+
+    &:first-child {
+      width: 40%;
+      color: $text-heading;
+    }
+  }
+
+  // Three columns
+  :is(th, td):first-child:nth-last-child(3),
+  :is(th, td):nth-child(2):nth-last-child(2) {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  tbody tr:first-child td {
+    padding-top: rem(16);
+  }
+
+  tbody tr:last-child td {
+    padding-bottom: rem(12);
+  }
+}
+
+// ==========================================================================
+// error
+// ==========================================================================
+
+// 404 - standalone full-screen page: illustration, title, text, back button
+.cs_error_page {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  padding-block: rem(60);
+  text-align: center;
+
+  &_inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &_art {
+    position: relative;
+    width: 100%;
+    max-width: rem(950);
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  // "Oops..." sits on the left of the 4, above the flying saucer's beam
+  &_art &_oops {
+    position: absolute;
+    top: 24.4%;
+    inset-inline-start: 10.6%;
+    width: 20.3%;
+  }
+
+  &_title {
+    margin-top: rem(17);
+    font-size: clamp(rem(40), 4.2vw, rem(64));
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  &_text {
+    margin-top: rem(9);
+    font-size: rem(18);
+    line-height: rem(28);
+  }
+
+  &_btn {
+    margin-top: rem(48);
+  }
+}
+
+// ==========================================================================
+// facts-3
+// ==========================================================================
+
+// Home 03 facts - 4 stat cards under the hero (24px gap, 180 tall)
+.cs_facts3 {
+  padding-top: rem(24);
+
+  &_grid {
+    display: grid;
+    gap: rem(24);
+
+    @include mq-down(lg) {
+      gap: rem(16);
+    }
+
+    @include mq(xsm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(xl) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
+.cs_fact_card {
+  padding: rem(24);
+  background-color: $surface-alt;
+  border-radius: $radius-lg;
+  filter: drop-shadow(0 1px 1px rgba(#000, 0.05));
+
+  @include mq-down(lg) {
+    padding-inline: rem(15);
+  }
+
+  &_value {
+    padding-bottom: rem(4);
+    font-family: $font-heading;
+    font-size: clamp(rem(48), 3.333vw, rem(64));
+    font-weight: 700;
+    line-height: rem(70);
+    color: $primary-text;
+
+    // keep the rolling counter inside the 70px line
+    .cs_counter {
+      vertical-align: top;
+    }
+  }
+
+  &_title {
+    font-family: $font-heading;
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: rem(30);
+    color: $text-heading;
+  }
+
+  &_text {
+    padding-top: rem(4);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_cyan {
+    background-color: $secondary;
+
+    // fixed dark text - the cyan card stays light in dark mode
+    .cs_fact_card_title {
+      color: $heading-color;
+    }
+
+    .cs_fact_card_text {
+      color: $heading-color;
+    }
+  }
+
+  &_dark {
+    background-color: $ink;
+
+    .cs_fact_card_title {
+      color: $off-white;
+    }
+
+    .cs_fact_card_text {
+      color: rgba($off-white, 0.7);
+    }
+  }
+}
+
+// ==========================================================================
+// difference
+// ==========================================================================
+
+// Home 03 "The Difference" - heading + intro, then Traditional AI vs AIpot Agent cards
+.cs_diff3 {
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(117) rem(120);
+  }
+
+  &_head {
+    display: flex;
+    flex-direction: column;
+    gap: rem(16);
+    margin-top: rem(19);
+
+    @include mq(lg) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: rem(40);
+    }
+
+    .cs_section_title {
+      max-width: rem(708);
+    }
+  }
+
+  &_intro {
+    max-width: rem(464);
+
+    @include mq(lg) {
+      flex: 0 1 rem(464);
+    }
+    font-size: rem(18);
+    line-height: rem(28);
+  }
+
+  // 610 | 122 (VS) | 708
+  &_compare {
+    display: grid;
+    gap: rem(24);
+    margin-top: rem(40);
+
+    @include mq(lg) {
+      grid-template-columns: minmax(0, 610fr) rem(80) minmax(0, 708fr);
+      gap: 0;
+    }
+
+    @include mq(xl) {
+      grid-template-columns: minmax(0, 610fr) rem(122) minmax(0, 708fr);
+    }
+  }
+
+  // Purple line through a 50px "VS" circle
+  &_vs {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: rem(50);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      inset-inline: 0;
+      height: 1px;
+      background-color: $primary;
+
+      @include mq(lg) {
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        right: auto;
+        width: 1px;
+        height: auto;
+      }
+    }
+
+    span {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: rem(50);
+      height: rem(50);
+      font-family: $font-heading;
+      font-size: rem(20);
+      font-weight: 600;
+      line-height: rem(30);
+      color: $text-heading;
+      background-color: $stroke;
+      border-radius: 50%;
+    }
+  }
+}
+
+.cs_diff3_card {
+  position: relative;
+  overflow: hidden;
+  padding: rem(23); // 24 incl. the 1px border
+  background: $gradient-glow;
+  border: 1px solid $stroke;
+  border-radius: $radius-lg;
+
+  > :not(.cs_diff3_card_glow) {
+    position: relative;
+  }
+
+  &_label {
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_title {
+    display: flex;
+    align-items: center;
+    gap: rem(16);
+    margin-top: rem(15.5);
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+
+    img {
+      flex-shrink: 0;
+    }
+  }
+
+  &_text {
+    margin-top: rem(7.8);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  // Chips joined by arrows
+  &_chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: rem(10) rem(11);
+    margin-top: rem(23.5);
+
+    li:not(.cs_diff3_card_chip_arrow) {
+      padding: rem(5) rem(10);
+      font-size: rem(16);
+      line-height: rem(24);
+      background-color: $surface;
+      border: 1px solid $stroke;
+      border-radius: rem(3);
+    }
+  }
+
+  &_chip_arrow {
+    display: flex;
+  }
+
+  // 708 x 211 bottom glow - pinned to the bottom edge so a taller card doesn't float it mid-card
+  &_glow {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+
+  // AIpot Agent - purple outline, glow, gradient chips
+  &_agent {
+    background: $surface-alt;
+    border-color: $primary;
+
+    .cs_diff3_card_label {
+      color: $primary-text;
+    }
+
+    .cs_diff3_card_chips li:not(.cs_diff3_card_chip_arrow) {
+      color: $text-heading;
+      background: $gradient-glow;
+      border-color: $primary;
+    }
+  }
+}
+
+// ==========================================================================
+// workforce
+// ==========================================================================
+
+// Home 03 AI workforce - off-white section, 3 x 2 agent cards (464 x 600)
+.cs_wf3 {
+  padding-block: rem(50);
+  background-color: $surface-alt;
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_head {
+    text-align: center;
+
+    .cs_section_title {
+      margin-top: rem(19);
+    }
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(16);
+    margin-top: rem(40);
+
+    @include mq(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: rem(24);
+    }
+  }
+}
+
+// White card fading to a tint at the bottom
+.cs_agent_card {
+  --tint: #{rgba($secondary, 0.1)};
+  display: flex;
+  flex-direction: column;
+  padding: rem(24) rem(15);
+  background: linear-gradient(180deg, rgba($white, 0) 0%, var(--tint) 100%), $surface;
+  border-radius: $radius-lg;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  @include mq(lg) {
+    padding-inline: rem(24);
+  }
+
+  // lift + soft brand shadow
+  &:hover {
+    transform: translateY(rem(-6));
+    box-shadow: 0 rem(20) rem(40) rgba($primary, 0.12);
+  }
+
+  &_purple { --tint: #{rgba(#5b4fee, 0.15)}; }
+  &_orange { --tint: #{rgba(#f59e0b, 0.1)}; }
+  &_blue { --tint: #{rgba(#1d4ed8, 0.1)}; }
+  &_red { --tint: #{rgba(#ec2d01, 0.1)}; }
+  &_green { --tint: #{rgba($success, 0.1)}; }
+
+  &_num {
+    font-size: rem(12);
+    font-weight: 500;
+    line-height: rem(18);
+    color: $primary-text;
+  }
+
+  &_title {
+    margin-top: rem(8);
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+  }
+
+  &_text {
+    min-height: rem(48);
+    margin-top: rem(16);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  // Divider + two stats
+  &_stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(12);
+    margin-top: rem(24);
+    padding-top: rem(14); // 15 incl. the 1px line
+    border-top: 1px solid $stroke;
+
+    @include mq(xl) {
+      grid-template-columns: rem(178) 1fr;
+      gap: 0;
+    }
+
+    dt {
+      font-size: rem(14);
+      line-height: rem(20);
+
+      @include mq(xl) {
+        font-size: rem(16);
+        line-height: rem(24);
+      }
+    }
+
+    dd {
+      margin: 0;
+      font-family: $font-heading;
+      font-size: rem(24);
+      font-weight: 600;
+      line-height: rem(32);
+      color: $text-heading;
+    }
+  }
+
+  &_art {
+    align-self: center;
+    max-width: 100%;
+    height: auto;
+    width: auto;
+    margin-block: rem(27.6) rem(25.6);
+
+    &.cs_is_flipped {
+      transform: scaleX(-1);
+    }
+  }
+
+  &_btn {
+    width: 100%;
+    height: rem(50); // filled and outline buttons share one height
+    padding-block: 0;
+    margin-top: auto;
+  }
+}
+
+// ==========================================================================
+// steps-3
+// ==========================================================================
+
+// Home 03 How it works - sticky image (586 x 875) + 7 numbered steps on a line
+.cs_steps3 {
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  // 586 | 146 | 708
+  &_grid {
+    display: grid;
+    gap: rem(30);
+
+    @include mq(lg) {
+      grid-template-columns: minmax(0, 586fr) minmax(0, 708fr);
+      align-items: start;
+      gap: rem(48);
+    }
+
+    @include mq(xl) {
+      column-gap: rem(146);
+    }
+  }
+
+  &_media {
+    @include mq(lg) {
+      position: sticky;
+      top: rem(24);
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      transform: scaleX(-1);
+      aspect-ratio: 586 / 875;
+      object-fit: cover;
+      border-radius: $radius-lg;
+
+      @include mq-down(lg) {
+        aspect-ratio: 4 / 3;
+      }
+    }
+  }
+
+  .cs_section_title {
+    margin-top: rem(19);
+  }
+
+  // Purple line from the first to the last number box
+  &_list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: rem(30);
+    margin-top: rem(40);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: rem(22);
+      bottom: rem(22);
+      inset-inline-start: rem(22);
+      width: 1px;
+      background-color: $primary;
+
+      @include mq(xsm) {
+        top: rem(30);
+        bottom: rem(30);
+        inset-inline-start: rem(29.5);
+      }
+
+      @include mq(lg) {
+        top: rem(37);
+        bottom: rem(37);
+        inset-inline-start: rem(37.5);
+      }
+    }
+  }
+}
+
+.cs_step3 {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: rem(16);
+
+  @include mq(lg) {
+    gap: rem(24);
+  }
+
+  &_num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: rem(45);
+    height: rem(45);
+    font-family: $font-heading;
+    font-size: rem(16);
+    font-weight: 600;
+    line-height: rem(24);
+    color: $text-heading;
+    // gradient border: fill on the padding box, brand gradient under the border
+    background:
+      linear-gradient($surface-alt, $surface-alt) padding-box,
+      $gradient-brand border-box;
+    border: 1px solid transparent;
+    border-radius: $radius-xs;
+
+    @include mq(xsm) {
+      width: rem(60);
+      height: rem(60);
+      font-size: rem(20);
+      line-height: rem(28);
+    }
+
+    @include mq(lg) {
+      width: rem(75);
+      height: rem(75);
+      font-size: rem(24);
+      line-height: rem(32);
+    }
+  }
+
+  &_tag {
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $primary-text;
+  }
+
+  &_title {
+    font-size: rem(22);
+    font-weight: 600;
+    line-height: rem(30);
+
+    @include mq(xsm) {
+      font-size: rem(24);
+      line-height: rem(32);
+    }
+  }
+
+  &_text {
+    max-width: rem(609);
+    margin-top: rem(8);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+}
+
+// ==========================================================================
+// builder
+// ==========================================================================
+
+// Home 03 Agent Builder - dark section with a glow, a configuration form (708 x 909),
+// an agent summary + task log on the right and a robot standing on the bottom edge.
+.cs_builder3 {
+  position: relative;
+  overflow: hidden;
+  padding-block: rem(50);
+  color: $off-white;
+  background-color: $dark;
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom;
+  }
+
+  &_inner {
+    position: relative;
+  }
+
+  &_head {
+    text-align: center;
+
+    // light-outlined mark + cyan underline on the dark band
+    .cs_label_mark {
+      font-weight: 500;
+      color: $secondary-text;
+
+      &::after {
+        height: 2px;
+        background-color: $secondary;
+      }
+    }
+
+    .cs_section_title {
+      margin-top: rem(19);
+      color: $off-white;
+    }
+  }
+
+  // 708 | 708
+  &_grid {
+    display: grid;
+    gap: rem(24);
+    margin-top: rem(41);
+
+    @include mq(lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &_side {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: rem(24);
+  }
+
+  // 419 x 302, its bottom on the section's bottom edge
+  &_robot {
+    display: none;
+
+    @include mq(lg) {
+      position: absolute;
+      bottom: rem(-120);
+      inset-inline-start: 20.44%;
+      display: block;
+      width: rem(419);
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+}
+
+.cs_ab_panel {
+  background-color: $ink;
+  border-radius: $radius-lg;
+}
+
+// ---- Configure form -------------------------------------------------------------------------------
+.cs_ab_config {
+  overflow: hidden;
+
+  &_bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: rem(60);
+    padding-inline: rem(24);
+    background-color: #242528;
+
+    p {
+      font-family: $font-heading;
+      font-size: rem(20);
+      font-weight: 600;
+      line-height: rem(30);
+      color: $white;
+    }
+
+    span {
+      font-size: rem(16);
+      line-height: rem(24);
+      color: $primary-text;
+    }
+  }
+
+  &_body {
+    display: flex;
+    flex-direction: column;
+    gap: rem(16);
+    padding: rem(16);
+
+    @include mq(sm) {
+      padding: rem(24);
+    }
+  }
+
+  &_row {
+    display: grid;
+    gap: rem(16);
+
+    @include mq(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  // Save Draft 228 | Agent Created 416
+  &_actions {
+    display: grid;
+    gap: rem(16);
+
+    @include mq(sm) {
+      grid-template-columns: rem(228) minmax(0, 1fr);
+    }
+
+    .cs_btn {
+      height: rem(57);
+    }
+  }
+
+  &_draft.cs_btn {
+    color: $off-white;
+    border-color: $body-color;
+
+    &:hover {
+      color: $white;
+    }
+  }
+}
+
+.cs_ab_field {
+  &_label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: rem(8);
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $off-white;
+
+    span {
+      font-size: rem(13);
+      line-height: rem(20);
+      color: #a4adc6;
+    }
+  }
+}
+
+.cs_ab_input {
+  display: block;
+  width: 100%;
+  min-height: rem(50);
+  padding: rem(12) rem(15);
+  font-size: rem(16);
+  line-height: rem(24);
+  color: rgba($off-white, 0.5);
+  background-color: #242528;
+  border: 1px solid rgba($white, 0.2);
+  border-radius: $radius-sm;
+  outline: none;
+  transition: border-color 0.3s, color 0.3s;
+
+  &:focus {
+    color: $off-white;
+    border-color: $primary;
+  }
+
+  &_area {
+    min-height: rem(120);
+    resize: none;
+  }
+}
+
+.cs_ab_select {
+  position: relative;
+
+  select {
+    appearance: none;
+    padding-inline-end: rem(40);
+    cursor: pointer;
+  }
+
+  option {
+    color: $off-white;
+    background-color: #242528;
+  }
+
+  i {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: rem(15);
+    font-size: rem(16);
+    color: $off-white;
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+
+  // Customizable select - the shop sort list in its dark colours
+  @supports (appearance: base-select) {
+    select,
+    select::picker(select) {
+      appearance: base-select;
+    }
+
+    select::picker-icon {
+      display: none;
+    }
+
+    select::picker(select) {
+      margin-block: rem(8);
+      padding: rem(6);
+      background-color: #202126;
+      border: 1px solid #2b2d33;
+      border-radius: $radius-xs;
+      box-shadow: 0 rem(10) rem(30) rgba(#000, 0.3);
+    }
+
+    option {
+      padding: rem(10) rem(12);
+      font-size: rem(16);
+      line-height: rem(24);
+      color: $off-white;
+      background-color: transparent;
+      border-radius: rem(6);
+      transition: background-color 0.2s ease, color 0.2s ease;
+
+      &::checkmark {
+        display: none;
+      }
+
+      &:hover,
+      &:focus-visible {
+        color: $primary-text;
+        background-color: #17181b;
+        outline: none;
+      }
+
+      &:checked {
+        color: $primary-text;
+      }
+    }
+  }
+}
+
+// Selectable chips - green tick when on, purple outline box when off
+.cs_ab_chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(10) rem(8);
+}
+
+.cs_ab_chip {
+  display: inline-flex;
+  align-items: center;
+  gap: rem(10);
+  padding: rem(4) rem(9);
+  font-size: rem(16);
+  line-height: rem(24);
+  border: 1px solid rgba($secondary, 0.5);
+  border-radius: $radius-pill;
+
+  i {
+    font-size: rem(16);
+    line-height: 1;
+    color: $success-text;
+  }
+
+  .cs_ab_chip_off {
+    color: $primary-text;
+  }
+}
+
+// Memory / Permissions rows - 85 tall
+.cs_ab_option {
+  display: flex;
+  align-items: flex-start;
+  gap: rem(8.5);
+  min-height: rem(85);
+  padding: rem(15);
+  background-color: #242528;
+  border: 1px solid rgba($white, 0.2);
+  border-radius: $radius-sm;
+
+  & + & {
+    margin-top: rem(8);
+  }
+
+  &_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: rem(45);
+    height: rem(45);
+    font-size: rem(22);
+    color: $primary-text;
+    background-color: rgba($primary, 0.1);
+    border: 1px solid $primary;
+    border-radius: $radius-sm;
+
+    @include mq(md) {
+      width: rem(70);
+      height: rem(53);
+      font-size: rem(24);
+    }
+  }
+
+  &_title {
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_text {
+    margin-top: rem(4);
+    font-size: rem(16);
+    line-height: rem(24);
+    opacity: 0.5;
+  }
+
+  .cs_ab_switch,
+  .cs_ab_pill {
+    margin-inline-start: auto;
+  }
+
+  // Below sm the switch / pill drop under the text - pill lined up with it (45px icon + 8.5px gap), switch on the right
+  @include mq-down(sm) {
+    flex-wrap: wrap;
+
+    > div {
+      flex: 1 0 calc(100% - #{rem(53.5)});
+    }
+
+    .cs_ab_pill {
+      margin-inline-start: rem(53.5);
+    }
+  }
+}
+
+// 44 x 24 switch - button[role="switch"], on / off from aria-checked (main.js toggles it)
+.cs_ab_switch {
+  position: relative;
+  flex-shrink: 0;
+  width: rem(44);
+  height: rem(24);
+  padding: 0;
+  background-color: rgba($off-white, 0.2);
+  border: 0;
+  border-radius: $radius-pill;
+  cursor: pointer;
+
+  // gradient fades in for "on"
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: $gradient-brand;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  span {
+    position: absolute;
+    top: rem(2);
+    inset-inline-start: rem(2);
+    width: rem(20);
+    height: rem(20);
+    background-color: $surface;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(#000, 0.2);
+    transition: inset-inline-start 0.3s ease;
+  }
+
+  &[aria-checked="true"] {
+    &::before {
+      opacity: 1;
+    }
+
+    span {
+      inset-inline-start: calc(100% - #{rem(22)});
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $secondary;
+    outline-offset: 2px;
+  }
+}
+
+.cs_ab_pill {
+  display: inline-flex;
+  align-items: center;
+  gap: rem(10);
+  flex-shrink: 0;
+  padding: rem(4) rem(9);
+  font-size: rem(13);
+  line-height: rem(20);
+  color: $success-text;
+  background-color: rgba($success, 0.1);
+  border: 1px solid rgba($success, 0.5);
+  border-radius: $radius-pill;
+
+  i {
+    font-size: rem(16);
+  }
+}
+
+// ---- Agent summary (708 x 210) --------------------------------------------------------------------
+.cs_ab_summary {
+  padding: rem(16);
+
+  @include mq(sm) {
+    padding: rem(24);
+  }
+
+  &_head {
+    display: flex;
+    align-items: flex-start;
+    gap: rem(16);
+    padding-bottom: rem(23);
+    border-bottom: 1px solid rgba($white, 0.2);
+  }
+
+  &_badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: rem(70);
+    height: rem(53);
+    font-family: $font-heading;
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: rem(30);
+    color: $white;
+    background: $gradient-brand;
+    border-radius: $radius-sm;
+  }
+
+  &_name {
+    font-family: $font-heading;
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: rem(30);
+    color: $white;
+  }
+
+  &_status {
+    font-size: rem(16);
+    line-height: rem(24);
+    opacity: 0.5;
+  }
+
+  &_stats {
+    display: flex;
+    justify-content: space-between;
+    padding-top: rem(24);
+
+    @include mq(sm) {
+      padding-inline: rem(24);
+    }
+
+    li {
+      display: flex;
+      flex-direction: column;
+      gap: rem(4);
+      width: rem(82);
+      font-size: rem(16);
+      line-height: rem(24);
+      text-align: center;
+      color: rgba($white, 0.5);
+    }
+
+    strong {
+      font-family: $font-heading;
+      font-size: rem(24);
+      font-weight: 600;
+      line-height: rem(32);
+      color: $white;
+    }
+  }
+}
+
+// ---- Task log (708 x 466) -------------------------------------------------------------------------
+.cs_ab_log {
+  padding: rem(16);
+
+  @include mq(sm) {
+    padding: rem(24);
+  }
+
+  &_head {
+    display: flex;
+    align-items: center;
+    gap: rem(8);
+    padding-bottom: rem(23);
+    border-bottom: 1px solid rgba($white, 0.2);
+
+    p {
+      font-family: $font-heading;
+      font-size: rem(20);
+      font-weight: 600;
+      line-height: rem(30);
+      color: $white;
+    }
+  }
+
+  &_time {
+    margin-inline-start: auto;
+    font-size: rem(16);
+    line-height: rem(24);
+    opacity: 0.5;
+  }
+
+  // 35px rows, 51.2px apart
+  &_list {
+    display: flex;
+    flex-direction: column;
+    gap: rem(16.2);
+    margin-top: rem(16);
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: rem(8);
+      font-size: rem(16);
+      line-height: rem(24);
+      color: $white;
+    }
+  }
+
+  &_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: rem(35);
+    height: rem(35);
+    font-size: rem(16);
+    color: $success-text;
+    background-color: $dark;
+    border: 1px solid rgba($success, 0.5);
+    border-radius: $radius-sm;
+  }
+
+  &_done {
+    margin-inline-start: auto;
+    font-size: rem(16);
+    color: $success-text;
+  }
+
+  &_success {
+    display: flex;
+    align-items: center;
+    gap: rem(19);
+    min-height: rem(85);
+    margin-top: rem(24);
+    padding: rem(15);
+    background-color: rgba($success, 0.1);
+    border: 1px solid rgba($success, 0.5);
+    border-radius: $radius-sm;
+
+    @include mq(sm) {
+      padding-inline: rem(23);
+    }
+
+    > i {
+      font-size: rem(16);
+      color: $success-text;
+    }
+
+    p {
+      font-size: rem(16);
+      line-height: rem(24);
+      color: $success-text;
+
+      & + p {
+        margin-top: rem(4);
+        color: rgba($off-white, 0.5);
+      }
+    }
+  }
+}
+
+// 16px variant of the status dot (8px core)
+.cs_status_dot_lg {
+  width: rem(16);
+  height: rem(16);
+  background: radial-gradient(circle, $success 0 rem(4), rgba($success, 0.5) rem(4.5));
+}
+
+// ==========================================================================
+// use-cases
+// ==========================================================================
+
+// Home 03 Use Cases - bento grid of 342px cards: a wide card (708) in row one
+// and a tall purple card (524) spanning both rows on the right.
+.cs_uc3 {
+  padding-top: rem(50);
+
+  @include mq(md) {
+    padding-top: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-top: rem(120);
+  }
+
+  &_head {
+    text-align: center;
+
+    .cs_section_title {
+      margin-top: rem(19);
+    }
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(16);
+    margin-top: rem(41);
+
+    @include mq(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @include mq(xl) {
+      gap: rem(24);
+    }
+  }
+}
+
+.cs_uc_card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: rem(250);
+  overflow: hidden;
+  padding: rem(24) rem(15);
+  background-color: $surface-alt;
+  border-radius: $radius-lg;
+
+  @include mq(xl) {
+    padding-inline: rem(24);
+  }
+
+  &_icon {
+    width: rem(50);
+    height: rem(50);
+    margin-bottom: rem(14);
+  }
+
+  &_title {
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+  }
+
+  &_text {
+    max-width: rem(294);
+    margin-top: rem(8);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_pill {
+    margin-top: rem(16);
+    padding: rem(5) rem(10);
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $primary-text;
+    background-color: rgba($primary, 0.2);
+    border-radius: $radius-pill;
+  }
+
+  // Wide card - laptop under the text, calendar on the right edge
+  &_wide {
+    @include mq(lg) {
+      grid-column: span 2;
+    }
+  }
+
+  &_laptop {
+    width: rem(132);
+    height: auto;
+    margin-top: rem(12);
+  }
+
+  &_calendar {
+    display: none;
+
+    @include mq(lg) {
+      position: absolute;
+      inset-inline-end: rem(39.5);
+      bottom: 0;
+      display: block;
+      width: rem(232);
+      height: auto;
+    }
+  }
+
+  // Tall purple card - headset in 3 rings, 99% at the bottom
+  &_tall {
+    color: $off-white;
+    background-color: $primary;
+
+    @include mq(lg) {
+      grid-row: span 2;
+    }
+
+    > :not(.cs_uc_card_rings) {
+      position: relative;
+    }
+
+    .cs_uc_card_title {
+      color: $white;
+    }
+  }
+
+  // Below lg the rings sit on the bottom-right corner so the card keeps the row height
+  &_rings {
+    position: absolute;
+    inset-inline-end: rem(-20);
+    bottom: rem(-20);
+    display: grid;
+    place-items: center;
+    width: rem(200);
+    height: rem(200);
+
+    @include mq(lg) {
+      position: relative;
+      inset: auto;
+      width: rem(250);
+      height: rem(250);
+      margin: rem(23) auto 0;
+    }
+
+    span {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba($white, 0.2);
+      border-radius: 50%;
+
+      &:nth-child(2) {
+        width: 80%;
+        height: 80%;
+      }
+
+      &:nth-child(3) {
+        width: 60%;
+        height: 60%;
+      }
+    }
+
+    img {
+      position: relative;
+      width: rem(80);
+      height: auto;
+
+      @include mq(lg) {
+        width: rem(100);
+      }
+    }
+  }
+
+  &_stat {
+    margin-top: auto;
+    font-family: $font-heading;
+    font-size: rem(64);
+    font-weight: 700;
+    line-height: rem(70);
+    color: $white;
+
+    // keep the rolling counter inside the 70px line
+    .cs_counter {
+      vertical-align: top;
+    }
+
+    + .cs_uc_card_text {
+      margin-top: rem(-2);
+    }
+  }
+
+  // Illustration on top, title + text on the bottom edge
+  &_bottom {
+    .cs_uc_card_title {
+      margin-top: auto;
+      padding-top: rem(14);
+    }
+  }
+
+  &_art {
+    height: rem(124);
+    width: auto;
+  }
+
+  &_photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 294 / 114;
+    object-fit: cover;
+    border-radius: $radius-lg;
+  }
+
+  > picture {
+    width: 100%;
+  }
+
+  &_dark {
+    color: $off-white;
+    background-color: $dark;
+
+    .cs_uc_card_title {
+      color: $white;
+    }
+  }
+}
+
+// ==========================================================================
+// integrations
+// ==========================================================================
+
+// Home 03 Integrations - 1440 x 558 stage: three arcs, a blurred brand glow that
+// spills into the next section, the heading on the inner arc and 9 logo circles along the arcs (md+).
+.cs_int3 {
+  padding-block: rem(50);
+  // clip orbiting logos and the glow to the section box
+  overflow: hidden;
+
+  @include mq(md) {
+    padding-block: rem(80) 0;
+  }
+
+  @include mq(lg) {
+    padding-top: rem(120);
+  }
+
+  &_stage {
+    position: relative;
+
+    @include mq(md) {
+      aspect-ratio: 1440 / 558;
+    }
+  }
+
+  // 1440 x 758 - the glow runs 200px below the stage, over the Security band (its cards sit above)
+  &_arcs {
+    display: none;
+
+    @include mq(md) {
+      position: absolute;
+      top: 0;
+      inset-inline-start: 0;
+      display: block;
+      width: 100%;
+      max-width: none;
+      pointer-events: none;
+      height: auto;
+    }
+  }
+
+  &_head {
+    text-align: center;
+
+    @include mq(md) {
+      position: absolute;
+      top: 61.13%;
+      inset-inline: 0;
+    }
+
+    .cs_label_mark {
+      color: $text-heading;
+    }
+
+    .cs_section_title {
+      margin-top: rem(19);
+    }
+  }
+
+  &_logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: rem(12);
+    margin-top: rem(32);
+
+    @include mq(md) {
+      position: absolute;
+      inset: 0;
+      display: block;
+      margin: 0;
+      // the layer covers the heading - let clicks / text selection through
+      pointer-events: none;
+    }
+  }
+
+  // Circles: 100 (50 icon), 90 (40 icon) and 80 (40 icon) wide
+  &_logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(64);
+    height: rem(64);
+    background-color: $surface;
+    border: 1px solid $stroke;
+    border-radius: 50%;
+
+    img {
+      width: 50%;
+      height: auto;
+    }
+
+    @include mq(md) {
+      position: absolute;
+      width: 6.944%;
+      height: auto;
+      aspect-ratio: 1;
+
+      pointer-events: auto;
+
+      &:nth-child(2),
+      &:nth-child(5),
+      &:nth-child(8),
+      &:nth-child(11) {
+        width: 6.25%;
+
+        img {
+          width: 44.4%;
+        }
+      }
+
+      &:nth-child(4),
+      &:nth-child(6),
+      &:nth-child(12) {
+        width: 5.556%;
+      }
+
+      // left / top as % of the 1440 x 558 stage
+      &:nth-child(1) { inset-inline-start: 1.43%; top: 61.84%; }
+      &:nth-child(2) { inset-inline-start: 17.11%; top: 41.03%; }
+      &:nth-child(3) { inset-inline-start: 24.69%; top: 2.94%; }
+      &:nth-child(4) { inset-inline-start: 33.19%; top: 35.49%; }
+      &:nth-child(5) { inset-inline-start: 46.95%; top: 8.81%; }
+      &:nth-child(6) { inset-inline-start: 61.15%; top: 35.49%; }
+      &:nth-child(7) { inset-inline-start: 68.33%; top: 2.94%; }
+      &:nth-child(8) { inset-inline-start: 77.22%; top: 40.85%; }
+      &:nth-child(9) { inset-inline-start: 92.06%; top: 61.84%; }
+      // extra logos (main.js moves every logo along its arc)
+      &:nth-child(10) { inset-inline-start: 46.53%; top: -8.87%; }
+      &:nth-child(11) { inset-inline-start: 89.01%; top: 100%; }
+      &:nth-child(12) { inset-inline-start: 80.64%; top: 99.5%; }
+    }
+  }
+}
+
+// ==========================================================================
+// security
+// ==========================================================================
+
+// Home 03 Security - off-white band (shared with Pricing), heading on the left (464)
+// and a 4 x 2 checkerboard of 220 x 150 cards (white / white 50%). The Integrations glow fades in behind the cards.
+.cs_sec3 {
+  padding-block: rem(50);
+  background-color: $surface-alt;
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  // above the Integrations glow
+  &_grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: rem(40) rem(24);
+
+    @include mq(xl) {
+      grid-template-columns: rem(380) minmax(0, 1fr);
+    }
+
+    @include mq(xxl) {
+      grid-template-columns: rem(464) minmax(0, 1fr);
+    }
+  }
+
+  &_head .cs_section_title {
+    margin-top: rem(19);
+  }
+
+  &_cards {
+    display: grid;
+    gap: rem(16);
+
+    @include mq(xsm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(md) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @include mq(xxl) {
+      gap: rem(24);
+    }
+  }
+}
+
+.cs_sec_card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: rem(150);
+  padding: rem(24) rem(12);
+  text-align: center;
+  background-color: $surface;
+  border-radius: $radius-lg;
+
+  // checkerboard: 2 columns, then 4
+  &:nth-child(4n + 2),
+  &:nth-child(4n + 3) {
+    background-color: color-mix(in srgb, #{$surface} 50%, transparent);
+  }
+
+  @include mq(md) {
+    &:nth-child(n) {
+      background-color: $surface;
+    }
+
+    &:nth-child(2),
+    &:nth-child(4),
+    &:nth-child(5),
+    &:nth-child(7) {
+      background-color: color-mix(in srgb, #{$surface} 50%, transparent);
+    }
+  }
+
+  &_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(50);
+    height: rem(50);
+    font-size: rem(24);
+    color: $primary-text;
+    background-color: rgba($primary, 0.1);
+    border: 1px solid $primary;
+    border-radius: $radius-xs;
+  }
+
+  &_title {
+    margin-top: rem(6);
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: rem(30);
+  }
+
+  &_text {
+    margin-top: rem(-2);
+    font-size: rem(12);
+    font-weight: 500;
+    line-height: rem(18);
+  }
+}
+
+// ==========================================================================
+// how-it-works
+// ==========================================================================
+
+// Home 02 How it works - dark section, 4 step cards (342 x 487) + CTA strip
+.cs_hiw {
+  position: relative;
+  overflow: hidden;
+  padding-block: rem(50);
+  color: $white;
+  background-color: $dark;
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120) rem(101);
+  }
+
+  &_bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &_inner {
+    position: relative;
+  }
+
+  &_head {
+    text-align: center;
+
+    .cs_section_label {
+      color: $secondary-text;
+    }
+
+    .cs_section_title {
+      color: $off-white;
+    }
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(24);
+    margin-top: rem(40);
+
+    @include mq(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(xl) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
+.cs_hiw_card {
+  display: flex;
+  flex-direction: column;
+  padding: rem(23) rem(14); // 24 / 15 incl. the 1px border
+  background-color: $ink;
+  border: 1px solid rgba($white, 0.2);
+  border-radius: $radius-lg;
+
+  @include mq(md) {
+    padding-inline: rem(23);
+  }
+
+  &_num {
+    font-size: rem(13);
+    line-height: rem(20);
+    color: $secondary-text;
+  }
+
+  &_title {
+    margin-top: rem(4);
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+    color: $off-white;
+  }
+
+  // 170px area, illustration centered (matches the design's per-card offsets)
+  &_media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: rem(170);
+    margin-top: rem(18.5);
+
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+    }
+  }
+
+  &_text {
+    min-height: rem(72); // 3 lines - keeps the lists aligned
+    margin-top: rem(18.5);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_list {
+    display: flex;
+    flex-direction: column;
+    gap: rem(8);
+    margin-top: rem(16);
+
+    li {
+      display: flex;
+      gap: rem(10);
+      font-size: rem(16);
+      line-height: rem(24);
+
+      &::before {
+        content: "+";
+        color: $secondary-text;
+      }
+    }
+  }
+}
+
+// CTA strip - 1440 x 150 with the outlined "aipot" wordmark
+.cs_hiw_cta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: rem(24);
+  margin-top: rem(24);
+  padding: rem(32) rem(24);
+  overflow: hidden;
+  border: 1px solid rgba($white, 0.2);
+  border-radius: $radius-lg;
+
+  @include mq(lg) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: rem(150);
+    padding-block: 0 0; // 50 / 72 incl. the 1px border
+    padding-inline: rem(49) rem(71);
+  }
+
+  > picture {
+    position: absolute;
+    inset: 0;
+  }
+
+  &_bg,
+  &_word {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  &_text {
+    position: relative;
+
+    h3 {
+      font-size: rem(24);
+      font-weight: 600;
+      line-height: rem(32);
+      color: $white;
+    }
+
+    p {
+      margin-top: rem(4);
+      font-size: rem(16);
+      line-height: rem(24);
+      color: rgba($white, 0.5);
+    }
+  }
+
+  &_btn {
+    position: relative;
+  }
+}
+
+// ==========================================================================
+// ops
+// ==========================================================================
+
+// The Operating Layer - heading + 4-card bento grid
+.cs_ops {
+  &_head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: rem(24);
+
+    // keep heading + intro side by side from 992px up
+    @include mq(lg) {
+      flex-wrap: nowrap;
+
+      > :first-child {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+    }
+  }
+
+  &_title {
+    max-width: rem(830);
+    margin-top: rem(8);
+  }
+
+  &_intro {
+    max-width: rem(464);
+    font-size: rem(18);
+    line-height: rem(28);
+
+    @include mq(lg) {
+      flex: 0 1 rem(672);
+    }
+  }
+
+  // 3 x 464, gap 24 - columns 1 and 3 span both rows (300 + 24 + 226)
+  &_grid {
+    display: grid;
+    gap: rem(16);
+    margin-top: rem(34);
+
+    @include mq(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: rem(24);
+    }
+  }
+}
+
+.cs_ops_card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: rem(24) rem(15);
+  overflow: hidden;
+  border-radius: $radius-lg;
+
+  @include mq(lg) {
+    padding-inline: rem(24);
+  }
+
+  &_title {
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+  }
+
+  &_text {
+    margin-top: rem(16);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  // Text pinned to the bottom of the card
+  &_body {
+    margin-top: auto;
+    padding-top: rem(14);
+  }
+
+  &_art {
+    width: 100%;
+    height: auto;
+  }
+
+  // Purple - CRM illustration
+  &_systems {
+    background-color: $primary;
+
+    @include mq(md) {
+      grid-row: span 2;
+    }
+
+    .cs_ops_card_title {
+      color: $off-white;
+    }
+
+    .cs_ops_card_text {
+      color: $border-color;
+    }
+  }
+
+  // Dark - full-width AI illustration
+  &_intelligence {
+    min-height: rem(300);
+    background-color: $dark;
+
+    @include mq(lg) {
+      grid-column-start: 2;
+    }
+
+    .cs_ops_card_art {
+      width: calc(100% + #{rem(30)});
+      max-width: none;
+      margin-inline: rem(-15);
+
+      @include mq(lg) {
+        width: calc(100% + #{rem(48)});
+        margin-inline: rem(-24);
+      }
+    }
+
+    .cs_ops_card_title {
+      color: $off-white;
+    }
+
+    .cs_ops_card_text {
+      color: $border-color;
+    }
+  }
+
+  // Light - wave across the top
+  &_actions {
+    min-height: rem(226);
+    padding-top: rem(106);
+    background-color: $surface-alt;
+    color: $text-heading;
+
+    @include mq(lg) {
+      grid-column-start: 2;
+    }
+  }
+
+  &_wave {
+    position: absolute;
+    top: rem(10);
+    inset-inline-start: 0;
+    width: 100%;
+    height: rem(98);
+    object-fit: cover;
+    object-position: bottom;
+  }
+
+  // Light - outcomes dashboard image
+  &_outcomes {
+    background-color: $surface-alt;
+
+    @include mq(md) {
+      grid-column: 1 / -1;
+    }
+
+    @include mq(lg) {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+    }
+
+    .cs_ops_card_title {
+      color: $text-heading;
+    }
+  }
+
+  &_media {
+    display: block;
+    width: 100%;
+    max-width: rem(416);
+    margin-inline: auto;
+    margin-top: auto;
+    margin-bottom: rem(35);
+    padding-top: rem(32);
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+}
+
+// ==========================================================================
+// cta
+// ==========================================================================
+
+// CTA banner - 1440 x 400 image box; its lower half overlaps the footer
+.cs_cta {
+  position: relative;
+  z-index: 2;
+  margin-bottom: rem(-120);
+
+  @include mq(md) {
+    margin-bottom: rem(-160);
+  }
+
+  @include mq(lg) {
+    margin-bottom: rem(-202);
+  }
+
+  &_box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: rem(32);
+    padding: rem(48) rem(15);
+
+    @include mq(md) {
+      padding-inline: rem(24);
+    }
+    overflow: hidden;
+    background-color: $dark;
+    border-radius: $radius-lg;
+
+    @include mq(lg) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      min-height: rem(400);
+      padding: rem(40) rem(122);
+    }
+  }
+
+  &_box > picture {
+    position: absolute;
+    inset: 0;
+  }
+
+  &_bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+
+  &_content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: rem(16);
+    max-width: rem(488);
+
+    // room for a longer title on two lines; the text keeps a shorter measure
+    &_wide {
+      max-width: rem(660);
+
+      .cs_cta_text {
+        max-width: rem(615);
+      }
+    }
+
+    // career: "We're always open to / meeting great people." needs ~684px at 64px
+    &_xl {
+      max-width: rem(700);
+    }
+  }
+
+  &_title {
+    color: $white;
+  }
+
+  &_text {
+    font-size: rem(18);
+    line-height: rem(28);
+    color: $white;
+  }
+
+  &_btn {
+    position: relative;
+    flex-shrink: 0;
+    height: rem(50);
+    padding-block: 0;
+  }
+}

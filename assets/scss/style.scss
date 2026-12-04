@@ -1,0 +1,34 @@
+/* ==========================================================================
+   Aipot - Main Stylesheet
+   ==========================================================================
+   1. Common    - variables, functions, mixins (no CSS output)
+   2. Default   - fonts, reset, typography, container, helpers
+   3. Shortcode - header, footer, buttons, badges, cards, sections, RTL, dark mode
+   ========================================================================== */
+
+/* 2. Default */
+@use "default/fonts";
+@use "default/reset";
+@use "default/typography";
+@use "default/container";
+@use "default/helpers";
+@use "default/theme";
+
+/* 3. Shortcode - components first, then sections (sections can override them) */
+@use "shortcode/components";
+@use "shortcode/header";
+@use "shortcode/page-banner";
+@use "shortcode/hero";
+@use "shortcode/about";
+@use "shortcode/services";
+@use "shortcode/team";
+@use "shortcode/project";
+@use "shortcode/pricing";
+@use "shortcode/faq";
+@use "shortcode/testimonial";
+@use "shortcode/post";
+@use "shortcode/shop";
+@use "shortcode/section";
+@use "shortcode/footer";
+@use "shortcode/rtl";
+@use "shortcode/dark";

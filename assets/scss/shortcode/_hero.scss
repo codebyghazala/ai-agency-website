@@ -1,0 +1,1056 @@
+@use "../common" as *;
+
+// Hero sections - Home 01 / 02 / 03
+
+// ==========================================================================
+// hero
+// ==========================================================================
+
+// Same max width on every device as the header - full width with 12px gutters, capped at 1620px content
+.cs_hero,
+.cs_hero_2,
+.cs_hero_3 {
+  .container {
+    max-width: $container-wide + ($container-padding * 2);
+  }
+}
+
+// Hero - headline, AI network visual, intro + image
+.cs_hero {
+  padding-top: rem(56);
+  background-color: $bg-light;
+
+  @include mq(lg) {
+    padding-top: rem(80);
+  }
+
+  // DM Sans 800, 96/100, -1.5px
+  &_title {
+    font-size: clamp(rem(40), 5vw, rem(96));
+    font-weight: 800;
+    line-height: 1.0417;
+    letter-spacing: -0.0156em;
+    color: $text-heading;
+  }
+
+  &_title_gradient {
+    background: linear-gradient(90deg, $primary 0%, $secondary 75%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  // 676 | 920, gap 24 - bottoms aligned
+  &_grid {
+    display: grid;
+    gap: rem(24);
+    margin-top: rem(24);
+
+    @include mq(lg) {
+      grid-template-columns: 676fr 920fr;
+      align-items: end;
+      margin-top: rem(16);
+    }
+  }
+
+  &_content {
+    display: flex;
+    flex-direction: column;
+    gap: rem(32);
+
+    @include mq(lg) {
+      order: 2;
+      gap: rem(60);
+    }
+  }
+
+  &_intro {
+    max-width: rem(554);
+
+    @include mq(lg) {
+      margin-inline-start: auto;
+    }
+  }
+
+  &_text {
+    margin-bottom: rem(30);
+    font-size: rem(18);
+    line-height: rem(28);
+
+    @include mq(lg) {
+      margin-bottom: rem(40);
+    }
+  }
+
+  &_media {
+    position: relative;
+    aspect-ratio: 920 / 400;
+    overflow: hidden;
+    border-radius: $radius-lg;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  // Dark glass card on the image
+  &_tasks {
+    position: absolute;
+    inset-inline-start: rem(24);
+    bottom: rem(18);
+    display: none;
+    width: rem(170);
+    padding: rem(14) rem(18);
+    background-color: rgba($dark, 0.3);
+    border: 1px solid rgba($white, 0.1);
+    border-radius: rem(10);
+    backdrop-filter: blur(12px);
+
+    @include mq(lg) {
+      border-radius: rem(14);
+    }
+
+    @include mq(sm) {
+      display: block;
+    }
+  }
+
+  &_tasks_title {
+    font-size: rem(12);
+    font-weight: 700;
+    line-height: rem(18);
+    color: $white;
+  }
+
+  &_task {
+    --task-color: #{$primary};
+    padding-top: rem(8);
+
+    &_secondary {
+      --task-color: #{$secondary};
+    }
+
+    &_success {
+      --task-color: #{$success};
+    }
+
+    &:first-of-type {
+      padding-top: rem(10);
+    }
+
+    &:last-child {
+      padding-bottom: rem(8);
+    }
+  }
+
+  &_task_row {
+    display: flex;
+    height: rem(17);
+    justify-content: space-between;
+    font-size: rem(12);
+    font-weight: 500;
+    line-height: rem(18);
+    color: rgba($border-color, 0.8);
+  }
+
+  &_task_value {
+    color: var(--task-color);
+  }
+
+  &_task_bar {
+    height: rem(3);
+    margin-top: rem(4);
+    background-color: rgba($white, 0.08);
+    border-radius: rem(3);
+
+    span {
+      display: block;
+      height: 100%;
+      background-color: var(--task-color);
+      border-radius: inherit;
+      opacity: 0.8;
+    }
+  }
+
+  // AI network visual - 676 x 550
+  &_visual {
+    position: relative;
+    aspect-ratio: 676 / 550;
+    overflow: hidden;
+    background-color: $bg-light;
+    border-radius: $radius-lg;
+
+    @include mq(lg) {
+      order: 1;
+    }
+  }
+
+  &_glow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &_network {
+    position: absolute;
+    top: 7.37%;
+    inset-inline-start: 18.15%;
+    width: 63.9%;
+    height: auto;
+  }
+}
+
+// Floating stat cards on the AI network visual
+.cs_hero_card {
+  position: absolute;
+  padding: rem(14) rem(18);
+  background-color: color-mix(in srgb, #{$surface} 70%, transparent);
+  border: 1px solid $stroke;
+  border-radius: rem(10);
+  backdrop-filter: blur(12px);
+
+  @include mq(lg) {
+    border-radius: rem(14);
+  }
+
+  @include mq-down(sm) {
+    transform: scale(0.75);
+  }
+
+  &_solid {
+    background-color: $surface;
+  }
+
+  &_agent {
+    top: 3.04%;
+    inset-inline-start: 2.48%;
+    width: rem(168);
+    transform-origin: top left;
+  }
+
+  &_rate {
+    top: 2.67%;
+    inset-inline-end: 2.96%;
+    width: rem(152);
+    padding: rem(16) rem(20);
+    transform-origin: top right;
+  }
+
+  &_time_variant {
+    bottom: 2.62%;
+    inset-inline-start: 2.48%;
+    width: rem(155);
+    transform-origin: bottom left;
+  }
+
+  &_ops {
+    bottom: 4.08%;
+    inset-inline-end: 3.11%;
+    width: rem(224);
+    transform-origin: bottom right;
+  }
+
+  &_label {
+    font-size: rem(10);
+    font-weight: 700;
+    line-height: rem(15);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $text-heading;
+  }
+
+  &_status {
+    padding-top: rem(8);
+    font-family: $font-heading;
+    font-size: rem(13);
+    font-weight: 700;
+    line-height: rem(19.5);
+    color: #5a6991;
+  }
+
+  &_bars {
+    display: flex;
+    align-items: flex-start;
+    gap: rem(3);
+    height: rem(31);
+    padding-top: rem(8);
+
+    span {
+      width: rem(4);
+      height: rem(17);
+      background-color: $success;
+      border-radius: rem(2);
+
+      &:nth-child(2) { height: rem(20); }
+      &:nth-child(3) { height: rem(14); }
+      &:nth-child(4) { height: rem(22); }
+      &:nth-child(5) { height: rem(18); }
+      &:nth-child(6) { height: rem(23); }
+      &:nth-child(7) { height: rem(16); }
+    }
+  }
+
+  &_value {
+    padding-top: rem(6);
+    font-size: rem(30);
+    font-weight: 800;
+    line-height: rem(30);
+    letter-spacing: -0.04em;
+    color: $primary-text;
+  }
+
+  &_progress {
+    height: rem(4);
+    margin-top: rem(4);
+    border-radius: rem(4);
+
+    span {
+      display: block;
+      width: 96.4%;
+      height: 100%;
+      background: linear-gradient(90deg, #5b4fee, #8b82f5);
+      border-radius: inherit;
+    }
+  }
+
+  &_time {
+    display: flex;
+    align-items: baseline;
+    gap: rem(2);
+    padding-top: rem(6);
+
+    strong {
+      font-size: rem(28);
+      font-weight: 800;
+      line-height: rem(28);
+      letter-spacing: -0.04em;
+      color: $secondary-text;
+    }
+
+    span {
+      font-family: $font-heading;
+      font-size: rem(11);
+      line-height: rem(16.5);
+      color: $text-body;
+    }
+  }
+
+  &_trend {
+    padding-top: rem(8);
+    font-family: $font-heading;
+    font-size: rem(11);
+    font-weight: 600;
+    line-height: rem(16.5);
+    text-align: center;
+    color: $secondary-text;
+  }
+
+  &_uptime_value {
+    padding-top: rem(10);
+    font-family: $font-heading;
+    font-size: rem(15);
+    font-weight: 700;
+    line-height: rem(22.5);
+    color: $text-body;
+  }
+
+  &_dots {
+    display: flex;
+    gap: rem(3);
+    padding-top: rem(8);
+
+    span {
+      width: rem(6);
+      height: rem(6);
+      background-color: rgba($success, 0.7);
+      border-radius: rem(2);
+
+      &:last-child {
+        background-color: $primary;
+      }
+    }
+  }
+
+  &_note {
+    padding-top: rem(6);
+    font-family: $font-heading;
+    font-size: rem(10);
+    line-height: rem(15);
+    color: $text-body;
+  }
+}
+
+// ==========================================================================
+// hero-2
+// ==========================================================================
+
+// Home 02 hero - full-bleed video, header floats on top.
+// 1920 layout: text from y 322, robot 830 x 830 sitting on the partners bar, stats card bottom-right.
+.cs_hero_2 {
+  position: relative;
+  overflow: hidden;
+  color: $off-white;
+  background-color: $dark;
+
+  &_bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // Below lg: a grid - title, lead, button down the left, the stats card last
+  // (md: in a right-hand column, centred against the text)
+  &_inner {
+    position: relative;
+    display: grid;
+    gap: rem(24);
+    padding-top: rem(120); // 90px overlay header + 30px
+    padding-bottom: rem(48);
+
+    @include mq(md) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding-top: rem(200);
+    }
+
+    @include mq(lg) {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+      min-height: rem(980);
+      padding-top: rem(322);
+      padding-bottom: 0;
+    }
+  }
+
+  &_text {
+    position: relative;
+    z-index: 1;
+    max-width: rem(798);
+
+    // below lg its title + button join the grid so the lead can sit between them
+    @include mq-down(lg) {
+      display: contents;
+    }
+  }
+
+  // DM Sans 800, 96/100, -1.5px
+  &_title {
+    font-size: clamp(rem(42), 5vw, rem(96));
+    font-weight: 800;
+    line-height: 1.0417;
+    letter-spacing: -0.0156em;
+    color: $off-white;
+
+    @include mq-down(lg) {
+      position: relative;
+      z-index: 1;
+      order: 1;
+    }
+
+    // "Future" starts the 3rd line in the 2-column range
+    @include mq(md) {
+      @include mq-down(lg) {
+        max-width: 11.5em;
+      }
+    }
+  }
+
+  &_btn {
+    justify-self: start;
+
+    @include mq-down(lg) {
+      position: relative;
+      z-index: 1;
+      order: 3;
+    }
+
+    @include mq(lg) {
+      margin-top: rem(40);
+    }
+  }
+
+  &_lead {
+    position: relative;
+    z-index: 1;
+    max-width: rem(554);
+    font-family: $font-heading;
+    font-size: clamp(rem(18), 1.25vw, rem(24));
+    font-weight: 600;
+    line-height: 1.334;
+    color: $off-white;
+
+    @include mq-down(lg) {
+      order: 2;
+    }
+
+    @include mq-down(md) {
+      max-width: 100%;
+    }
+  }
+
+  // Robot - 830 x 830 from x 565.68 of the 1620 container, standing on the bar
+  &_robot {
+    position: relative;
+    display: none;
+    width: 100%;
+    max-width: rem(480);
+    margin-inline: auto;
+    pointer-events: none;
+
+    @include mq(lg) {
+      display: block;
+      position: absolute;
+      bottom: 0;
+      inset-inline-start: 34.92%;
+      width: 100%;
+      max-width: rem(830);
+      margin: 0;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  // Stats card - 310 x 326, 60px above the bar
+  &_card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: rem(310);
+    padding: rem(20) rem(20) rem(18);
+    background-color: rgba($dark, 0.4);
+    border-radius: $radius-lg;
+    backdrop-filter: blur(4px);
+
+    @include mq-down(lg) {
+      order: 4;
+    }
+
+    // full width, 40px below the button (24px grid gap + 16px)
+    @include mq-down(md) {
+      max-width: none;
+      margin-top: rem(16);
+    }
+
+    @include mq(md) {
+      @include mq-down(lg) {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        align-self: center;
+        width: rem(310);
+      }
+    }
+
+    @include mq(lg) {
+      position: absolute;
+      inset-inline-end: $container-padding;
+      bottom: rem(60);
+    }
+  }
+
+  &_teams {
+    display: flex;
+    align-items: center;
+    gap: rem(16);
+    min-height: rem(46);
+  }
+
+  &_avatars {
+    display: flex;
+
+    img {
+      width: rem(40);
+      height: rem(40);
+      object-fit: cover;
+      border: 2px solid $stroke;
+      border-radius: 50%;
+
+      & + img {
+        margin-inline-start: rem(-20);
+      }
+    }
+  }
+
+  &_teams_value {
+    font-family: $font-heading;
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(28);
+    color: $white;
+  }
+
+  &_teams_label {
+    font-size: rem(13);
+    line-height: rem(20);
+    color: $white;
+  }
+
+  &_card_img {
+    display: block;
+    margin-top: rem(20);
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 270 / 150;
+      object-fit: cover;
+      border-radius: $radius-lg;
+    }
+  }
+
+  &_stats {
+    display: flex;
+    align-items: center;
+    gap: rem(28);
+    margin-top: rem(20);
+
+    p {
+      flex: none;
+      white-space: nowrap;
+    }
+
+    strong {
+      display: block;
+      font-family: $font-heading;
+      font-size: rem(24);
+      font-weight: 600;
+      line-height: rem(32);
+    }
+
+    span {
+      display: block;
+      font-size: rem(13);
+      line-height: rem(20);
+    }
+  }
+
+  &_stats_divider {
+    width: 1px;
+    height: rem(50);
+    background-color: rgba($white, 0.3);
+  }
+}
+
+// Dark partners bar with a logo marquee (logos 100px apart)
+.cs_partners_bar {
+  background-color: $dark;
+
+  &_inner {
+    display: grid;
+    gap: rem(20);
+    align-items: center;
+    padding-block: rem(30);
+
+    @include mq(lg) {
+      grid-template-columns: rem(456) minmax(0, 1fr);
+      gap: 0;
+      min-height: rem(100);
+      padding-block: 0;
+    }
+  }
+
+  &_title {
+    font-size: rem(18);
+    line-height: rem(28);
+    text-align: center;
+    color: $off-white;
+
+    @include mq(lg) {
+      text-align: start;
+    }
+  }
+
+  .swiper {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .swiper-slide {
+    width: auto;
+
+    img {
+      width: auto;
+      height: rem(40);
+    }
+  }
+}
+
+// ==========================================================================
+// hero-3
+// ==========================================================================
+
+// Home 03 hero - light background, mirrored robot on the right, purple-cyan glow,
+// title from y 316, dark "Customer Support Agent" panel bottom-right, partner marquee at y 940.
+.cs_hero_3 {
+  position: relative;
+  overflow: hidden;
+  background-color: $surface-alt;
+
+  // Below xl the hero takes the robot's height so the image spans top to bottom
+  @include mq(lg) {
+    @include mq-down(xl) {
+      display: flex;
+      flex-direction: column;
+      aspect-ratio: 1221 / 1030;
+      max-height: rem(1030);
+    }
+  }
+
+  // 1221 x 1030 on the bottom-right; from xl it lifts so the 420px panel keeps covering the same chest area
+  &_robot {
+    display: none;
+
+    @include mq(lg) {
+      position: absolute;
+      bottom: 0;
+      inset-inline-end: 0;
+      display: block;
+      width: 100%;
+      max-width: rem(1221);
+    }
+
+    @include mq(xl) {
+      bottom: calc(#{rem(420)} - 0.344 * min(#{rem(1221)}, 100vw));
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &_glow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom;
+    pointer-events: none;
+  }
+
+  &_inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: rem(48);
+    padding-top: rem(130); // 90px header + 40px
+    padding-bottom: rem(60);
+
+    @include mq(md) {
+      padding-top: rem(170); // 130px header + 40px
+    }
+
+    @include mq(lg) {
+      flex-grow: 1;
+      width: 100%;
+      padding-top: rem(270);
+      padding-bottom: rem(60);
+    }
+
+    @include mq(xl) {
+      min-height: rem(1080);
+      padding-top: rem(316);
+      padding-bottom: rem(100);
+    }
+  }
+
+  &_content {
+    @include mq(lg) {
+      max-width: rem(798);
+    }
+  }
+
+  // DM Sans 800, 96/100, -1.5px
+  &_title {
+    font-size: clamp(rem(44), 5vw, rem(96));
+    font-weight: 800;
+    line-height: 1.0417;
+    letter-spacing: -0.0156em;
+    color: $text-heading;
+  }
+
+  &_text {
+    margin-top: rem(16);
+    font-size: rem(18);
+    line-height: rem(28);
+
+    @include mq(lg) {
+      max-width: rem(676);
+    }
+  }
+
+  &_btn {
+    margin-top: rem(40);
+  }
+
+  // Partner row - title 334px | marquee to the container edge, under the panel
+  &_partners.cs_partners_bar_inner {
+    margin-top: auto;
+
+    @include mq(lg) {
+      grid-template-columns: rem(200) minmax(0, 1fr);
+      min-height: rem(40);
+    }
+
+    @include mq(xl) {
+      grid-template-columns: rem(334) minmax(0, 1fr);
+    }
+
+    .cs_partners_bar_title {
+      color: $text-heading;
+    }
+
+    .swiper {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .swiper-slide {
+      width: auto;
+
+      img {
+        width: auto;
+        height: rem(40);
+      }
+    }
+  }
+}
+
+// Agent panel - 554 x 420, sitting on the bottom edge of the hero (lg+)
+.cs_agent_panel {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  overflow: hidden;
+  color: $off-white;
+  background-color: $dark;
+  border-radius: $radius-lg;
+
+  @include mq(lg) {
+    position: absolute;
+    inset-inline-end: $container-padding;
+    bottom: 0;
+    border-radius: $radius-lg $radius-lg 0 0;
+    max-width: rem(554);
+  }
+
+  @include mq(lg) {
+    @include mq-down(xl) {
+      max-width: rem(460);
+    }
+  }
+
+  &_bar,
+  &_foot {
+    display: flex;
+    align-items: center;
+    height: rem(48);
+    padding-inline: rem(16);
+    background-color: $ink;
+  }
+
+  &_dots {
+    display: flex;
+    gap: rem(5);
+
+    span {
+      width: rem(8);
+      height: rem(8);
+      background-color: #ec2d01;
+      border-radius: 50%;
+
+      &:nth-child(2) {
+        background-color: #f59e0b;
+      }
+
+      &:nth-child(3) {
+        background-color: $success;
+      }
+    }
+  }
+
+  &_name {
+    margin-inline-start: rem(15.86);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_live {
+    margin-inline-start: auto;
+    font-size: rem(12);
+    font-weight: 500;
+    line-height: rem(18);
+    color: $success-text;
+  }
+
+  &_body {
+    padding: rem(16);
+  }
+
+  &_msg {
+    display: flex;
+    align-items: flex-start;
+    gap: rem(14.86);
+  }
+
+  &_avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: rem(35);
+    height: rem(35);
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $white;
+    background-color: rgba($off-white, 0.2);
+    border-radius: rem(3);
+  }
+
+  &_q {
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_sub {
+    font-size: rem(13);
+    line-height: rem(20);
+    opacity: 0.7;
+  }
+
+  // 5 steps joined by a purple line through the icon boxes
+  &_flow {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin-top: rem(24);
+    padding-bottom: rem(23);
+    font-size: rem(13);
+    line-height: rem(20);
+    border-bottom: 1px solid rgba($white, 0.2);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: rem(25);
+      inset-inline: rem(22);
+      height: 1px;
+      background-color: $primary;
+    }
+
+    li {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: rem(5);
+      color: rgba($off-white, 0.7);
+    }
+  }
+
+  &_step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(50);
+    height: rem(50);
+    font-size: rem(24);
+    color: $primary-text;
+    background-color: $ink;
+    border: 1px solid $primary;
+    border-radius: $radius-sm;
+  }
+
+  // Green tick on the top-right corner
+  &_check {
+    position: absolute;
+    top: rem(-1);
+    inset-inline-end: rem(-1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(12);
+    height: rem(12);
+    font-size: rem(10);
+    color: $white;
+    background-color: $success;
+    border-radius: 50%;
+  }
+
+  &_tools_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: rem(16);
+
+    p {
+      font-size: rem(16);
+      line-height: rem(24);
+    }
+
+    span {
+      font-size: rem(12);
+      font-weight: 500;
+      line-height: rem(18);
+      color: $success-text;
+    }
+  }
+
+  // 3 x 2 grid of 35px tool chips
+  &_tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(8);
+    margin-top: rem(8);
+
+    @include mq(sm) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: rem(6);
+      height: rem(35);
+      padding-inline: rem(9) rem(8);
+      font-size: rem(14);
+      line-height: rem(20);
+      white-space: nowrap;
+      background-color: $ink;
+      border: 1px solid $secondary;
+      border-radius: $radius-sm;
+
+      @include mq(xl) {
+        font-size: rem(16);
+        line-height: rem(24);
+      }
+    }
+  }
+
+  &_foot {
+    gap: rem(6);
+    margin: 0;
+    font-size: rem(13);
+    line-height: rem(20);
+    color: rgba($off-white, 0.7);
+  }
+}
+
+// 10px status dot - 6px core in a 50% halo
+.cs_status_dot {
+  width: rem(10);
+  height: rem(10);
+  flex-shrink: 0;
+  background: radial-gradient(circle, $success 0 rem(3), rgba($success, 0.5) rem(3.5));
+  border-radius: 50%;
+}

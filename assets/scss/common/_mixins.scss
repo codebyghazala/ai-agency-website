@@ -1,0 +1,30 @@
+@use "sass:map";
+@use "variables" as *;
+
+// Mobile-first: @include mq(md) { ... }
+@mixin mq($key) {
+  @media (min-width: map.get($breakpoints, $key)) {
+    @content;
+  }
+}
+
+// Desktop-first: @include mq-down(lg) { ... }
+@mixin mq-down($key) {
+  $max: map.get($breakpoints, $key) - 0.02px;
+  @media (max-width: $max) {
+    @content;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin gradient-text {
+  background: $gradient-brand;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

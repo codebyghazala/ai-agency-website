@@ -1,0 +1,782 @@
+@use "../common" as *;
+
+// Team sections + Team / Team details pages
+
+// ==========================================================================
+// team-page
+// ==========================================================================
+
+// Team page - 4 x 2 grid of the Home 01 team cards (off-white on white), then principles
+.cs_team_page {
+  padding-top: rem(50);
+
+  @include mq(md) {
+    padding-top: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-top: rem(120);
+  }
+
+  &_head {
+    text-align: center;
+
+    .cs_section_title {
+      margin-top: rem(8);
+    }
+  }
+
+  &_grid {
+    display: grid;
+    justify-items: center;
+    gap: rem(16);
+    margin-top: rem(40);
+
+    @include mq(xsm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: rem(50);
+    }
+
+    @include mq(xxl) {
+      gap: rem(24);
+    }
+
+    .cs_team_card {
+      width: 100%;
+      max-width: rem(296);
+      background-color: $surface-alt;
+
+      @include mq(sm) {
+        max-width: rem(352);
+      }
+    }
+
+    // white social buttons so they stand out on the off-white card
+    .cs_team_card_socials a:not(:hover) {
+      background-color: $surface;
+    }
+  }
+}
+
+// Last section before a plain footer
+.cs_work_end {
+  padding-bottom: rem(50);
+
+  @include mq(md) {
+    padding-bottom: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-bottom: rem(120);
+  }
+}
+
+// Footer without a CTA overlapping it
+.cs_footer_plain .cs_footer_inner {
+  padding-top: rem(50);
+
+  @include mq(md) {
+    padding-top: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-top: rem(120);
+  }
+}
+
+// ==========================================================================
+// team-details
+// ==========================================================================
+
+// Team member page - service-details layout with a bio column and a profile sidebar,
+// followed by "Meet more of the team" (team-page grid) 120px below.
+.cs_sd_flush {
+  padding-bottom: 0;
+
+  @include mq(lg) {
+    padding-bottom: 0;
+  }
+}
+
+.cs_team_page_more {
+  padding-bottom: rem(50);
+
+  @include mq(md) {
+    padding-bottom: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-bottom: rem(120);
+  }
+}
+
+.cs_td {
+  &_bio {
+    margin-top: rem(24);
+  }
+
+  &_text {
+    margin-top: rem(16);
+  }
+
+  // 952 x 152 tinted quote
+  &_quote {
+    margin: rem(24) 0 0;
+    padding: rem(24);
+    background-color: rgba($primary, 0.1);
+    border-radius: $radius-lg;
+
+    @include mq-down(md) {
+      padding-inline: rem(15);
+    }
+
+    blockquote {
+      margin: 0;
+      font-family: $font-heading;
+      font-size: rem(20);
+      font-weight: 600;
+      line-height: rem(30);
+      color: $text-body;
+
+      @include mq-down(md) {
+        font-size: rem(18);
+        line-height: rem(28);
+      }
+    }
+
+    figcaption {
+      margin-top: rem(16);
+      font-size: rem(18);
+      line-height: rem(28);
+      color: $text-heading;
+    }
+  }
+}
+
+// Experience - 24px ring markers on a purple line
+.cs_timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: rem(30);
+  margin-top: rem(24);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: rem(11);
+    bottom: 0;
+    inset-inline-start: rem(12);
+    width: 1px;
+    background-color: $primary;
+
+    @include mq-down(md) {
+      top: rem(12);
+      inset-inline-start: rem(8);
+    }
+  }
+
+  &_item {
+    position: relative;
+    padding-inline-start: rem(40);
+
+    @include mq-down(md) {
+      padding-inline-start: rem(32);
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline-start: 0;
+      width: rem(24);
+      height: rem(24);
+      background-color: $surface;
+      border: 1px solid $primary;
+      border-radius: 50%;
+      transition: background-color 0.3s ease;
+
+      // 16px ring, centred on the date line
+      @include mq-down(md) {
+        top: rem(4);
+        width: rem(16);
+        height: rem(16);
+      }
+    }
+
+    // bullet fills on hover
+    &:hover::before {
+      background-color: $primary;
+    }
+  }
+
+  &_date {
+    display: block;
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $primary-text;
+  }
+
+  &_title {
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+
+    @include mq-down(sm) {
+      font-size: rem(22);
+      line-height: rem(30);
+    }
+  }
+
+  &_place {
+    margin-top: rem(4);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_text {
+    margin-top: rem(16);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+}
+
+// Core expertise - label + % over a 5px gradient bar
+.cs_skills {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16);
+  margin-top: rem(24);
+}
+
+.cs_skill {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: rem(8) rem(16);
+  font-size: rem(18);
+  line-height: rem(28);
+
+  &_name {
+    color: $text-heading;
+  }
+
+  &_value {
+    color: $primary-text;
+  }
+
+  &_bar {
+    display: block;
+    width: 100%;
+    height: rem(5);
+    background-color: $stroke;
+
+    span {
+      display: block;
+      height: 100%;
+      background: $gradient-brand;
+    }
+  }
+}
+
+// Focus areas - dark 306px cards
+.cs_focus_card {
+  padding: rem(24);
+  background-color: $ink;
+  border-radius: $radius-lg;
+
+  @include mq-down(md) {
+    padding-inline: rem(15);
+  }
+
+  h3 {
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: rem(30);
+    color: $white;
+  }
+
+  p {
+    margin-top: rem(4);
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $border-color;
+  }
+}
+
+// Profile sidebars (team details, blog) between sm and lg: profile on the left spanning two rows,
+// the 2nd and 4th widgets stacked beside it, the 3rd full width below
+.cs_profile_aside {
+  @include mq(sm) {
+    @include mq-down(lg) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: dense;
+      gap: rem(16);
+
+      > .cs_widget {
+        padding-inline: rem(15);
+      }
+
+      .cs_profile_photo {
+        margin-inline: rem(-15);
+      }
+
+      > .cs_profile {
+        grid-row: span 2;
+      }
+
+      > :nth-child(3) {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}
+
+// Sidebar - profile card (photo 342 x 380 under a 24px top gap)
+.cs_profile {
+  padding-top: 0;
+  overflow: hidden;
+
+  &_photo {
+    display: block;
+    margin: 0 rem(-24);
+    padding-top: rem(24);
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 342 / 380;
+      object-fit: cover;
+    }
+  }
+
+  &_name {
+    margin-top: rem(24);
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+  }
+
+  &_role {
+    margin-top: rem(4);
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $primary-text;
+  }
+
+  &_bio {
+    margin-top: rem(16);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_social.cs_side_menu_social {
+    margin-top: rem(16);
+  }
+}
+
+// Contact list - 50px tinted icon + label / value
+.cs_contact_list {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16);
+  margin-top: rem(16);
+
+  li {
+    display: flex;
+    gap: rem(16);
+  }
+
+  &_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: rem(50);
+    height: rem(50);
+    font-size: rem(24);
+    color: $primary-text;
+    background-color: rgba($primary, 0.1);
+    border-radius: $radius-xs;
+  }
+
+  strong {
+    display: block;
+    font-size: rem(18);
+    font-weight: 400;
+    line-height: rem(28);
+    color: $text-heading;
+  }
+
+  span:not([class]) {
+    display: block;
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  a:hover {
+    color: $primary-text;
+  }
+}
+
+// Expertise tags - small white pills
+.cs_tag_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(4);
+  margin-top: rem(16);
+
+  li {
+    padding: rem(5) rem(10);
+    font-size: rem(13);
+    line-height: rem(20);
+    background-color: $surface;
+    border: 1px solid $stroke;
+    border-radius: $radius-pill;
+  }
+}
+
+// ==========================================================================
+// team
+// ==========================================================================
+
+// Team - centered heading + looping card slider that runs off both edges
+.cs_team {
+  overflow: hidden;
+  background-color: $bg-light;
+
+  &_head {
+    text-align: center;
+  }
+
+  &_title {
+    margin-top: rem(8);
+  }
+
+  // Starts at the container edge, slides stay visible beyond it
+  &_slider {
+    margin-top: rem(40);
+    overflow: visible;
+
+    @include mq(lg) {
+      margin-top: rem(50);
+    }
+
+    .swiper-slide {
+      width: auto;
+    }
+  }
+}
+
+// Team card - head on top, portrait flush to the bottom and side edges
+.cs_team_card {
+  --cs_team_pad: #{rem(24)};
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: rem(352);
+  padding: rem(24) var(--cs_team_pad) 0;
+  overflow: hidden;
+  background-color: $surface;
+  border-radius: $radius-lg;
+
+  @include mq-down(xxl) {
+    --cs_team_pad: #{rem(15)};
+  }
+
+  @include mq-down(sm) {
+    max-width: rem(296);
+  }
+
+  &_head {
+    position: relative;
+    z-index: 1;
+    margin-bottom: rem(36);
+  }
+
+  &_name {
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+
+    @include mq-down(md) {
+      font-size: rem(22);
+      line-height: rem(30);
+    }
+
+    a:hover {
+      color: $primary-text;
+    }
+  }
+
+  &_role {
+    margin-top: rem(4);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_share {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+    transition:
+      opacity 0.4s ease,
+      transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+      visibility 0.4s;
+
+    // hidden until the card is hovered/focused (always shown on touch screens)
+    @media (hover: hover) {
+      visibility: hidden;
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  &:hover &_share,
+  &:focus-within &_share {
+    visibility: visible;
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  &_share_btn,
+  &_socials a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(50);
+    height: rem(50);
+    font-size: rem(16);
+    border-radius: 50%;
+    transition: $transition;
+
+    @include mq-down(md) {
+      width: rem(40);
+      height: rem(40);
+    }
+  }
+
+  &_share_btn {
+    color: $white;
+    background-color: $ink;
+  }
+
+  // Facebook / LinkedIn / X - 5px apart below the share button, revealed only by hovering/focusing
+  // the share button (the closed list ignores the pointer; its 5px top padding bridges the gap)
+  &_socials {
+    position: absolute;
+    top: 100%;
+    padding-top: rem(5);
+    inset-inline-start: 0;
+    display: flex;
+    flex-direction: column;
+    gap: rem(5);
+    pointer-events: none;
+
+    li {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(rem(-10));
+      transition: $transition;
+
+      @for $i from 1 through 3 {
+        &:nth-child(#{$i}) {
+          transition-delay: #{($i - 1) * 0.05}s;
+        }
+      }
+    }
+
+    a {
+      color: $text-heading;
+      background-color: $surface-alt;
+
+      &:hover {
+        color: $white;
+        background-color: $primary;
+      }
+    }
+  }
+
+  &_share:hover &_share_btn,
+  &_share:focus-within &_share_btn {
+    background-color: $primary;
+  }
+
+  &_share:hover &_socials,
+  &_share:focus-within &_socials {
+    pointer-events: auto;
+  }
+
+  &_share:hover &_socials li,
+  &_share:focus-within &_socials li {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &_photo {
+    display: block;
+    margin: auto calc(var(--cs_team_pad) * -1) 0;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.5s ease;
+    }
+  }
+
+  &:hover &_photo img {
+    transform: scale(1.03);
+  }
+}
+
+// ==========================================================================
+// team-2
+// ==========================================================================
+
+// Home 02 Team - team photo darkened by a gradient, dark card slider (4 per view)
+.cs_team2 {
+  position: relative;
+  overflow: hidden;
+  padding-block: rem(50);
+  background-color: $dark;
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom;
+  }
+
+  // rgba(dark, .65) from 35% to solid dark at 80% (over the photo, under the content)
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba($dark, 0.65) 35%, $dark 80%);
+  }
+
+  &_inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  &_head {
+    text-align: center;
+
+    .cs_section_label {
+      color: $secondary-text;
+    }
+
+    .cs_section_title {
+      color: $white;
+    }
+  }
+
+  &_slider {
+    margin-top: rem(40);
+  }
+
+  // "Join our team" left, arrows right - 60px below the cards
+  &_foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(24);
+    margin-top: rem(60);
+
+    // below md: only the arrows, centred under the cards
+    @include mq-down(md) {
+      justify-content: center;
+      margin-top: rem(30);
+    }
+  }
+
+  &_join {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: rem(16);
+
+    @include mq-down(md) {
+      display: none;
+    }
+
+    p {
+      font-size: rem(18);
+      line-height: rem(28);
+      color: $off-white;
+    }
+  }
+
+  &_arrows {
+    display: flex;
+    gap: rem(10);
+  }
+}
+
+// Dark team card - fluid width (4 per row in the 1440 container)
+.cs_team_card_dark {
+  width: 100%;
+  max-width: none;
+  --cs_team_pad: #{rem(23)}; // 24 incl. the 1px border
+  padding-top: rem(23);
+  background-color: $ink;
+  border: 1px solid rgba($white, 0.2);
+
+  @include mq-down(md) {
+    --cs_team_pad: #{rem(14)}; // 15 incl. the 1px border
+  }
+
+  @include mq-down(sm) {
+    max-width: rem(320);
+    margin-inline: auto;
+  }
+
+  .cs_team_card_name,
+  .cs_team_card_role {
+    color: $white;
+  }
+
+  .cs_team_card_share_btn {
+    background-color: $primary;
+  }
+
+  .cs_team_card_share:hover .cs_team_card_share_btn,
+  .cs_team_card_share:focus-within .cs_team_card_share_btn {
+    background: $gradient-brand; // same as the social icons' hover fill
+  }
+
+  .cs_team_card_socials a {
+    color: $white;
+    // Brand gradient ring: dark fill in the padding box, gradient shows through the transparent border
+    background: linear-gradient($heading-color, $heading-color) padding-box, $gradient-brand border-box;
+    border: 1px solid transparent;
+
+    &:hover {
+      background: $gradient-brand border-box; // fill takes the ring's gradient
+    }
+  }
+
+  .cs_team_card_photo {
+    width: rem(342);
+    max-width: calc(100% + var(--cs_team_pad) * 2);
+  }
+}

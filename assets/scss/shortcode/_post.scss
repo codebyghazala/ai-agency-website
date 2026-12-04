@@ -1,0 +1,709 @@
+@use "../common" as *;
+
+// Blog posts - home blog sections, Blog grid / classic, Blog details
+
+// ==========================================================================
+// blog-page
+// ==========================================================================
+
+// Blog grid - Home 02 post cards, 24px row gap, pager below
+.cs_blog_page .cs_blog2_grid {
+  row-gap: rem(24);
+}
+
+// Pager - 46px off-white squares, 4px apart, active one purple
+.cs_pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: rem(4);
+  margin-top: rem(40);
+
+  &_link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(46);
+    height: rem(46);
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $text-heading;
+    background-color: $surface-alt;
+    border: 1px solid $stroke;
+    border-radius: $radius-sm;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+
+    // arrow-right.svg (prev = .cs_is_flipped) - dark by default, white on hover
+    img {
+      width: rem(16);
+      height: rem(16);
+      transition: filter 0.2s ease;
+    }
+
+    .cs_is_flipped {
+      transform: scaleX(-1);
+    }
+
+    &:hover,
+    &.cs_is_active {
+      color: $white;
+      background-color: $primary;
+      border-color: $primary;
+    }
+
+    &:hover img {
+      filter: brightness(0) invert(1);
+    }
+
+    &.cs_is_disabled {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+  }
+}
+
+.cs_pager_start {
+  justify-content: flex-start;
+  margin-top: 0;
+}
+
+// Blog classic - 952 x 615 posts (tab cut out 50px from the left), sidebar widgets
+.cs_post_card_lg {
+  // same shape at 952 x 615 - a 170 x 50 tab 50px in
+  .cs_post_card_media {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 952 615' preserveAspectRatio='none'%3E%3Cpath d='M0 16A16 16 0 0 1 16 0H44A6 6 0 0 1 50 6V42A8 8 0 0 0 58 50H212A8 8 0 0 0 220 42V12A12 12 0 0 1 232 0H936A16 16 0 0 1 952 16V599A16 16 0 0 1 936 615H16A16 16 0 0 1 0 599Z'/%3E%3C/svg%3E");
+  }
+
+  .cs_post_card_media img {
+    aspect-ratio: 952 / 615;
+  }
+
+  // Scales with the image so it stays inside the masked tab (50px in, 170 x 44 at full size)
+  .cs_post_card_cat {
+    left: 5.25%; // physical: the tab is cut by the media mask
+    width: 17.86%;
+    height: auto;
+    aspect-ratio: 170 / 44;
+    padding-bottom: 0;
+    font-size: clamp(rem(10), 1.68vw, rem(16));
+  }
+
+  .cs_post_card_title {
+    font-size: clamp(rem(24), 2.4vw, rem(36));
+    font-weight: 700;
+    line-height: 1.25;
+
+    @include mq-down(sm) {
+      font-size: rem(22);
+    }
+  }
+}
+
+// The sidebar is taller than the viewport, so it scrolls with the page
+.cs_blog_side {
+  position: static;
+}
+
+// wider sidebar on small desktops
+.cs_blog_classic,
+.cs_blog_details {
+  .cs_sd_grid {
+    @include mq(lg) {
+      @include mq-down(xl) {
+        grid-template-columns: minmax(0, 1fr) rem(300);
+      }
+    }
+  }
+}
+
+// Categories - name + count rows split by thin lines
+.cs_cat_list {
+  margin-top: rem(16);
+
+  li + li {
+    border-top: 1px solid $stroke;
+  }
+
+  a {
+    display: flex;
+    justify-content: space-between;
+    gap: rem(16);
+    padding-block: rem(16) rem(15);
+    font-size: rem(16);
+    line-height: rem(24);
+
+    &:hover {
+      color: $primary-text;
+    }
+  }
+
+  li:first-child a {
+    padding-top: 0;
+  }
+
+  li:last-child a {
+    padding-bottom: 0;
+  }
+}
+
+.cs_tag_list a:hover {
+  color: $primary-text;
+}
+
+// ==========================================================================
+// blog-details
+// ==========================================================================
+
+// Blog details - article body, tags + share row, author box, prev / next, comment form
+.cs_bd {
+  &_body {
+    margin-top: rem(16);
+    font-size: rem(16);
+    line-height: rem(24);
+
+    > * + * {
+      margin-top: rem(10);
+    }
+
+    h3 {
+      margin-top: rem(40);
+      font-size: rem(24);
+      font-weight: 600;
+      line-height: rem(32);
+
+      + * {
+        margin-top: rem(8);
+      }
+    }
+
+    h4 {
+      margin-top: rem(20);
+      font-size: rem(20);
+      font-weight: 600;
+      line-height: rem(30);
+    }
+
+    ul,
+    ol {
+      padding-inline-start: rem(24);
+    }
+
+    ul {
+      list-style: disc;
+    }
+
+    ol {
+      list-style: decimal;
+    }
+
+    li strong {
+      font-size: rem(18);
+      line-height: rem(28);
+      font-weight: 400;
+      color: $text-heading;
+    }
+  }
+
+  // Off-white callout - purple (or cyan) label, then text
+  &_note {
+    margin-top: rem(24) !important;
+    padding: rem(24);
+    background-color: $surface-alt;
+    border-radius: $radius-lg;
+
+    @include mq-down(md) {
+      padding-inline: rem(15);
+    }
+
+    strong {
+      display: block;
+      font-weight: 400;
+      color: $primary-text;
+    }
+
+    p {
+      margin-top: rem(10);
+    }
+
+    &_alt strong {
+      color: $secondary-text;
+    }
+  }
+
+  &_figure {
+    margin: rem(24) 0 0 !important;
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 952 / 500;
+      object-fit: cover;
+      border-radius: $radius-lg;
+    }
+  }
+
+  // Tags left, share buttons right, thin line above
+  &_foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(16) rem(24);
+    margin-top: rem(40);
+    padding-top: rem(16);
+    border-top: 1px solid $stroke;
+  }
+
+  &_tags,
+  &_share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: rem(8);
+
+    > span {
+      font-size: rem(16);
+      line-height: rem(24);
+    }
+  }
+
+  &_tags {
+    > span {
+      text-transform: uppercase;
+    }
+
+    .cs_tag_list {
+      margin-top: 0;
+    }
+  }
+
+  &_share .cs_side_menu_social {
+    margin-top: 0;
+
+    a:not(:hover) {
+      background-color: $surface-alt;
+    }
+  }
+
+  &_author {
+    display: flex;
+    gap: rem(16);
+    min-height: rem(180);
+    margin-top: rem(16);
+    padding: rem(24);
+    background-color: $surface-alt;
+    border-radius: $radius-lg;
+
+    @include mq-down(md) {
+      padding-inline: rem(15);
+    }
+
+    picture {
+      flex-shrink: 0;
+      align-self: flex-start;
+    }
+
+    img {
+      display: block;
+      flex-shrink: 0;
+      width: rem(100);
+      height: rem(100);
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    p {
+      margin-top: rem(8);
+      font-size: rem(16);
+      line-height: rem(24);
+    }
+
+    @include mq-down(sm) {
+      flex-direction: column;
+    }
+  }
+
+  &_author_name {
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: rem(30);
+
+    span {
+      display: block;
+      color: $primary-text;
+    }
+  }
+
+  &_nav {
+    display: grid;
+    gap: rem(24);
+    margin-top: rem(24);
+
+    @include mq-down(lg) {
+      gap: rem(16);
+    }
+
+    @include mq(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &_nav_link {
+    display: flex;
+    flex-direction: column;
+    gap: rem(8);
+    padding: rem(23);
+    font-size: rem(16);
+    line-height: rem(24);
+    background: $gradient-glow;
+    border: 1px solid rgba($primary, 0.2);
+    border-radius: $radius-lg;
+    transition: border-color 0.2s ease;
+
+    @include mq-down(md) {
+      padding-inline: rem(14); // 15 incl. the 1px border
+    }
+
+    span {
+      display: flex;
+      align-items: center;
+      gap: rem(16);
+      font-size: rem(18);
+      line-height: rem(28);
+      color: $text-heading;
+    }
+
+    i {
+      font-size: rem(16);
+    }
+
+    &:hover {
+      border-color: $primary;
+
+      span {
+        color: $primary-text;
+      }
+    }
+
+    &_next {
+      align-items: flex-end;
+      text-align: end;
+    }
+  }
+
+  &_comment {
+    margin-top: rem(40);
+
+    @include mq(lg) {
+      margin-top: rem(80);
+    }
+  }
+
+  &_comment_note {
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+
+  &_form {
+    margin-top: rem(24);
+  }
+}
+
+// ==========================================================================
+// blog
+// ==========================================================================
+
+// Blog / Insights - heading, A-shape decoration on the left, 2 post rows from x 488
+.cs_blog {
+  overflow-x: clip; // the decoration bleeds off the left edge
+
+  &_head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(16) rem(24);
+    margin-top: rem(8);
+  }
+
+  &_title {
+    max-width: rem(952);
+  }
+
+  // Ghost button: its 24px padding lines up with the right edge; pull it back when it wraps
+  &_more {
+    margin-inline-start: rem(-24);
+
+    @include mq(xl) {
+      margin-inline-start: 0;
+    }
+  }
+
+  &_body {
+    position: relative;
+    display: grid;
+    margin-top: rem(40);
+
+    @include mq(xl) {
+      grid-template-columns: minmax(0, 488fr) minmax(0, 952fr);
+    }
+  }
+
+  &_deco {
+    position: absolute;
+    inset: 0;
+    display: none;
+    pointer-events: none;
+
+    @include mq(xl) {
+      display: block;
+    }
+  }
+
+  &_list {
+    position: relative;
+    display: grid;
+    gap: rem(16);
+
+    @include mq(md) {
+      gap: rem(32);
+    }
+
+    @include mq(xl) {
+      grid-column: 2;
+    }
+  }
+}
+
+// Decoration positions measured from the design (relative to the container and the first post)
+.cs_blog_glow {
+  position: absolute;
+  top: rem(-112);
+  inset-inline-start: rem(-206);
+  width: rem(642);
+  max-width: none;
+}
+
+.cs_blog_shape {
+  position: absolute;
+  top: rem(34);
+  inset-inline-start: max(#{rem(-392.5)}, calc((100% - min(100vw, 1920px)) / 2 - #{rem(60)}));
+  width: rem(552.5);
+  max-width: none;
+}
+
+// Post row - 342 x 200 image + text, 32px | 1px line | 32px between rows
+.cs_post_row {
+  display: grid;
+  gap: rem(16);
+
+  @include mq(md) {
+    grid-template-columns: rem(342) minmax(0, 1fr);
+    align-items: start;
+    gap: rem(24);
+  }
+
+  & + & {
+    padding-top: rem(16);
+    border-top: 1px solid $stroke;
+
+    @include mq(md) {
+      padding-top: rem(32);
+    }
+  }
+
+  &_media {
+    position: relative;
+    display: block;
+    aspect-ratio: 342 / 200;
+    overflow: hidden;
+    border-radius: $radius-lg;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.05);
+    }
+  }
+
+  // "28Sep" badge
+  &_date {
+    position: absolute;
+    top: rem(16);
+    inset-inline-start: rem(16);
+    display: inline-flex;
+    align-items: baseline;
+    gap: rem(1);
+    padding: rem(2) rem(5);
+    font-size: rem(13);
+    line-height: rem(20);
+    color: $text-body;
+    background-color: $surface;
+    border-radius: rem(4);
+
+    strong {
+      font-family: $font-heading;
+      font-size: rem(24);
+      font-weight: 600;
+      line-height: rem(32);
+      color: $secondary-text;
+    }
+  }
+
+  &_author {
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $primary-text;
+  }
+
+  &_title {
+    margin-top: rem(4);
+    font-size: clamp(rem(24), 1.875vw, rem(36));
+    line-height: 1.25;
+
+    @include mq-down(sm) {
+      font-size: rem(22);
+    }
+
+    a:hover {
+      color: $primary-text;
+    }
+  }
+
+  &_text {
+    margin-top: rem(16);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+}
+
+// ==========================================================================
+// blog-2
+// ==========================================================================
+
+// Home 02 Blog - centered heading + 3 post cards (464 wide).
+// The images already have the category tab cut out of their top-left corner.
+.cs_blog2 {
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_head {
+    max-width: rem(705);
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(40) rem(24);
+    margin-top: rem(40);
+
+    @include mq-down(xl) {
+      column-gap: rem(16);
+    }
+
+    @include mq(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    // a lone last card fills the row in the 2-column range
+    > :last-child:nth-child(odd) {
+      @include mq(md) {
+        @include mq-down(lg) {
+          grid-column: 1 / -1;
+        }
+      }
+    }
+  }
+}
+
+.cs_post_card {
+  position: relative;
+  container-type: inline-size;
+
+  // Card shape cut with a mask (464 x 300): 16px corners, a 150 x 40 tab 24px in with 8px inner
+  // corners and 6 / 12px shoulders - the photo zooms underneath while the shape stays put
+  &_media {
+    display: block;
+    overflow: hidden;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 464 300' preserveAspectRatio='none'%3E%3Cpath d='M0 6A6 6 0 0 1 6 0H18A6 6 0 0 1 24 6V32A8 8 0 0 0 32 40H166A8 8 0 0 0 174 32V12A12 12 0 0 1 186 0H448A16 16 0 0 1 464 16V284A16 16 0 0 1 448 300H16A16 16 0 0 1 0 284Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 464 / 300;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+  }
+
+  &:hover &_media img {
+    transform: scale(1.03);
+  }
+
+  // Sits in the image's 150 x 40 cut-out, 24px from the left - sized in container units so it
+  // scales with the image (464px wide at full size)
+  &_cat {
+    position: absolute;
+    top: 0;
+    left: 5.17cqi; // physical: the tab is cut by the media mask
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32.33cqi;
+    height: 8.62cqi;
+    padding-bottom: 3.45cqi;
+    font-size: min(#{rem(16)}, 3.45cqi);
+    line-height: min(#{rem(24)}, 5.17cqi);
+    color: $primary-text;
+
+    &:hover {
+      color: $secondary-text;
+    }
+  }
+
+  &_meta {
+    display: flex;
+    align-items: center;
+    gap: rem(17);
+    margin-top: rem(16);
+    font-size: rem(16);
+    line-height: rem(24);
+
+    @include mq(lg) {
+      margin-top: rem(24);
+    }
+  }
+
+  &_title {
+    margin-top: rem(4);
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+
+    @include mq-down(sm) {
+      font-size: rem(22);
+      line-height: rem(30);
+    }
+
+    a:hover {
+      color: $primary-text;
+    }
+  }
+}

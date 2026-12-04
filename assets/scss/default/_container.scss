@@ -1,0 +1,37 @@
+@use "../common" as *;
+
+// .container comes from Bootstrap - 540 / 720 / 960 / 1140 / 1320px with 12px gutters.
+// A section that needs a different size gets a modifier class, and its child .container takes that size.
+
+// Wide sections step 1200 / 1280 / 1400px from 1200px up (viewport = container width),
+// then 1620px from 1536px. Below 1200px Bootstrap's own .container widths apply.
+$container-wide-steps: (1200px, 1280px, 1400px);
+
+.cs_section_wide > .container {
+  @each $width in $container-wide-steps {
+    @media (min-width: $width) {
+      max-width: $width;
+    }
+  }
+
+  @include mq(xxl) {
+    max-width: $container-wide + ($container-padding * 2);
+  }
+}
+
+.cs_section_full > .container {
+  max-width: 1920px;
+}
+
+// Section spacing - 80px "Section padding" → 120px "X-large section"
+.cs_section {
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+}

@@ -1,0 +1,25 @@
+<svg width="1440" height="758" viewBox="0 0 1440 758" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Home03_AI Agent">
+<g id="Integrations">
+<g id="Group 86">
+<path id="Exclude" d="M720 0.5C1066.41 0.500223 1357.41 237.275 1439.35 557.5H0.645508C82.2701 238.527 371.314 2.3522 715.94 0.510742L720 0.5Z" fill="white" stroke="#E8EAED"/>
+<path id="Exclude_2" d="M720.001 95.6519C1007.27 95.652 1248.58 291.972 1316.58 557.5H123.423C191.422 291.972 432.736 95.6519 720.001 95.6519Z" fill="white" stroke="#E8EAED"/>
+<path id="Exclude_3" d="M719.999 191.431C947.724 191.431 1139.03 347.029 1192.99 557.5H247.008C300.758 347.852 490.781 192.648 717.33 191.438L719.999 191.431Z" fill="white" stroke="#E8EAED"/>
+<g id="Exclude_4" filter="url(#filter0_f_0_1)">
+<path d="M719.999 326.075C864.172 326.075 985.266 424.682 1019.26 558H420.741C454.733 424.681 575.826 326.075 719.999 326.075Z" fill="url(#paint0_linear_0_1)"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_1" x="220.741" y="126.075" width="998.516" height="631.925" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="100" result="effect1_foregroundBlur_0_1"/>
+</filter>
+<linearGradient id="paint0_linear_0_1" x1="420.741" y1="442.038" x2="1019.26" y2="442.038" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6C3CFF"/>
+<stop offset="1" stop-color="#38D9D9"/>
+</linearGradient>
+</defs>
+</svg>

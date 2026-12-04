@@ -1,0 +1,594 @@
+@use "../common" as *;
+
+// Pricing sections + Pricing page
+
+// ==========================================================================
+// pricing-page
+// ==========================================================================
+
+// Pricing page - plans (Home 03 plan cards on off-white), add-ons band, compare table
+
+.cs_pricing_page {
+  padding-bottom: rem(50);
+
+  @include mq(md) {
+    padding-bottom: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-bottom: rem(120);
+  }
+
+  .cs_section_title {
+    margin-top: rem(8);
+  }
+
+  .cs_pricing_toggle {
+    margin-top: rem(40);
+  }
+
+  &_note {
+    margin-top: rem(24);
+    font-size: rem(16);
+    line-height: rem(36);
+    text-align: center;
+  }
+}
+
+// Plan card additions - off-white card, intro line under the name, billing note
+.cs_plan_card.cs_plan_card_soft {
+  background-color: $surface-alt;
+}
+
+.cs_plan_card_intro {
+  margin-top: rem(8);
+  font-size: rem(13);
+  line-height: rem(20);
+
+  + .cs_plan_card_price {
+    margin-top: rem(16);
+  }
+}
+
+.cs_plan_card_intro ~ .cs_plan_card_list {
+  margin-top: rem(16);
+}
+
+// Add-ons - off-white band with 3 x 2 white cards (464 x 210)
+.cs_addons {
+  padding-block: rem(50);
+  background-color: $surface-alt;
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_head {
+    text-align: center;
+
+    .cs_section_title {
+      margin-top: rem(8);
+    }
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(24);
+    margin-top: rem(40);
+
+    @include mq(sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+.cs_addon_card {
+  padding: rem(24);
+  background-color: $surface;
+  border-radius: $radius-lg;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  @include mq-down(md) {
+    padding-inline: rem(15);
+  }
+
+  // lift + soft brand shadow, icon tile fills with the brand colour
+  &:hover {
+    transform: translateY(rem(-6));
+    box-shadow: 0 rem(20) rem(40) rgba($primary, 0.12);
+  }
+
+  &:hover &_icon {
+    color: $white;
+    background-color: $primary;
+  }
+
+  &_top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(16);
+  }
+
+  &_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: rem(50);
+    height: rem(50);
+    font-size: rem(24);
+    color: $primary-text;
+    background-color: rgba($primary, 0.1);
+    border-radius: $radius-xs;
+    transition: color 0.3s ease, background-color 0.3s ease;
+  }
+
+  &_price {
+    font-family: $font-heading;
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: rem(30);
+    color: $primary-text;
+  }
+
+  &_title {
+    margin-top: rem(24);
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+  }
+
+  &_text {
+    margin-top: rem(8);
+    font-size: rem(16);
+    line-height: rem(24);
+  }
+}
+
+// Compare - results table at full width with 3 plan columns (244 each)
+.cs_compare {
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_head {
+    text-align: center;
+
+    .cs_section_title {
+      margin-top: rem(8);
+    }
+  }
+
+  &_table.cs_results_table {
+    margin-top: rem(40);
+
+    table {
+      min-width: rem(760);
+    }
+
+    th:first-child,
+    td:first-child {
+      width: 50.8%;
+    }
+
+    thead th:nth-child(2),
+    tbody td:nth-child(2),
+    thead th:nth-child(3),
+    tbody td:nth-child(3) {
+      width: 16.95%;
+    }
+
+    td i {
+      margin-inline-end: rem(6);
+      font-size: rem(16);
+      vertical-align: -0.15em;
+      color: $success-text;
+    }
+
+    .cs_is_none {
+      color: $text-body;
+    }
+  }
+}
+
+// ==========================================================================
+// pricing
+// ==========================================================================
+
+// Pricing - centered heading, monthly/yearly switch, 4 plan cards (342 x 520).
+// White section followed by a white section: the next section's top padding is the gap.
+.cs_pricing {
+  padding-top: rem(50);
+
+  @include mq(md) {
+    padding-top: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-top: rem(120);
+  }
+
+  &_head {
+    text-align: center;
+  }
+
+  &_toggle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: rem(10) rem(12);
+    margin-top: rem(24);
+    font-size: rem(18);
+    line-height: rem(28);
+
+    [data-pricing-set] {
+      display: inline-flex;
+      align-items: baseline;
+      gap: rem(4);
+      cursor: pointer;
+    }
+
+    small {
+      font-size: rem(13);
+      line-height: rem(20);
+    }
+  }
+
+  // 44 x 24 gradient pill with a 20px knob
+  &_switch {
+    position: relative;
+    width: rem(44);
+    height: rem(24);
+    flex-shrink: 0;
+    background: $gradient-brand;
+    border-radius: $radius-pill;
+
+    span {
+      position: absolute;
+      top: rem(2);
+      inset-inline-start: rem(2.86);
+      width: rem(20);
+      height: rem(20);
+      background-color: $surface;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(#000, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    &[aria-checked="true"] span {
+      transform: translateX(rem(18.28));
+    }
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(24) rem(16);
+    margin-top: rem(40);
+
+    @include mq(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(xl) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @include mq(xxl) {
+      column-gap: rem(24);
+    }
+  }
+}
+
+// Plan card - a 242 x 51 tab is cut into the top edge for the plan name
+.cs_price_card {
+  --card-bg: #{$surface-alt};
+  --notch-bg: #{$surface};
+  position: relative;
+  padding: rem(74) rem(15) rem(24);
+  background-color: var(--card-bg);
+  border-radius: $radius-lg;
+
+  @include mq(xxl) {
+    padding-inline: rem(24);
+  }
+
+  // The tab (page colour) - square top, 16px rounded bottom corners
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    right: auto;
+    width: calc(100% - #{rem(100)});
+    height: rem(51.38);
+    background-color: var(--notch-bg);
+    border-radius: 0 0 $radius-lg $radius-lg;
+    transform: translateX(-50%);
+  }
+
+  &_name {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    right: auto;
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+    white-space: nowrap;
+    color: $secondary-text;
+    transform: translateX(-50%);
+  }
+
+  // Inner panel - 294 x 422
+  // 1 column: height follows the content; from md the 7-item lists run to the bottom edge
+  &_panel {
+    padding: rem(24) rem(15);
+    background: linear-gradient(180deg, $surface 0%, $surface-alt 100%);
+    border-radius: $radius-lg;
+
+    @include mq(md) {
+      min-height: rem(422);
+      padding-bottom: 0;
+    }
+
+    @include mq(xxl) {
+      padding-inline: rem(24);
+    }
+  }
+
+  &_price {
+    font-family: $font-heading;
+    color: $text-heading;
+  }
+
+  &_amount {
+    font-size: rem(36);
+    font-weight: 700;
+    line-height: rem(45);
+  }
+
+  &_period {
+    font-family: $font-body;
+    font-size: rem(18);
+    line-height: rem(28);
+    color: $text-body;
+  }
+
+  &_desc {
+    font-size: rem(13);
+    line-height: rem(20);
+  }
+
+  &_btn {
+    width: 100%;
+    margin-top: rem(20);
+  }
+
+  &_list {
+    margin-top: rem(15);
+    font-size: rem(18);
+    line-height: rem(36);
+
+    // below xxl a drawn bullet sits inside the text box, 6px before the text
+    li::before {
+      content: "";
+      display: inline-block;
+      width: rem(5);
+      height: rem(5);
+      margin-inline-end: rem(6);
+      vertical-align: middle;
+      background-color: currentColor;
+      border-radius: 50%;
+    }
+
+    @include mq(xxl) {
+      padding-inline-start: rem(10.63);
+      list-style: disc;
+
+      li::before {
+        content: none;
+      }
+    }
+  }
+
+  // Pro - dark card, dark panel
+  &_featured {
+    --card-bg: #{$dark};
+
+    .cs_price_card_panel {
+      padding: rem(23) rem(14); // 24 / 15 incl. the 1px border
+      background: $ink;
+      border: 1px solid rgba($white, 0.2);
+
+      @include mq(md) {
+        padding-bottom: 0;
+      }
+
+      @include mq(xxl) {
+        padding-inline: rem(23);
+      }
+    }
+
+    .cs_price_card_amount {
+      color: $primary-text;
+    }
+
+    .cs_price_card_period {
+      color: $white;
+    }
+
+    .cs_price_card_desc,
+    .cs_price_card_list {
+      color: rgba($white, 0.5);
+    }
+  }
+}
+
+// ==========================================================================
+// pricing-3
+// ==========================================================================
+
+// Home 03 Pricing - continues the off-white Security band below a 1px line.
+// Reuses the Home 02 head + monthly/yearly switch; 3 plan cards (464 x 499), Growth outlined in purple.
+.cs_pricing3 {
+  padding-top: 0;
+  padding-bottom: rem(50);
+  background-color: $surface-alt;
+
+  @include mq(md) {
+    padding-bottom: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-top: 0;
+    padding-bottom: rem(105);
+  }
+
+  &_inner {
+    padding-top: rem(50);
+    border-top: 1px solid $stroke;
+
+    @include mq(md) {
+      padding-top: rem(80);
+    }
+
+    @include mq(lg) {
+      padding-top: rem(120);
+    }
+  }
+
+  .cs_section_title {
+    margin-top: rem(19);
+  }
+
+  .cs_pricing_toggle {
+    margin-top: rem(40);
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(16);
+    margin-top: rem(40);
+
+    @include mq(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: rem(24);
+    }
+
+    // 2-col: the odd last card fills the row
+    > :last-child:nth-child(odd) {
+      @include mq(md) {
+        grid-column: span 2;
+      }
+
+      @include mq(lg) {
+        grid-column: auto;
+      }
+    }
+  }
+}
+
+.cs_plan_card {
+  padding: rem(23) rem(14); // 24 / 15 incl. the 1px border
+  background-color: $surface;
+  border: 1px solid transparent;
+  border-radius: $radius-lg;
+
+  @include mq(lg) {
+    padding-inline: rem(23);
+  }
+
+  &_featured {
+    border-color: $primary;
+
+    // borderless primary button is 2px shorter - keep the list on the same line
+    .cs_plan_card_btn {
+      margin-block: rem(25) rem(1);
+    }
+  }
+
+  &_head {
+    display: flex;
+    align-items: center;
+    gap: rem(18);
+
+    img {
+      width: rem(50);
+      height: rem(50);
+    }
+  }
+
+  &_name {
+    font-size: rem(24);
+    font-weight: 600;
+    line-height: rem(32);
+  }
+
+  &_price {
+    margin-top: rem(16);
+    font-family: $font-heading;
+    color: $text-heading;
+  }
+
+  &_amount {
+    font-size: rem(36);
+    font-weight: 700;
+    line-height: rem(45);
+  }
+
+  &_period {
+    font-family: $font-body;
+    font-size: rem(18);
+    line-height: rem(28);
+    color: $text-body;
+  }
+
+  &_desc {
+    font-size: rem(13);
+    line-height: rem(20);
+  }
+
+  &_btn {
+    width: 100%;
+    margin-top: rem(24);
+  }
+
+  // text left, green tick right - 36px rows
+  &_list {
+    margin-top: rem(32);
+    font-size: rem(18);
+    line-height: rem(36);
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: rem(16);
+    }
+
+    i {
+      font-size: rem(16);
+      color: $success-text;
+    }
+  }
+}

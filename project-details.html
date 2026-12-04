@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How Aipot built an automated valuation model for a national property agency - the client, the challenge, our solution and the outcomes.">
+  <meta name="keywords" content="ai agency, ai startup, saas, tech startup, artificial intelligence, machine learning, chatbot, software, technology, business, html5 template, bootstrap, tailwind">
+  <meta name="author" content="Laralink">
+  <title>Automated Valuation Model For A National Agency | Aipot - AI Agency, SaaS & Tech Startup HTML5 Template</title>
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="icon" href="assets/img/apple-touch-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <!-- Vendor -->
+  <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/vendor/remixicon.css">
+  <link rel="stylesheet" href="assets/css/vendor/lenis.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Applies the saved theme -->
+  <script src="assets/js/theme-init.js"></script>
+</head>
+<body>
+  <!-- Start Preloader -->
+  <div class="cs_preloader" data-preloader aria-hidden="true">
+    <div class="cs_preloader_inner">
+      <div class="cs_preloader_core">
+        <span class="cs_preloader_orbit"><span></span><span></span></span>
+        <span class="cs_preloader_orbit"><span></span></span>
+        <span class="cs_preloader_mark"></span>
+      </div>
+      <div class="cs_preloader_meta">
+        <span class="cs_preloader_count"><span data-preloader-count>0</span>%</span>
+        <span class="cs_preloader_status" data-preloader-status="Initializing neural core|Loading models|Training agents|Deploying intelligence">Initializing neural core</span>
+        <span class="cs_preloader_bar"></span>
+      </div>
+    </div>
+  </div>
+  <!-- End Preloader -->
+  <!-- Start Header Section -->
+  <header class="cs_header cs_header_overlay cs_section_wide" data-header>
+    <div class="cs_header_topbar cs_section_wide">
+      <div class="container cs_header_topbar_inner cs_header_topbar_inner_split">
+        <p class="cs_header_topbar_info">
+          <a href="contact.html">Email: Contact via enquiry page</a>
+          <span class="cs_header_sep" aria-hidden="true"></span>
+          <a href="contact.html">Call: +1 (545) 357 8989</a>
+        </p>
+        <div class="cs_header_topbar_social">
+          <a href="#">Facebook</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">Twitter</a>
+          <span class="cs_header_sep" aria-hidden="true"></span>
+          <div class="cs_header_lang">
+          <button type="button">Lang: EN <i class="ri-arrow-down-s-line" aria-hidden="true"></i></button>
+          <ul>
+            <li><a href="#">English</a></li>
+            <li><a href="#">Deutsch</a></li>
+            <li><a href="#">Français</a></li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="cs_header_bar">
+        <a href="index.html" class="cs_header_logo">
+          <img class="cs_logo_light" src="assets/img/logo.svg" alt="Aipot" width="136" height="35"><img class="cs_logo_dark" src="assets/img/logo-white.svg" alt="Aipot" width="136" height="35">
+        </a>
+        <nav class="cs_header_nav" id="cs_main_menu" data-menu aria-label="Main menu">
+          <ul class="cs_header_menu">
+            <li class="cs_header_item">
+              <a href="index.html" class="cs_header_link">Home</a>
+            </li>
+            <li class="cs_header_item"><a href="about.html" class="cs_header_link">About</a></li>
+            <li class="cs_header_item">
+              <a href="services.html" class="cs_header_link">Services</a>
+              <button type="button" class="cs_header_caret" data-submenu-toggle aria-label="Toggle Services menu" aria-expanded="false"><i class="ri-arrow-down-s-line" aria-hidden="true"></i></button>
+              <ul class="cs_header_dropdown">
+                <li><a href="services.html">Services</a></li>
+                <li><a href="service-details.html">Service Details</a></li>
+              </ul>
+            </li>
+            <li class="cs_header_item">
+              <a href="#" class="cs_header_link cs_is_active">Pages</a>
+              <button type="button" class="cs_header_caret" data-submenu-toggle aria-label="Toggle Pages menu" aria-expanded="false"><i class="ri-arrow-down-s-line" aria-hidden="true"></i></button>
+              <ul class="cs_header_dropdown cs_header_dropdown_cols">
+                <li><a href="team.html">Team</a></li>
+                <li><a href="team-details.html">Team Details</a></li>
+                <li><a href="case-study.html">Case Study</a></li>
+                <li><a href="case-study-details.html">Case Study Details</a></li>
+                <li><a href="pricing.html">Pricing Plan</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="testimonials.html">Testimonials</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="project-details.html" aria-current="page">Project Details</a></li>
+                <li><a href="career.html">Career</a></li>
+                <li><a href="career-details.html">Career Details</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                <li><a href="404.html">404 Error</a></li>
+              </ul>
+            </li>
+            <li class="cs_header_item">
+              <a href="shop.html" class="cs_header_link">Shop</a>
+              <button type="button" class="cs_header_caret" data-submenu-toggle aria-label="Toggle Shop menu" aria-expanded="false"><i class="ri-arrow-down-s-line" aria-hidden="true"></i></button>
+              <ul class="cs_header_dropdown">
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="product-details.html">Product Details</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="checkout.html">Checkout</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+              </ul>
+            </li>
+            <li class="cs_header_item">
+              <a href="blog-grid.html" class="cs_header_link">Blog</a>
+              <button type="button" class="cs_header_caret" data-submenu-toggle aria-label="Toggle Blog menu" aria-expanded="false"><i class="ri-arrow-down-s-line" aria-hidden="true"></i></button>
+              <ul class="cs_header_dropdown">
+                <li><a href="blog-grid.html">Blog Grid</a></li>
+                <li><a href="blog-classic.html">Blog Classic</a></li>
+                <li><a href="blog-details.html">Blog Details</a></li>
+              </ul>
+            </li>
+            <li class="cs_header_item"><a href="contact.html" class="cs_header_link">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="cs_header_actions">
+          <button type="button" class="cs_header_search" aria-label="Search" aria-haspopup="dialog" data-search-open><i class="ri-search-line" aria-hidden="true"></i></button>
+          <a href="contact.html" class="cs_btn cs_btn_primary cs_header_cta">Let's Talk <i class="ri-arrow-right-s-line" aria-hidden="true"></i></a>
+          <button type="button" class="cs_header_grid" aria-label="Open side panel" data-side-menu-open><i class="ri-layout-grid-line" aria-hidden="true"></i></button>
+          <button class="cs_header_toggle" type="button" data-menu-toggle aria-controls="cs_main_menu" aria-label="Toggle menu" aria-expanded="false">
+            <i class="ri-menu-line" aria-hidden="true"></i>
+            <i class="ri-close-line" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- End Header Section -->
+  <!-- Start Search Overlay Section -->
+  <div class="cs_search_popup" data-search role="dialog" aria-modal="true" aria-label="Search" aria-hidden="true">
+    <button class="cs_search_popup_close" type="button" aria-label="Close search" data-search-close><i class="ri-close-line" aria-hidden="true"></i></button>
+    <form class="cs_search_popup_form" action="blog-grid.html" role="search">
+      <input class="cs_search_popup_input" type="search" name="s" placeholder="Search here..." aria-label="Search keyword" autocomplete="off" required>
+      <button class="cs_search_popup_submit" type="submit" aria-label="Submit search"><i class="ri-search-line" aria-hidden="true"></i></button>
+    </form>
+  </div>
+  <!-- End Search Overlay Section -->
+  <!-- Start Side Menu Section -->
+  <div class="cs_side_menu" data-offcanvas aria-hidden="true">
+    <div class="cs_side_menu_overlay" data-offcanvas-close></div>
+    <div class="cs_side_menu_panel" role="dialog" aria-modal="true" aria-label="Side menu">
+      <button class="cs_side_menu_close" type="button" aria-label="Close side menu" data-offcanvas-close><i class="ri-close-line" aria-hidden="true"></i></button>
+      <a href="index.html" class="cs_side_menu_logo"><img class="cs_logo_light" src="assets/img/logo.svg" alt="Aipot" width="136" height="35"><img class="cs_logo_dark" src="assets/img/logo-white.svg" alt="Aipot" width="136" height="35"></a>
+      <p class="cs_side_menu_about">We craft digital experiences that drive growth. Passionate about design, technology, and delivering measurable results for our clients.</p>
+      <nav class="cs_side_menu_nav" aria-label="Side menu links">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Service</a></li>
+          <li><a href="blog-grid.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="cs_side_menu_contact">
+        <p class="cs_side_menu_label">Contact</p>
+        <ul>
+          <li><a href="contact.html">Enquiries via contact page</a></li>
+          <li><a href="contact.html">Contact via enquiry page</a></li>
+        </ul>
+        <p class="cs_side_menu_label">Address</p>
+        <address>3535 Williams Avenue Los Angeles, CA 80017</address>
+      </div>
+      <ul class="cs_side_menu_social">
+        <li><a href="#" aria-disabled="true" onclick="return false" target="_blank" rel="noopener" aria-label="Facebook"><i class="ri-facebook-fill" aria-hidden="true"></i></a></li>
+        <li><a href="#" aria-disabled="true" onclick="return false" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ri-linkedin-fill" aria-hidden="true"></i></a></li>
+        <li><a href="#" aria-disabled="true" onclick="return false" target="_blank" rel="noopener" aria-label="X"><i class="ri-twitter-x-line" aria-hidden="true"></i></a></li>
+      </ul>
+      <p class="cs_side_menu_copy">&copy; 2026 Aipot. All rights reserved by Laralink</p>
+    </div>
+  </div>
+  <!-- End Side Menu Section -->
+  <main>
+    <!-- Start Page Banner Section -->
+    <section class="cs_page_banner cs_page_banner_long">
+      <picture>
+        <img class="cs_page_banner_bg" src="assets/img/page-banner.jpg" alt="Abstract AI network background" width="1920" height="504">
+      </picture>
+      <div class="container cs_page_banner_inner">
+        <h1 class="cs_page_banner_title">Automated Valuation Model For A National Agency</h1>
+        <nav aria-label="Breadcrumb">
+          <ol class="cs_breadcrumb">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Project</a></li>
+            <li aria-current="page">Automated valuation model for a national agency</li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+    <!-- End Page Banner Section -->
+    <!-- Start Project Overview Section -->
+    <section class="cs_pd">
+      <div class="container">
+        <dl class="cs_pd_info">
+          <div><dt>Client</dt><dd><strong>National Property Agency</strong><span>Public sector · Government</span></dd></div>
+          <div><dt>Timeline</dt><dd><strong>14 weeks</strong><span>Discovery to production</span></dd></div>
+          <div><dt>Services</dt><dd><strong>ML Development</strong><span>Data Engineering · MLOps</span></dd></div>
+          <div><dt>Status</dt><dd><strong>Live in production</strong><span>Since Q3 2025</span></dd></div>
+        </dl>
+        <picture class="cs_pd_hero">
+          <img src="assets/img/pd-hero.jpg" alt="Hand holding a glowing house icon next to a property valuation dashboard" width="1442" height="693">
+        </picture>
+        <div class="cs_pd_intro">
+          <div>
+            <span class="cs_section_label">Overview</span>
+            <h2 class="cs_section_title">A national valuation backlog, solved with machine learning.</h2>
+          </div>
+          <p class="cs_pd_lead">Every year, the agency was responsible for valuing millions of properties for taxation and policy purposes. The existing process relied on manual appraisals and outdated comparables — creating a backlog that stretched to fourteen days per batch and cost millions in operational overhead.</p>
+        </div>
+        <div class="cs_csd_boxes cs_pd_boxes">
+          <div class="cs_csd_box"><h3>The challenge</h3><p>The agency's valuation workflow was built on manual appraisals, spreadsheets, and fragmented data spread across five legacy systems. Each valuation cycle required human review, took an average of fourteen days to complete, and produced results that varied significantly between reviewers.</p></div>
+          <div class="cs_csd_box"><h3>Our solution</h3><p>We designed and deployed a production-grade automated valuation model (AVM) that combines gradient-boosted regression, geospatial features, and recent transaction data to produce a valuation estimate for every registered property — complete with confidence intervals and explainability.</p></div>
+        </div>
+      </div>
+    </section>
+    <!-- End Project Overview Section -->
+    <!-- Start Facts Section -->
+    <section class="cs_pd_facts">
+      <img class="cs_pd_facts_glow" src="assets/img/pd-facts-glow.svg" alt="Soft glow background" width="1920" height="581" loading="lazy">
+      <div class="container">
+        <div class="cs_pd_facts_head">
+          <h2 class="cs_pd_facts_title">The system now values more properties in a day than the old process did in a year.</h2>
+          <p>Measured across the first two quarters of production operation.</p>
+        </div>
+        <div class="cs_pd_facts_grid">
+          <div class="cs_pd_fact"><strong>2.1M</strong><span>Properties valued in the first production run</span></div>
+          <div class="cs_pd_fact"><strong>89%</strong><span>Estimates within ±10% of independent appraisal</span></div>
+          <div class="cs_pd_fact"><strong>14d<b class="cs_pd_fact_to">4h</b></strong><span>Reduction in valuation turnaround time</span></div>
+          <div class="cs_pd_fact"><strong>£3.4M</strong><span>Annual operational cost avoided</span></div>
+        </div>
+      </div>
+    </section>
+    <!-- End Facts Section -->
+    <!-- Start Approach Section -->
+    <section class="cs_pd_approach">
+      <img class="cs_pd_approach_mark" src="assets/img/faq-art.svg" alt="Illustration of question marks around a help bubble" width="464" height="340" loading="lazy">
+      <div class="container cs_pd_approach_grid">
+        <div class="cs_pd_approach_aside">
+          <span class="cs_section_label">Our Approach</span>
+          <h2 class="cs_section_title">Four phases, one production system.</h2>
+          <picture>
+            <img src="assets/img/pd-phase.jpg" alt="Analyst reviewing valuation charts on a tablet" width="586" height="500" loading="lazy">
+          </picture>
+        </div>
+        <ol class="cs_phase_list">
+          <li class="cs_phase">
+            <div class="cs_phase_head"><span class="cs_phase_num">1</span><span class="cs_phase_tag">Phase 01 · Discovery & Data</span></div>
+            <h3 class="cs_phase_title">Unifying five decades of property data.</h3>
+            <p class="cs_phase_text">The agency's records were spread across five legacy systems — some dating back to the 1970s — with inconsistent formats, missing fields, and no common property identifier. Before any modelling could begin, we needed a single source of truth.</p>
+            <p class="cs_phase_text">We built an ingestion layer that reconciled records across all five systems, resolved duplicate entries, and produced a unified property dataset covering every registered address in the country.</p>
+            <ul class="cs_check_list cs_check_list_stack">
+              <li><i class="ri-check-line" aria-hidden="true"></i>47 data sources reconciled</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i>2.1M property records unified</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i>Geospatial enrichment from 12 external datasets</li>
+            </ul>
+          </li>
+          <li class="cs_phase">
+            <div class="cs_phase_head"><span class="cs_phase_num">2</span><span class="cs_phase_tag">Phase 02 · Modelling</span></div>
+            <h3 class="cs_phase_title">Training a valuation model that explains itself.</h3>
+            <p class="cs_phase_text">We tested four modelling approaches before settling on a gradient-boosted regression architecture, augmented with geospatial embeddings. The model was trained on 18 years of historical transactions and validated against independent appraisals.</p>
+            <p class="cs_phase_text">Crucially, every estimate the model produces comes with a factor-level explanation — showing which property characteristics pushed the valuation up or down, and by how much. This was non-negotiable for the agency's appeals process.</p>
+            <ul class="cs_check_list cs_check_list_stack">
+              <li><i class="ri-check-line" aria-hidden="true"></i>89% accuracy within ±10% tolerance</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i>SHAP-based explainability for every estimate</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i>Confidence intervals on all outputs</li>
+            </ul>
+          </li>
+          <li class="cs_phase">
+            <div class="cs_phase_head"><span class="cs_phase_num">3</span><span class="cs_phase_tag">Phase 03 · Deployment</span></div>
+            <h3 class="cs_phase_title">Shipping into a regulated government stack.</h3>
+            <p class="cs_phase_text">The agency's infrastructure ran on a private cloud with strict security and audit requirements. We deployed the model as a containerised API behind the agency's existing gateway — with no changes required to their internal systems.</p>
+            <p class="cs_phase_text">The system was designed for batch national runs and on-demand lookups. A full national valuation run completes in under four hours, and individual property lookups return in under 300 milliseconds.</p>
+            <ul class="cs_check_list cs_check_list_stack">
+              <li><i class="ri-check-line" aria-hidden="true"></i>Deployed inside agency VPC</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i>Full audit logging on every estimate</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i>Batch and real-time inference modes</li>
+            </ul>
+          </li>
+          <li class="cs_phase">
+            <div class="cs_phase_head"><span class="cs_phase_num">4</span><span class="cs_phase_tag">Phase 04 · Enablement</span></div>
+            <h3 class="cs_phase_title">Handing the system to the people who use it.</h3>
+            <p class="cs_phase_text">A model is only valuable if the people who rely on it trust it. We ran a six-week enablement programme with the agency's valuation team — covering how to interpret model outputs, when to override estimates, and how to flag anomalies.</p>
+            <p class="cs_phase_text">We also delivered a monitoring dashboard and a quarterly retraining pipeline, so the system continues to improve as new transaction data arrives.</p>
+            <ul class="cs_check_list cs_check_list_stack">
+              <li><i class="ri-check-line" aria-hidden="true"></i>120+ valuers trained</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i>Override and feedback workflow built in</li>
+              <li><i class="ri-check-line" aria-hidden="true"></i>Quarterly automated retraining</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <!-- End Approach Section -->
+    <!-- Start System Architecture Section -->
+    <section class="cs_journey cs_journey_band cs_journey_bleed">
+      <div class="container cs_journey_grid">
+        <picture class="cs_journey_media">
+          <img src="assets/img/pd-system.jpg" alt="Engineer monitoring the valuation pipeline on a workstation" width="826" height="1180" loading="lazy">
+        </picture>
+        <div class="cs_journey_content">
+          <span class="cs_section_label">System Architecture</span>
+          <h2 class="cs_section_title">How the system works, end to end.</h2>
+          <p class="cs_journey_lead">A simple, observable pipeline — from raw property records to a valuation the agency can defend in an appeal.</p>
+          <ol class="cs_journey_list">
+            <li class="cs_milestone">
+              <span class="cs_milestone_num">01</span>
+              <div>
+                <span class="cs_milestone_year">Stage 01</span>
+                <h3 class="cs_milestone_title">Data Ingestion</h3>
+                <p class="cs_milestone_text">Property records, transactions, and geospatial data pulled from 47 internal and external sources.</p>
+              </div>
+            </li>
+            <li class="cs_milestone">
+              <span class="cs_milestone_num">02</span>
+              <div>
+                <span class="cs_milestone_year">Stage 02</span>
+                <h3 class="cs_milestone_title">Feature Pipeline</h3>
+                <p class="cs_milestone_text">Property attributes, neighbourhood signals, and market trends transformed into model-ready features.</p>
+              </div>
+            </li>
+            <li class="cs_milestone">
+              <span class="cs_milestone_num">03</span>
+              <div>
+                <span class="cs_milestone_year">Stage 03</span>
+                <h3 class="cs_milestone_title">Valuation Model</h3>
+                <p class="cs_milestone_text">Gradient-boosted regression with geospatial embeddings produces an estimate and confidence interval.</p>
+              </div>
+            </li>
+            <li class="cs_milestone">
+              <span class="cs_milestone_num">04</span>
+              <div>
+                <span class="cs_milestone_year">Stage 04</span>
+                <h3 class="cs_milestone_title">Explainability Layer</h3>
+                <p class="cs_milestone_text">SHAP values translate each estimate into a human-readable breakdown of contributing factors.</p>
+              </div>
+            </li>
+            <li class="cs_milestone">
+              <span class="cs_milestone_num">05</span>
+              <div>
+                <span class="cs_milestone_year">Stage 05</span>
+                <h3 class="cs_milestone_title">Delivery API</h3>
+                <p class="cs_milestone_text">Batch and real-time endpoints serve estimates to the agency's internal valuation tools.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <!-- End System Architecture Section -->
+    <!-- Start Results Section -->
+    <section class="cs_addons cs_addons_plain">
+      <div class="container">
+        <div class="cs_addons_head">
+          <span class="cs_section_label">Results</span>
+          <h2 class="cs_section_title">What changed after launch.</h2>
+        </div>
+        <div class="cs_addons_grid">
+          <div class="cs_addon_card">
+            <div class="cs_addon_card_top"><span class="cs_addon_card_icon"><i class="ri-timer-flash-line" aria-hidden="true"></i></span><span class="cs_addon_card_price">340×</span></div>
+            <h3 class="cs_addon_card_title">Faster valuation cycles</h3>
+            <p class="cs_addon_card_text">Turnaround dropped from fourteen days per batch to under four hours for a full national run.</p>
+          </div>
+          <div class="cs_addon_card">
+            <div class="cs_addon_card_top"><span class="cs_addon_card_icon"><i class="ri-focus-3-line" aria-hidden="true"></i></span><span class="cs_addon_card_price">89%</span></div>
+            <h3 class="cs_addon_card_title">Accuracy within tolerance</h3>
+            <p class="cs_addon_card_text">Estimates within ±10% of an independent human appraisal across the validation set.</p>
+          </div>
+          <div class="cs_addon_card">
+            <div class="cs_addon_card_top"><span class="cs_addon_card_icon"><i class="ri-team-line" aria-hidden="true"></i></span><span class="cs_addon_card_price">120+</span></div>
+            <h3 class="cs_addon_card_title">Valuers enabled</h3>
+            <p class="cs_addon_card_text">Internal valuation staff trained to review, override, and audit model outputs confidently.</p>
+          </div>
+          <div class="cs_addon_card">
+            <div class="cs_addon_card_top"><span class="cs_addon_card_icon"><i class="ri-money-pound-circle-line" aria-hidden="true"></i></span><span class="cs_addon_card_price">£3.4M</span></div>
+            <h3 class="cs_addon_card_title">Annual cost avoided</h3>
+            <p class="cs_addon_card_text">Reduction in manual appraisal hours and third-party valuation fees.</p>
+          </div>
+          <div class="cs_addon_card">
+            <div class="cs_addon_card_top"><span class="cs_addon_card_icon"><i class="ri-file-search-line" aria-hidden="true"></i></span><span class="cs_addon_card_price">100%</span></div>
+            <h3 class="cs_addon_card_title">Auditable estimates</h3>
+            <p class="cs_addon_card_text">Every valuation includes a factor-level explanation and full audit log for appeals.</p>
+          </div>
+          <div class="cs_addon_card">
+            <div class="cs_addon_card_top"><span class="cs_addon_card_icon"><i class="ri-refresh-line" aria-hidden="true"></i></span><span class="cs_addon_card_price">Quarterly</span></div>
+            <h3 class="cs_addon_card_title">Automated retraining</h3>
+            <p class="cs_addon_card_text">Model refreshes automatically as new transaction data flows in, with drift monitoring built in.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End Results Section -->
+    <!-- Start CTA Section -->
+    <section class="cs_cta">
+      <div class="container">
+        <div class="cs_cta_box">
+          <video class="cs_cta_bg" autoplay muted loop playsinline preload="metadata" poster="assets/img/cta-bg.jpg" aria-hidden="true">
+            <source src="assets/video/cta-video.mp4" type="video/mp4">
+          </video>
+          <div class="cs_cta_content cs_cta_content_wide">
+            <h2 class="cs_section_title cs_cta_title">What would your<br> entry look like?</h2>
+            <p class="cs_cta_text">Tell us where the friction is. We'll tell you — honestly — whether AI is the right fix, and what it would take to ship it.</p>
+          </div>
+          <a href="contact.html" class="cs_btn cs_btn_primary cs_btn_lg cs_cta_btn">Start an AI Project <i class="ri-arrow-right-s-line" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+    <!-- End CTA Section -->
+  </main>
+  <!-- Start Footer Section -->
+  <footer class="cs_footer">
+    <img class="cs_footer_mark" src="assets/img/footer-mark.svg" alt="Aipot brand mark" width="800" height="764" loading="lazy">
+    <div class="container cs_footer_inner">
+      <div class="cs_footer_newsletter">
+        <div class="cs_footer_newsletter_text">
+          <h2 class="cs_footer_newsletter_title">Join our Newsletter</h2>
+          <p>Get AI insights, case studies, and strategy guides delivered monthly.</p>
+        </div>
+        <form class="cs_footer_form" action="#" data-demo-form>
+          <label class="visually-hidden" for="newsletter-email">Email address</label>
+          <input class="cs_footer_input" id="newsletter-email" type="email" name="email" placeholder="Contact via enquiry page" autocomplete="email" required>
+          <button class="cs_btn cs_btn_primary" type="submit">Subscribe <i class="ri-arrow-right-s-line" aria-hidden="true"></i></button>
+        </form>
+      </div>
+      <div class="cs_footer_main">
+        <div class="cs_footer_brand">
+          <a href="index.html" class="cs_footer_logo"><img src="assets/img/logo-white.svg" alt="Aipot" width="136" height="35"></a>
+          <p class="cs_footer_about">We craft digital experiences that drive growth. Passionate about design, technology, and delivering measurable results for our clients.</p>
+          <ul class="cs_footer_social">
+            <li><a href="#" aria-disabled="true" onclick="return false" target="_blank" rel="noopener"><i class="ri-facebook-fill" aria-hidden="true"></i><span>Facebook</span></a></li>
+            <li><a href="#" aria-disabled="true" onclick="return false" target="_blank" rel="noopener"><i class="ri-linkedin-fill" aria-hidden="true"></i><span>LinkedIn</span></a></li>
+            <li><a href="#" aria-disabled="true" onclick="return false" target="_blank" rel="noopener"><i class="ri-twitter-x-line" aria-hidden="true"></i><span>Twitter</span></a></li>
+          </ul>
+        </div>
+        <div class="cs_footer_col">
+          <h3 class="cs_footer_heading">Company</h3>
+          <ul class="cs_footer_links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="case-study.html">Case Studies</a></li>
+              <li><a href="blog-grid.html">Blog</a></li>
+              <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="cs_footer_col">
+          <h3 class="cs_footer_heading">AI Services</h3>
+          <ul class="cs_footer_links">
+              <li><a href="service-details.html">Strategy & Consulting</a></li>
+              <li><a href="service-details.html">Custom Development</a></li>
+              <li><a href="service-details.html">AI Agent Development</a></li>
+              <li><a href="service-details.html">Workflow Automation</a></li>
+              <li><a href="service-details.html">Conversational AI</a></li>
+              <li><a href="service-details.html">Voice AI</a></li>
+          </ul>
+        </div>
+        <div class="cs_footer_col">
+          <h3 class="cs_footer_heading">Contact</h3>
+          <ul class="cs_footer_contact">
+            <li><a href="contact.html">Enquiries via contact page</a></li>
+            <li><a href="contact.html">Contact via enquiry page</a></li>
+          </ul>
+          <h3 class="cs_footer_heading cs_footer_heading_address">Address</h3>
+          <address class="cs_footer_address">3535 Williams Avenue Los Angeles, CA 80017</address>
+        </div>
+      </div>
+    </div>
+    <div class="cs_footer_bottom">
+      <div class="container cs_footer_bottom_inner">
+        <p>&copy; 2026 Aipot. All rights reserved by Laralink</p>
+        <ul class="cs_footer_legal">
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms-conditions.html">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <!-- End Footer Section -->
+  <!-- Vendor -->
+  <script src="assets/js/vendor/lenis.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

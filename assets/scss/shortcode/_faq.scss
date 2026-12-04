@@ -1,0 +1,379 @@
+@use "../common" as *;
+
+
+// ==========================================================================
+// faq
+// ==========================================================================
+.cs_faq2 {
+  padding-top: rem(50);
+
+  @include mq(md) {
+    padding-top: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-top: rem(120);
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(40);
+
+    @include mq(lg) {
+      grid-template-columns: minmax(0, 610fr) minmax(0, 830fr);
+      gap: rem(48);
+    }
+
+    @include mq(xl) {
+      column-gap: rem(24);
+    }
+  }
+
+  &_photo {
+    display: block;
+    margin-top: rem(40);
+
+    @include mq(lg) {
+      max-width: rem(464);
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 464 / 475;
+      object-fit: cover;
+      border-radius: $radius-lg;
+    }
+  }
+
+  &_list {
+    @include mq(lg) {
+      margin-top: rem(24);
+    }
+  }
+}
+.cs_faq_item {
+  border-bottom: 1px solid $stroke;
+
+  h3 {
+    margin: 0;
+  }
+
+  // --q-pt is the top padding; the absolute icon lines up with the first text line
+  &_q {
+    --q-pt: #{rem(16)};
+    position: relative;
+    display: block;
+    width: 100%;
+    padding-block: var(--q-pt) rem(16);
+    padding-inline-end: rem(40); // 16px icon + 24px gap (22px from md)
+    font-family: $font-heading;
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: rem(30);
+    text-align: start;
+    color: $text-heading;
+
+    i {
+      position: absolute;
+      top: calc(var(--q-pt) + #{rem(7)});
+      inset-inline-end: 0;
+      font-size: rem(16);
+      line-height: 1;
+      color: $primary-text;
+      transition: transform 0.3s ease;
+
+      @include mq(md) {
+        top: calc(var(--q-pt) + #{rem(4)});
+        font-size: rem(22);
+      }
+    }
+
+    &:hover {
+      color: $primary-text;
+    }
+
+    @include mq(md) {
+      padding-inline-end: rem(46);
+    }
+
+    @include mq(lg) {
+      --q-pt: #{rem(24)};
+      padding-bottom: rem(23);
+    }
+  }
+
+  &:first-child &_q {
+    --q-pt: 0px;
+  }
+
+  &_a {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+
+    > div {
+      overflow: hidden;
+    }
+
+    p {
+      max-width: rem(705);
+      padding-bottom: rem(16);
+      font-size: rem(16);
+      line-height: rem(24);
+
+      @include mq(lg) {
+        padding-bottom: rem(23);
+      }
+    }
+  }
+
+  &.cs_is_open {
+    .cs_faq_item_q {
+      padding-bottom: rem(16);
+
+
+      i {
+        transform: rotate(45deg);
+      }
+    }
+
+    .cs_faq_item_a {
+      grid-template-rows: 1fr;
+    }
+  }
+}
+
+// ==========================================================================
+// faq-3
+// ==========================================================================
+.cs_faq3 {
+  // stay above the footer background, which reaches 96px up into this section
+  position: relative;
+  z-index: 1;
+  padding-block: rem(50);
+
+  @include mq(md) {
+    padding-block: rem(80);
+  }
+
+  @include mq(lg) {
+    padding-block: rem(120);
+  }
+
+  &_head {
+    text-align: center;
+
+    .cs_section_title {
+      margin-top: rem(19);
+    }
+  }
+
+  &_grid {
+    display: grid;
+    gap: rem(40);
+    margin-top: rem(41);
+
+    @include mq(lg) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: start;
+      gap: rem(48);
+    }
+
+    @include mq(xl) {
+      column-gap: rem(60);
+    }
+
+    @include mq(xxl) {
+      grid-template-columns: minmax(0, 464fr) minmax(0, 830fr);
+      column-gap: rem(146);
+    }
+  }
+
+  &_aside {
+    @include mq(lg) {
+      position: sticky;
+      top: rem(150);
+    }
+  }
+
+  &_art {
+    display: block;
+    width: 100%;
+    max-width: rem(464);
+    height: auto;
+  }
+
+  &_text {
+    font-size: rem(18);
+    line-height: rem(28);
+    margin-top: rem(23);
+  }
+
+  &_btn {
+    margin-top: rem(24);
+
+    @include mq(lg) {
+      margin-top: rem(40);
+    }
+  }
+
+  &_list {
+    display: flex;
+    flex-direction: column;
+    gap: rem(10);
+  }
+}
+
+.cs_faq3_item {
+  h3 {
+    margin: 0;
+  }
+
+  // the icon sits absolutely in the top end corner - text keeps clear of it
+  &_q {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(16);
+    width: 100%;
+    min-height: rem(83);
+    padding: rem(16);
+    padding-inline-end: rem(82); // 16 + 50 icon + 16
+    font-family: $font-heading;
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: rem(30);
+    text-align: start;
+    color: $text-heading;
+    background-color: $surface-alt;
+    border-radius: $radius-lg;
+
+    @include mq-down(lg) {
+      min-height: rem(72);
+      padding-inline-end: rem(72); // 16 + 40 icon + 16
+    }
+
+    &:hover {
+      color: $primary-text;
+    }
+
+    .cs_faq3_item_icon {
+      position: absolute;
+      top: rem(16);
+      inset-inline-end: rem(16);
+    }
+  }
+
+  &_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: rem(50);
+    height: rem(50);
+    font-size: rem(22);
+    line-height: 1;
+    color: $primary-text;
+    background-color: rgba($primary, 0.1);
+    border-radius: $radius-sm;
+
+    @include mq-down(lg) {
+      width: rem(40);
+      height: rem(40);
+    }
+
+    // toggle.svg is an x - turned 45deg it reads as +
+    img {
+      width: rem(16);
+      height: rem(16);
+      transform: rotate(45deg);
+      transition: transform 0.3s ease;
+
+      // the 45deg turn spans 16 x sqrt(2) - scaled so the + measures 16px
+      @include mq-down(lg) {
+        width: rem(11.31);
+        height: rem(11.31);
+      }
+    }
+  }
+
+  &_a {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+
+    > div {
+      overflow: hidden;
+    }
+
+    p {
+      padding: rem(24) 0 rem(14);
+      font-size: rem(16);
+      line-height: rem(24);
+
+      @include mq-down(lg) {
+        padding-top: rem(16);
+      }
+    }
+
+    strong {
+      font-size: rem(18);
+      font-weight: 400;
+      line-height: rem(28);
+      color: $text-heading;
+    }
+  }
+
+  // + turns into x
+  &.cs_is_open {
+    .cs_faq3_item_icon img {
+      transform: none;
+    }
+
+    .cs_faq3_item_a {
+      grid-template-rows: 1fr;
+    }
+  }
+}
+
+// Answers with more than one paragraph
+.cs_faq3_item_a p {
+  &:not(:last-child) {
+    padding-bottom: 0;
+  }
+
+  & + p {
+    padding-top: 0;
+  }
+}
+
+// FAQ page
+// clip the aside glow at the viewport edge (clip, not hidden, so the sticky aside keeps working)
+.cs_faq3_page {
+  overflow-x: clip;
+}
+
+.cs_faq3_page .cs_faq3_aside {
+  position: relative;
+
+  @include mq(lg) {
+    position: sticky;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: rem(-40);
+    inset-inline-start: 30%;
+    width: rem(360);
+    height: rem(360);
+    background: radial-gradient(circle, rgba($primary, 0.18) 0%, rgba($secondary, 0.08) 45%, transparent 70%);
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+  }
+}

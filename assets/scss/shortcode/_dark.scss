@@ -1,0 +1,92 @@
+@use "../common" as *;
+
+// ==========================================================================
+// Dark mode
+// ==========================================================================
+
+[data-theme="dark"] {
+  --body-bg: #0f1012;
+  --surface: #202126;
+  --surface-alt: #17181b;
+  --bg-light: #141518;
+  --stroke: #2b2d33;
+  --ink: #2b2d33;
+  --text-heading: #{$off-white};
+  --text-body: #a4adc6;
+  --primary-text: #9a7aff;
+  --secondary-text: #{$secondary};
+  --success-text: #{$success};
+  --gradient-glow: linear-gradient(
+    90deg,
+    #1f1d2e 0%,
+    #231d3a 40%,
+    #1a2a30 80%,
+    #18191c 100%
+  );
+  color-scheme: dark;
+
+  .cs_theme_invert,
+  img[src*="partner-"],
+  img[src*="icons/arrow-right"] {
+    filter: brightness(0) invert(1);
+  }
+
+  .cs_agent_card_art,
+  img[src*="icons/work-"],
+  img[src$="oops.svg"],
+  img[src$="ai-assist.svg"],
+  img[src$="ai-agent.svg"],
+  img[src$="icons/notion.svg"],
+  .cs_footer_bg {
+    filter: invert(1) hue-rotate(180deg);
+  }
+
+  // Testimonial cards + rating bar - a step lighter than the page
+  .cs_testimonial_card,
+  .cs_ts_rating {
+    background-color: $surface-alt;
+  }
+
+  // Section label mark - swap to the white-outlined version
+  img[src$="icons/label-mark.svg"] {
+    content: url("../img/icons/label-mark-light.svg");
+  }
+
+  // Cut-out testimonial photos keep their light fill (multiply tints a white background)
+  .cs_reviews_photo {
+    background-color: $light;
+  }
+
+  .cs_services_wave,
+  .cs_svc_card_wave img {
+    filter: brightness(0) invert(13%);
+  }
+
+  .cs_int3_arcs {
+    filter: invert(0.85);
+  }
+
+  .cs_contact_map iframe {
+    filter: invert(0.9) hue-rotate(180deg);
+  }
+
+  .cs_about_facts {
+    background: var(--gradient-glow);
+  }
+
+  .cs_logo_light {
+    display: none !important;
+  }
+
+  .cs_logo_dark {
+    display: block !important;
+  }
+
+  img[src$=".svg"]:not([src*="logo"]):not([src*="icons/"]):not([src*="glow"]) {
+    opacity: 0.92;
+  }
+}
+
+.cs_logo_dark {
+  display: none !important;
+}

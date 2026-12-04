@@ -1,0 +1,910 @@
+@use "sass:map";
+@use "../common" as *;
+
+// Header + mobile side menu
+
+// ==========================================================================
+// header
+// ==========================================================================
+
+// Header - gradient top bar + floating white navbar
+.cs_header {
+  position: relative;
+  z-index: 100;
+  background-color: $bg-light;
+
+  // Same max width on every device - full width with 12px gutters, capped at 1620px content
+  .container {
+    max-width: $container-wide + ($container-padding * 2);
+  }
+
+  // Gap above the navbar while the top bar is hidden
+  > .container {
+    padding-top: rem(10);
+
+    @include mq(md) {
+      padding-top: 0;
+    }
+  }
+
+  // Gradient strip: 100px tall, the navbar overlaps its bottom 50px
+  &_topbar {
+    display: none;
+    height: rem(100);
+    background: $gradient-brand;
+
+    @include mq(md) {
+      display: block;
+    }
+  }
+
+  &_topbar_inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: rem(12);
+    height: rem(50);
+  }
+
+  &_topbar_text {
+    display: none;
+    margin-inline-start: rem(20); // text starts 251.5px left of centre
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $white;
+
+    @include mq(md) {
+      display: block;
+    }
+  }
+
+  &_topbar_link {
+    display: inline-flex;
+    align-items: center;
+    gap: rem(8);
+    font-weight: 500;
+    color: $white;
+
+    i {
+      font-size: rem(16);
+    }
+
+    &:hover {
+      color: $text-heading;
+    }
+  }
+
+  // White navbar box - 1620 x 100, radius 16
+  &_bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: rem(16);
+    height: rem(80);
+    padding-inline: rem(16);
+    background-color: $surface;
+    border: 1px solid $stroke;
+    border-radius: $radius-lg;
+
+    @include mq(md) {
+      margin-top: rem(-50);
+    }
+
+    @include mq(lg) {
+      height: rem(100);
+      padding-inline: rem(23);
+    }
+  }
+
+  &_logo {
+    flex-shrink: 0;
+
+    img {
+      width: rem(106);
+      height: auto;
+
+      @include mq(xsm) {
+        width: rem(136);
+      }
+    }
+  }
+
+  // Desktop menu (xl+); mobile: dropdown panel under the bar
+  &_nav {
+    position: absolute;
+    top: calc(100% + #{rem(8)});
+    inset-inline: 0;
+    max-height: calc(100vh - #{rem(160)});
+    padding: rem(12);
+    overflow-y: auto;
+    background-color: $surface;
+    border: 1px solid $stroke;
+    border-radius: $radius-lg;
+    box-shadow: 0 20px 40px rgba($dark, 0.08);
+    // fades and slides down instead of popping in
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(#{rem(-8)});
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+
+    .cs_header.cs_is_open & {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+    }
+
+    @include mq(xl) {
+      position: static;
+      display: flex;
+      flex: 1;
+      justify-content: center;
+      max-height: none;
+      padding: 0;
+      overflow: visible;
+      background: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  &_menu {
+    display: flex;
+    flex-direction: column;
+
+    @include mq(xl) {
+      flex-direction: row;
+      align-items: center;
+      gap: rem(18);
+    }
+  }
+
+  &_item {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    @include mq(xl) {
+      flex-wrap: nowrap;
+    }
+  }
+
+  &_link {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    padding: rem(10);
+    font-size: rem(16);
+    line-height: rem(24);
+    color: $text-body;
+
+    &:hover,
+    &.cs_is_active {
+      color: $primary-text;
+    }
+
+    @include mq(xl) {
+      flex: none;
+    }
+  }
+
+  // Dropdown chevron - 16px, 5px after the label (overlaps the link padding on desktop)
+  &_caret {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(44);
+    height: rem(44);
+    font-size: rem(16);
+    color: $text-body;
+    transition: $transition;
+
+    .cs_header_item.cs_is_open > & {
+      transform: rotate(180deg);
+    }
+
+    @include mq(xl) {
+      width: rem(16);
+      height: rem(16);
+      margin-inline-start: rem(-5);
+      margin-inline-end: rem(10);
+
+      .cs_header_item:hover > &,
+      .cs_header_item:has(:focus-visible) > & {
+        color: $primary-text;
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  &_item:hover > &_link {
+    color: $primary-text;
+  }
+
+  &_dropdown {
+    display: none;
+    width: 100%;
+    padding-block: 0 rem(8);
+    padding-inline: rem(16) 0;
+
+    .cs_header_item.cs_is_open > & {
+      display: block;
+    }
+
+    a {
+      display: block;
+      padding: rem(8) rem(12);
+      font-size: rem(15);
+      line-height: rem(22);
+      color: $text-body;
+      border-radius: $radius-sm;
+
+      &:hover {
+        color: $primary-text;
+        background-color: $bg-light;
+      }
+    }
+
+    @include mq(xl) {
+      position: absolute;
+      top: 100%;
+      inset-inline-start: 0;
+      z-index: 10;
+      display: block;
+      width: auto;
+      min-width: rem(220);
+      padding: rem(10);
+      visibility: hidden;
+      opacity: 0;
+      background-color: $surface;
+      border: 1px solid $stroke;
+      border-radius: $radius;
+      box-shadow: 0 20px 40px rgba($dark, 0.08);
+      transform: translateY(rem(10));
+      transition: $transition;
+
+      .cs_header_item:hover > &,
+      .cs_header_item:has(:focus-visible) > &,
+      .cs_header_item.cs_is_open > & {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      &_cols {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        min-width: rem(440);
+      }
+    }
+  }
+
+  &_actions {
+    display: flex;
+    align-items: center;
+    gap: rem(10);
+    margin-inline-start: auto;
+
+    @include mq(xl) {
+      margin-inline-start: 0;
+    }
+  }
+
+  &_search {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(44);
+    height: rem(44);
+
+    @include mq(xsm) {
+      width: rem(46);
+      height: rem(46);
+    }
+    font-size: rem(16);
+    color: $text-heading;
+    background-color: rgba($primary, 0.08);
+    border-radius: $radius-xs;
+
+    &:hover {
+      color: $white;
+      background-color: $primary;
+    }
+  }
+
+  // Shop pages: cart link in place of the CTA + side panel button - same square as search, count badge
+  &_cart {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(44);
+    height: rem(44);
+
+    @include mq(xsm) {
+      width: rem(46);
+      height: rem(46);
+    }
+    font-size: rem(18);
+    color: $text-heading;
+    background-color: $surface-alt;
+    border-radius: $radius-xs;
+
+    &:hover {
+      color: $white;
+      background-color: $primary;
+    }
+  }
+
+  &_cart_count {
+    position: absolute;
+    top: rem(-6);
+    inset-inline-end: rem(-6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: rem(20);
+    height: rem(20);
+    padding-inline: rem(4);
+    font-size: rem(11);
+    font-weight: 600;
+    line-height: 1;
+    color: $white;
+    background-color: $primary;
+    border: 2px solid $surface; // separates the badge from the button (also on hover)
+    border-radius: $radius-pill;
+  }
+
+  &_cta {
+    display: none;
+
+    @include mq(md) {
+      display: inline-flex;
+    }
+  }
+
+  // Grid icon (side panel) - 24px after the button
+  &_grid {
+    display: none;
+    font-size: rem(16);
+    line-height: 1;
+    color: $text-heading;
+
+    &:hover {
+      color: $primary-text;
+    }
+
+    @include mq(xl) {
+      display: inline-flex;
+      margin-inline-start: rem(14);
+    }
+  }
+
+  &_toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(44);
+    height: rem(44);
+
+    @include mq(xsm) {
+      width: rem(46);
+      height: rem(46);
+    }
+    font-size: rem(24);
+    color: $text-heading;
+    border: 1px solid $stroke;
+    border-radius: $radius-xs;
+
+    .ri-close-line,
+    .cs_header.cs_is_open & .ri-menu-line {
+      display: none;
+    }
+
+    .cs_header.cs_is_open & .ri-close-line {
+      display: block;
+    }
+
+    @include mq(xl) {
+      display: none;
+    }
+  }
+}
+
+// Sticky state (JS adds .cs_is_sticky once the header has scrolled out of view):
+// the navbar row is fixed to the top and slides down into place
+.cs_header.cs_is_sticky > .container {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  padding-top: rem(10);
+  animation: header-slide-down 0.5s ease both;
+
+  .cs_header_bar {
+    margin-top: 0;
+    box-shadow: 0 10px 30px rgba($dark, 0.08);
+  }
+}
+
+@keyframes header-slide-down {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+// Home 02 - header floats over the hero image (the hero starts at the top of the page)
+.cs_header_overlay {
+  position: absolute;
+  inset: 0 0 auto;
+  background-color: transparent;
+}
+
+// Home 02 - top bar with contact info / social links + dark navbar
+.cs_header_topbar_inner_split {
+  justify-content: space-between;
+}
+
+.cs_header_topbar_info,
+.cs_header_topbar_social {
+  display: flex;
+  align-items: center;
+  gap: rem(20);
+  font-size: rem(16);
+  line-height: rem(24);
+  color: $white;
+
+  a:hover {
+    color: $text-heading;
+  }
+}
+
+.cs_header_topbar_info {
+  display: none;
+
+  @include mq(md) {
+    display: flex;
+  }
+}
+
+.cs_header_topbar_social {
+  margin-inline: auto;
+
+  @include mq(md) {
+    margin-inline: 0;
+  }
+}
+
+// "|" between groups
+.cs_header_sep {
+  width: 1px;
+  height: rem(16);
+  background-color: rgba($white, 0.3);
+}
+
+.cs_header_lang {
+  position: relative;
+
+  > button {
+    display: inline-flex;
+    align-items: center;
+    gap: rem(5);
+    padding: rem(10);
+    margin-inline-end: rem(-10);
+    color: $off-white;
+
+    i {
+      font-size: rem(16);
+    }
+  }
+
+  ul {
+    position: absolute;
+    top: 100%;
+    inset-inline-end: 0;
+    z-index: 10;
+    min-width: rem(120);
+    padding: rem(6);
+    visibility: hidden;
+    opacity: 0;
+    background-color: $surface;
+    border-radius: $radius-sm;
+    box-shadow: 0 20px 40px rgba($dark, 0.12);
+    transition: $transition;
+  }
+
+  &:hover ul,
+  &:focus-within ul {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  ul a {
+    display: block;
+    padding: rem(6) rem(10);
+    color: $text-heading;
+    border-radius: rem(4);
+
+    &:hover {
+      color: $primary-text;
+      background-color: $bg-light;
+    }
+  }
+}
+
+.cs_header_dark {
+  .cs_header_bar {
+    background-color: $dark;
+    border-color: $dark;
+  }
+
+  .cs_header_link,
+  .cs_header_caret {
+    color: $off-white;
+  }
+
+  .cs_header_link:hover,
+  .cs_header_link.cs_is_active,
+  .cs_header_item:hover > .cs_header_link,
+  .cs_header_item:hover > .cs_header_caret {
+    color: $secondary-text;
+  }
+
+  .cs_header_search {
+    color: $white;
+    background-color: $ink;
+
+    &:hover {
+      background-color: $primary;
+    }
+  }
+
+  .cs_header_grid,
+  .cs_header_toggle {
+    color: $white;
+  }
+
+  .cs_header_toggle {
+    border-color: rgba($white, 0.2);
+  }
+
+  // Mobile panel stays dark
+  .cs_header_nav {
+    @include mq-down(xl) {
+      background-color: $dark;
+      border-color: rgba($white, 0.1);
+    }
+  }
+
+  .cs_header_dropdown a {
+    @include mq-down(xl) {
+      color: rgba($off-white, 0.8);
+
+      &:hover {
+        color: $secondary-text;
+        background-color: rgba($white, 0.05);
+      }
+    }
+  }
+}
+
+// Home 03 - plain top bar (no gradient) with muted text on the light hero
+.cs_header_topbar_plain {
+  background: none;
+}
+
+.cs_header_light_top {
+  .cs_header_topbar_info,
+  .cs_header_topbar_social,
+  .cs_header_lang > button {
+    color: $text-body;
+
+    a:hover {
+      color: $primary-text;
+    }
+  }
+
+  .cs_header_sep {
+    background-color: $text-body;
+  }
+
+  .cs_header_search {
+    background-color: $surface;
+
+    &:hover {
+      background-color: $primary;
+    }
+  }
+}
+
+// ==========================================================================
+// side-menu
+// ==========================================================================
+
+// Side menu - 500px off-white panel from the right over a 50% dark overlay
+.cs_side_menu {
+  position: fixed;
+  inset: 0;
+  z-index: map.get($z-index, "side-menu");
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0.4s;
+
+  &.cs_is_open {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  &_overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba($dark, 0.5);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  &_panel {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    width: min(#{rem(500)}, 100%);
+    padding: rem(74) rem(24) rem(24);
+    overflow-y: auto;
+    background-color: $surface-alt;
+    transform: translateX(100%);
+    transition: transform 0.4s ease;
+  }
+
+  &.cs_is_open &_overlay {
+    opacity: 1;
+  }
+
+  &.cs_is_open &_panel {
+    transform: none;
+  }
+
+  &_close {
+    position: absolute;
+    top: rem(24);
+    inset-inline-end: rem(24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(50);
+    height: rem(50);
+    font-size: rem(24);
+    color: $text-heading;
+    background-color: $surface;
+    border-radius: 50%;
+
+    &:hover {
+      color: $primary-text;
+    }
+  }
+
+  &_logo img {
+    width: rem(136);
+    height: auto;
+  }
+
+  &_about {
+    margin-top: rem(24);
+    font-family: $font-heading;
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: rem(30);
+    color: $text-heading;
+  }
+
+  // 24px links, 40px apart
+  &_nav {
+    margin-top: rem(102);
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: rem(8);
+    }
+
+    a {
+      font-family: $font-heading;
+      font-size: rem(24);
+      font-weight: 600;
+      line-height: rem(32);
+      color: $text-heading;
+
+      &:hover {
+        color: $primary-text;
+      }
+    }
+  }
+
+  // White card - Contact / Address
+  &_contact {
+    margin-top: auto;
+    padding: rem(24);
+    background-color: $surface;
+    border-radius: $radius-lg;
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: rem(10);
+      margin-top: rem(24);
+    }
+
+    a:hover {
+      color: $primary-text;
+    }
+
+    address {
+      margin-top: rem(8);
+      font-style: normal;
+      color: $text-body;
+    }
+  }
+
+  // Contact / Address headings in the white card
+  &_label {
+    font-family: $font-body;
+    font-size: rem(18);
+    font-weight: 400;
+    line-height: rem(28);
+    color: $primary-text;
+
+    & ~ & {
+      margin-top: rem(23);
+    }
+  }
+
+  &_nav + &_contact {
+    @media (max-height: 900px) {
+      margin-top: rem(48);
+    }
+  }
+
+  &_social {
+    display: flex;
+    gap: rem(8);
+    margin-top: rem(24);
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: rem(50);
+      height: rem(50);
+      font-size: rem(16);
+      color: $text-heading;
+      background-color: $surface;
+      border-radius: 50%;
+
+      &:hover {
+        color: $white;
+        background-color: $primary;
+      }
+    }
+  }
+
+  &_copy {
+    margin-top: rem(30);
+  }
+}
+
+body.cs_side_menu_open,
+body.cs_search_open {
+  overflow: hidden;
+}
+
+// ==========================================================================
+// search-popup
+// ==========================================================================
+
+// Search overlay - full-screen dark overlay with a centred search field and a close button
+.cs_search_popup {
+  position: fixed;
+  inset: 0;
+  z-index: map.get($z-index, "search");
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba($dark, 0.9);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.4s ease, visibility 0.4s;
+
+  &.cs_is_open {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  &_close {
+    position: absolute;
+    top: rem(24);
+    inset-inline-end: rem(24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: rem(50);
+    height: rem(50);
+    font-size: rem(24);
+    color: $white;
+    background-color: rgba($white, 0.1);
+    border-radius: 50%;
+    transition: background-color 0.3s;
+
+    &:hover {
+      background-color: $primary;
+    }
+  }
+
+  &_form {
+    position: relative;
+    width: 100%;
+    max-width: min(#{rem(800)}, calc(100% - #{rem(24)}));
+  }
+
+  &_input {
+    width: 100%;
+    height: rem(64);
+    padding-inline: rem(20) rem(76);
+    font-family: $font-heading;
+    font-size: rem(18);
+    font-weight: 500;
+    color: $text-heading;
+    background-color: $surface;
+    border: 1px solid transparent;
+    border-radius: $radius;
+    outline: none;
+    transition: border-color 0.3s;
+
+    &::placeholder {
+      color: $text-body;
+    }
+
+    &::-webkit-search-cancel-button {
+      appearance: none;
+    }
+
+    &:focus {
+      border-color: $primary;
+    }
+
+    @include mq(md) {
+      height: rem(76);
+      padding-inline: rem(28) rem(92);
+      font-size: rem(22);
+    }
+  }
+
+  &_submit {
+    position: absolute;
+    top: rem(8);
+    bottom: rem(8);
+    inset-inline-end: rem(8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    font-size: rem(20);
+    color: $white;
+    background-color: $primary;
+    border-radius: $radius-xs;
+    transition: background-color 0.3s;
+
+    &:hover {
+      background-color: $ink;
+    }
+  }
+}

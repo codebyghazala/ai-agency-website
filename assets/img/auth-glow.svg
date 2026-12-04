@@ -1,0 +1,29 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="826" height="880" viewBox="0 0 826 880" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Mask group">
+<mask id="mask0_0_4" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="826" height="880">
+<rect id="Rectangle 379" width="826" height="880" fill="#C4C4C4"/>
+</mask>
+<g mask="url(#mask0_0_4)">
+<g id="Ellipse 2" filter="url(#filter0_f_0_4)">
+<ellipse cx="49.8229" cy="189.999" rx="285.997" ry="271.355" transform="rotate(150 49.8229 189.999)" fill="#38D9D9"/>
+<path d="M185.251 424.567C48.6779 503.417 -122.643 462.275 -197.425 332.748C-272.208 203.221 -222.178 34.2821 -85.6045 -44.5685C50.9685 -123.419 222.289 -82.2762 297.071 47.2507C371.853 176.778 321.824 345.716 185.251 424.567Z" stroke="#5B4FEE"/>
+</g>
+<g id="Ellipse 3" filter="url(#filter1_f_0_4)">
+<ellipse cx="49.8229" cy="660.001" rx="285.997" ry="271.355" transform="rotate(150 49.8229 660.001)" fill="#6C3CFF"/>
+<path d="M185.251 894.568C48.6779 973.419 -122.643 932.276 -197.425 802.749C-272.208 673.222 -222.178 504.283 -85.6045 425.433C50.9685 346.582 222.289 387.725 297.071 517.252C371.853 646.779 321.824 815.717 185.251 894.568Z" stroke="#5B4FEE"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_4" x="-632.638" y="-485.13" width="1364.92" height="1350.26" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="200" result="effect1_foregroundBlur_0_4"/>
+</filter>
+<filter id="filter1_f_0_4" x="-632.638" y="-15.1284" width="1364.92" height="1350.26" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="200" result="effect1_foregroundBlur_0_4"/>
+</filter>
+</defs>
+</svg>

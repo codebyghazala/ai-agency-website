@@ -1,0 +1,35 @@
+@use "../common" as *;
+
+.cs_text_gradient { @include gradient-text; }
+
+// Line break used only from lg up (titles that wrap naturally on small screens)
+.cs_br_lg {
+  display: none;
+
+  @include mq(lg) {
+    display: inline;
+  }
+}
+
+// Touch targets - small controls get an invisible 44x44px hit area
+// without changing how they look
+:where(.cs_qty button, .cs_cart_link, .cs_toc_toggle, .cs_pdp_tabs_tab, .cs_cat_list a, .cs_case_card_link) {
+  position: relative;
+}
+
+:where(.cs_qty button, .cs_cart_link, .cs_post_card_cat, .cs_toc_toggle, .cs_pdp_tabs_tab, .cs_cat_list a, .cs_case_card_link, .cs_pricing_switch, .cs_ab_switch)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
+// Cart buttons sit at the row end - grow the hit area inward, not past the screen edge
+.cs_cart_link::after {
+  left: auto;
+  inset-inline-end: 0;
+  transform: translateY(-50%);
+}

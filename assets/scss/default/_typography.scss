@@ -1,0 +1,85 @@
+@use "../common" as *;
+
+// Type scale: DM Sans 700 for headings, Manrope for body
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-heading;
+  color: $text-heading;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(rem(40), 3.333vw, rem(64)); line-height: 1.1; }   // H1 / Page header
+h2 { font-size: clamp(rem(36), 2.708vw, rem(52)); line-height: 1.2; }   // H2 / Section title
+h3 { font-size: clamp(rem(28), 2.083vw, rem(40)); line-height: 1.25; }  // H3 / Subheading
+h4 { font-size: rem(24); line-height: 1.3; }
+h5 { font-size: rem(20); line-height: 1.4; }
+h6 { font-size: rem(18); line-height: 1.4; }
+
+// Hero headline - 48px → 88px
+.cs_display {
+  font-family: $font-heading;
+  font-size: clamp(rem(48), 4.583vw, rem(88));
+  font-weight: 700;
+  line-height: 1.14;
+  color: $text-heading;
+}
+
+// Body large - 18px / 1.7
+.cs_text_lead {
+  font-size: rem(18);
+  line-height: 1.7;
+}
+
+// Body small / meta - 13px / 1.5
+.cs_text_meta {
+  font-size: rem(13);
+  line-height: 1.5;
+}
+
+// Section label above every section title ("About Us", "Services"...) - 16/24 primary
+.cs_section_label {
+  display: block;
+  font-size: rem(16);
+  line-height: rem(24);
+  color: $primary-text;
+}
+
+// Section title - DM Sans 700, 36px → 64/70
+.cs_section_title {
+  font-size: clamp(rem(36), 3.333vw, rem(64));
+  line-height: 1.094;
+}
+
+// Home 03 section label - logo mark + 20px label, short underline below the mark
+.cs_label_mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: rem(8);
+  padding-bottom: rem(9);
+  font-family: $font-heading;
+  font-size: rem(20);
+  font-weight: 600;
+  line-height: rem(30);
+  color: $text-body;
+
+  img {
+    width: rem(33);
+    height: auto;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: rem(33);
+    height: 1px;
+    background-color: $text-body;
+  }
+}
